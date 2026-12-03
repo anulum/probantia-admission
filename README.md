@@ -10,6 +10,11 @@ PROBANTIA-ADMISSION — repository foundation
 
 # Probantia Admission
 
+[![Repository correctness](https://github.com/anulum/probantia-admission/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/anulum/probantia-admission/actions/workflows/ci.yml)
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-anulum-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/anulum)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+
 Probantia Admission is being built to decide, deterministically, whether a piece of scientific evidence submitted by a domain project may enter the record, and how strong a claim it can carry. It covers:
 
 - the record model: record kinds, identity rules, the canonical form and digests;
@@ -19,7 +24,7 @@ Probantia Admission is being built to decide, deterministically, whether a piece
 - the experiment adapter protocol that experiment packages implement;
 - golden vectors, published as data.
 
-Probantia Admission is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The group's seven repositories and their dependencies are described in the group map, `docs/ecosystem.md` in Probantia, which is written once the foundations are complete.
+Probantia Admission is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
 **What this checkout holds:** repository validation tooling and documentation only. Full foundation qualification is in progress.
 
