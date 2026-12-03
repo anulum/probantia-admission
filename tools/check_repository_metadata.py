@@ -114,7 +114,7 @@ def repository_schema() -> dict[str, object]:
     }
     properties = {
         "repository_name": {"const": REPOSITORY_NAME},
-        "owner_group": {"const": "SC-NEUROMORPHIC-COMPUTING-SYSTEMS"},
+        "owner_group": {"const": "SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION"},
         "lifecycle": {"const": "local_scaffold"},
         "evidence_maturity": {"const": "architecture_only"},
         "capabilities": empty,
@@ -149,7 +149,7 @@ def _selected_metadata() -> dict[str, object]:
     """Construct the single source-selected descriptor without a runtime schema plugin."""
     return {
         "repository_name": REPOSITORY_NAME,
-        "owner_group": "SC-NEUROMORPHIC-COMPUTING-SYSTEMS",
+        "owner_group": "SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION",
         "lifecycle": "local_scaffold",
         "evidence_maturity": "architecture_only",
         "capabilities": [],

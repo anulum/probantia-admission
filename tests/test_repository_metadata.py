@@ -126,7 +126,7 @@ def test_schema_generation_is_valid_and_has_no_persistent_mutable_selection() ->
         ("capabilities", ["run"]),
         ("claims", ["equivalent"]),
         ("qualified_owned_schema_ids", ["probantia_admission.record_identity.v1"]),
-        ("domain_runtime_dependencies", ["sc-neurocore"]),
+        ("domain_runtime_dependencies", ["numpy"]),
         ("planned_owned_schema_ids", []),
         ("planned_owned_schema_ids", list(PLANNED_OWNED_SCHEMA_IDS[:1])),
         ("planned_owned_schema_ids", list(PLANNED_OWNED_SCHEMA_IDS[1:])),
