@@ -1,0 +1,116 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+PROBANTIA-ADMISSION — repository foundation
+-->
+
+# Probantia Admission
+
+Probantia Admission is being built to decide, deterministically, whether a piece of scientific evidence submitted by a domain project may enter the record, and how strong a claim it can carry. It covers:
+
+- the record model: record kinds, identity rules, the canonical form and digests;
+- the ordered admission gates, from target data present to replay not reproduced;
+- the claim-ceiling calculus, which computes a claim's strength from chronology, evaluator and custodian independence and caps, so that no one asserts it;
+- receipts that separate digests the verifier recomputed from digests that were only attested;
+- the experiment adapter protocol that experiment packages implement;
+- golden vectors, published as data.
+
+Probantia Admission is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The group's seven repositories and their dependencies are described in the group map, `docs/ecosystem.md` in Probantia, which is written once the foundations are complete.
+
+**What this checkout holds:** repository validation tooling and documentation only. Full foundation qualification is in progress.
+
+There is no admit, verify or replay command, no registered record format, and no admission receipt or computed claim ceiling.
+
+**What does not exist yet:**
+- a record model or canonical-form implementation;
+- an admission gate, ceiling computation or receipt writer;
+- an adapter protocol;
+- a registered record schema;
+- any admitted record.
+
+## Boundary
+
+**What this project owns:**
+
+| Record | Scope |
+|---|---|
+| Record identity | Record kinds, identity rules, canonical form (RFC 8785) and digests; the observation basis of every value (historical as reported, conditional recomputation, independently verified, blocked by a missing source) |
+| Submission | A domain's immutable submission: its verdict carried verbatim, the projection, the replay receipt, and the rights and approval references for each use |
+| Admission receipt | Admitted, refused or pending, the first failing gate in fixed order, verified and attested digests with the attesting role, and the trust policy digest |
+| Claim ceiling | The computed reference and strength with every cap that applied; produced only at admission |
+| Adapter protocol | What the discovery cycle asks of an experiment: inspect inputs and arrays, check retention, name planted challenges, give the decision rule |
+| Golden vector package | Fixture families with hand-stated expectations, shipped as data with a manifest and digests |
+
+**Static imports:** none of the group's repositories; this is the lowest layer. A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
+
+**Records read without importing their code:**
+
+| Source | Records consumed |
+|---|---|
+| Domain projects | submissions, domain verdicts and replay receipts, as data |
+| The evidence-admission contract | the normative gates, caps and receipts this repository implements |
+| The custody envelope and the transparency log | verification results and inclusion proofs, owned and operated elsewhere |
+
+**Downstream:** Congruentia Benchmark, Probantia, Probantia Experiments, Probantia Registry, Probantia Agent Calibration and Probantia Laboratory Bridge import it.
+
+**Explicit non-claims and operating boundaries:**
+- Admission computes no scientific value and no domain verdict; it carries the domain's verdict verbatim.
+- A ceiling is computed, never asserted, and only at admission.
+- A refusal is a first-class record, never an error to be retried away.
+- A source digest that was only registered is an attestation; it does not promote a value.
+
+## Current tooling
+
+Repository controls inspect:
+- metadata and source attribution;
+- workflows and dependency alignment;
+- native documentation and repository inventory;
+- preflight orchestration.
+
+Metadata declares architecture-only maturity with empty implemented domain capability and claim inventories.
+
+- Use the exact environment in [Contributing](CONTRIBUTING.md).
+- Full CI and preflight belong in CI or in an explicitly admitted pre-push environment.
+- See [Validation](VALIDATION.md) for the maintained validation scope.
+
+## Intended evidence
+
+Every receipt will be canonical JSON with a digest sidecar, will name its trust policy and gate order, and will keep the domain verdict, the refusal and any repair as separate records. A repaired submission links to the refusal it repairs.
+
+None of the planned record schemas is registered or qualified by this foundation.
+
+## Documentation and support
+
+Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff).
+
+**Not claimed:**
+- a hosted service, released package or DOI;
+- a public CI status;
+- an admitted record, a computed ceiling or a conformance result.
+
+## Licence
+
+Source is licensed under [AGPL-3.0-or-later](LICENSE). A commercial licence is available through the contact in [NOTICE](NOTICE.md).
+
+![ANULUM](docs/assets/anulum_logo_company.jpg)
+
+![Fortis Studio](docs/assets/fortis_studio_logo.jpg)
+
+## Text and data mining reservation
+The rightsholder, Miroslav Šotek (ANULUM), expressly reserves the use of the
+works in this repository for text and data mining, including the collection of
+this content for, and its use in, training, fine-tuning or evaluating machine
+learning and artificial intelligence models, in accordance with Article 4(3) of
+Directive (EU) 2019/790 and the national provisions transposing it.
+
+No permission for such use has been granted beyond what the licence in
+`LICENSE` grants. This reservation does not change that licence: uses the
+licence permits remain permitted on its terms, including its attribution and
+share-alike conditions.
+
+Reservation made on 2026-12-03. Requests for permission: contact the
+rightsholder through the contact listed in this repository.

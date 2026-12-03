@@ -1,0 +1,12 @@
+{
+  "capabilities": [],
+  "claims": [],
+  "evidence_maturity": "architecture_only",
+  "lifecycle": "local_scaffold",
+  "qualified_owned_schema_ids": [],
+  "repository_name": "PROBANTIA-ADMISSION",
+  "source_metadata": {
+    "path": "repository-domain.json",
+    "sha256": "8798cbb5d50f1f9bb198ca8b3bdef28a2e3402c92a9c10a754653a2e3edaefd8"
+  }
+}
