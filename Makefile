@@ -101,7 +101,7 @@ shard-plan: .venv/bin/python
 	.venv/bin/python tools/ci_shards.py verify-matrix --root . --count $(SHARD_COUNT)
 	.venv/bin/python tools/ci_shards.py plan --root . --count $(SHARD_COUNT) --timings .tool-cache/shard-timings/coverage.json --output .tool-cache/shard-plan
 
-test-shard: .venv/bin/python
+test-shard: .venv/bin/python docs
 	.venv/bin/python tools/ci_shards.py verify --root . --plan .tool-cache/shard-plan --shard "$(SHARD)"
 	mkdir -p .tool-cache/shard-report/coverage
 	COVERAGE_FILE=$(CURDIR)/.tool-cache/shard-report/coverage/data .venv/bin/python -m coverage erase

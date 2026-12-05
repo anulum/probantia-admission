@@ -273,6 +273,17 @@ def test_the_actual_workflow_matrix_matches_the_selected_count(tmp_path: Path) -
     assert broken.value.path == ".github/workflows/ci.yml"
 
 
+def test_each_shard_builds_the_documentation_site_its_tests_read() -> None:
+    """Require the shard target to build the native site, which the serial preflight builds before its tests."""
+    rules = [
+        line
+        for line in (ROOT / "Makefile").read_text().splitlines()
+        if line.startswith("test-shard:")
+    ]
+    assert len(rules) == 1
+    assert "docs" in rules[0].split(":", 1)[1].split()
+
+
 def test_real_shards_combine_and_record(pytester: pytest.Pytester, tmp_path: Path) -> None:
     """Run each planned shard as a real pytest session, then combine and record them."""
     root = _repository(pytester)
