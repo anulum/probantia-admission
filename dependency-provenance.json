@@ -3735,7 +3735,7 @@
     ],
     "file_sha256": {
       ".github/dependabot.yml": "7119cdd0a4a9614d10f5bf429cb44067940285635c25569318f74ee5a15bc4c3",
-      ".github/workflows/ci.yml": "79348dc4f294b031116b8f1fc2cbe8f887c1e1a4288f820dcfd159cb38cf75fe",
+      ".github/workflows/ci.yml": "03ea6d7bffbe894c697c52331efa10aa098fab843ec214f8507a4a6e73344cdf",
       ".github/workflows/codeql.yml": "20d2aa5dc4dded0758598b910528bc4f748ebf797cfe3225ceebdaa38b4c59df",
       ".github/workflows/docs.yml": "b43453b710f3bdcab2ee12d050ff38451ae852fdfc61e0ec9e4a51a5b933e69e",
       ".github/workflows/pre-commit.yml": "4e8ed848af3ced0a2d43c25863082058eabe8d107908be07d29da6cbf046e7f0",
@@ -3743,14 +3743,14 @@
       ".github/workflows/scorecard.yml": "12e5cb8d001c8223742b668c81b6279ef1eb5ba2759606737f4b2ca23d8bcb78",
       ".github/workflows/security-audit.yml": "de90bcdccde0e855565ed7f6a08066b00b775908ba3a47d519245eba6a305bae",
       ".pre-commit-config.yaml": "d649d8b0f076c62220bdca28430d15d3db5303ec0bb58f8755a693a6fce7e1d3",
-      "Makefile": "cb481324a3dbcae479c5f3117547766f0275f13fb90e0a5a3b3f2f40fcdb2052",
+      "Makefile": "c1008bb9e4580b5ba72bfc7cbac1d6cdf500afa7c51439d20905a2bc1e4b0fdb",
       "native-tool-provenance.json": "b455ac3e83516477c3a1214a4d1f7c392f9946f96bafd2515b0af1b094cd7989",
       "pyproject.toml": "08576562610930d6156b63ab3d8d3defe1caf081b00b0cad48fb445737cf1363",
       "requirements-dev.in": "64694861a0dc5b51b02fd5f78f2389baca5a4ed29a82268c895991f65c2070a9",
       "requirements-dev.txt": "a47e1b8327aafe458fd251a7e8dafde9d55dd6be929be570bff2915216681dc2",
       "requirements-rejection.in": "f14a2ae942fc53c787fb1f0060a47dd3ce8f7dcc46483dd6a314e51c48f6188b",
       "requirements-rejection.txt": "cb63b2cee8a86292bfa598617c8bb00310b10a8aa866a4498f63c3cef3a345e1",
-      "workflow-provenance.json": "2a1976eba21001ce9aabef487b62303a24b96e2dc3a85a1e3f73393728426827"
+      "workflow-provenance.json": "69389d8421311ae6372eba53344924233cfff4391d77db5b29e8cb3ccde993a5"
     },
     "installed_metadata_sha256": {
       "mkdocs-1.6.1.dist-info/METADATA": "fc27725a75617c8fa3a63108f1086ec2149071d6f8edf790a30b586f7700b34e",
