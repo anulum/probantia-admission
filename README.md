@@ -20,6 +20,7 @@ PROBANTIA-ADMISSION — repository foundation
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![REUSE status](https://api.reuse.software/badge/github.com/anulum/probantia-admission)](https://api.reuse.software/info/github.com/anulum/probantia-admission)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17490/badge)](https://www.bestpractices.dev/projects/17490)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/anulum/probantia-admission/badge)](https://scorecard.dev/viewer/?uri=github.com/anulum/probantia-admission)
 
 Probantia Admission is being built to decide, deterministically, whether a piece of scientific evidence submitted by a domain project may enter the record, and how strong a claim it can carry. It covers:
 
