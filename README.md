@@ -21,6 +21,7 @@ PROBANTIA-ADMISSION — repository foundation
 [![REUSE status](https://api.reuse.software/badge/github.com/anulum/probantia-admission)](https://api.reuse.software/info/github.com/anulum/probantia-admission)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17490/badge)](https://www.bestpractices.dev/projects/17490)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/anulum/probantia-admission/badge)](https://scorecard.dev/viewer/?uri=github.com/anulum/probantia-admission)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24905848.svg)](https://doi.org/10.5281/zenodo.24905848)
 
 Probantia Admission is being built to decide, deterministically, whether a piece of scientific evidence submitted by a domain project may enter the record, and how strong a claim it can carry. It covers:
 
@@ -97,10 +98,10 @@ None of the planned record schemas is registered or qualified by this foundation
 
 ## Documentation and support
 
-Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff).
+Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
 
 **Not claimed:**
-- a hosted service, released package or DOI;
+- a hosted service or released package;
 - a public CI status;
 - an admitted record, a computed ceiling or a conformance result.
 
