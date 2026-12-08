@@ -18,10 +18,10 @@ from pathlib import Path
 
 MAX_BYTES = 2_097_152
 SELECTED_INPUTS = {
-    "mkdocs.yml": "3552436fae7375fa2441dd79608c9d1b6975e0d74fd5a84c97a862b5e6dbc7e1",
+    "mkdocs.yml": "21822a284875f07358fecd1655ffa7fbd7d21c082da13290db7f8368c59d8f02",
     "tools/documentation_hooks.py": "f6d045a5dc518dfa3ad7bd2dea629d772022c0f939307663ce0b8617ca149870",
-    "CITATION.cff": "8789d08333e595bcfd08419312e2186ba0e4dbf7b85ab91e650452b5db9cf9a0",
-    ".zenodo.json": "b776b6eda06f30ab9f8f0ec8a0238082a53573f387278c88b0e6b8c41fca30d5",
+    "CITATION.cff": "0cb0b4de6d666e27c04b5b66d1ebe469c422fa7142ef1d0d6a21efe23e0a96ed",
+    ".zenodo.json": "a240ba6a344792624c5c3adf2f1224aa5ec2cf730d5e2e5f681a6868d54540aa",
 }
 ROOT_DOCUMENTS = frozenset(
     {
@@ -54,6 +54,8 @@ RENDERED_ROOT_DOCUMENTS = frozenset(
 API_MODULES = frozenset(
     {
         "ci_shards",
+        "release_check",
+        "release_assets",
         "shard_observations",
         "check_repository_metadata",
         "check_source_provenance",
@@ -69,11 +71,16 @@ API_MODULES = frozenset(
         "check_repository_inventory",
         "preflight",
         "preflight_checks",
-        "release_check",
         "command_runner",
         "repository_policy",
         "repository_tree",
         "repository_git",
+        "capability_grounding",
+        "wheel_boundary",
+        "repro_build",
+        "guard_mutation",
+        "probantia_admission.describe",
+        "probantia_admission.command",
     }
 )
 PRIVATE_PARTS = frozenset({"internal", ".coordination", "agentic-shared", "agentic_project_memory"})
@@ -83,8 +90,9 @@ FORBIDDEN_TEXT = re.compile(
     r"\b(?:codex|claude|openai|chatgpt|gemini)\b|\b(?:INFRA-|RWARCH-\d+\b)",
     re.IGNORECASE,
 )
-# The public README carries exactly three static support badges with live targets:
-# GitHub Sponsors, Buy Me a Coffee and the AGPL licence. Any other shields image is refused.
+# The public README carries three static support badges with live targets: GitHub Sponsors,
+# Buy Me a Coffee and the AGPL licence. After the release transition the PyPI version badge in
+# RELEASE_LINKS joins them. Any other shields image is refused.
 UNSUPPORTED_CLAIM = re.compile(
     r"10\.\d{4,9}/|doi\.org/|"
     r"img\.shields\.io/(?!badge/(?:"
@@ -96,6 +104,18 @@ UNSUPPORTED_CLAIM = re.compile(
     r"probantia-admission\s+(?:admit|verify|replay)\b",
     re.IGNORECASE,
 )
+
+# After the release transition (lifecycle release_or_deployment) exactly these release references are
+# admitted. A link (href or src) is admitted only when its whole value is one of RELEASE_LINKS or this
+# repository's release tag of the declared package version (RELEASE_TAG_URL_PREFIX plus ``v`` and the
+# version). Visible text admits only the install commands in RELEASE_COMMANDS, each as a whole command
+# that names no other package, version, extra or source. Every other form stays refused.
+RELEASE_LINKS = (
+    "https://img.shields.io/pypi/v/probantia-admission",
+    "https://pypi.org/project/probantia-admission/",
+)
+RELEASE_TAG_URL_PREFIX = "https://github.com/anulum/probantia-admission/releases/tag/"
+RELEASE_COMMANDS = ("uv pip install probantia-admission", "pip install probantia-admission")
 
 # The repository's Zenodo concept DOI, which always resolves to its newest archived release. Once
 # CITATION.cff declares it (``doi:`` followed by CONCEPT_DOI), a link (href or src) whose whole value

@@ -1,0 +1,59 @@
+{
+  "cases": [
+    {
+      "argv": [
+        "probantia-admission",
+        "describe"
+      ],
+      "exit": 0,
+      "files": {},
+      "name": "describe",
+      "report": {
+        "capabilities": [],
+        "claims": [],
+        "evidence_maturity": "architecture_only",
+        "repository": "PROBANTIA-ADMISSION",
+        "status": "described"
+      }
+    },
+    {
+      "argv": [
+        "probantia-admission",
+        "describe",
+        "now"
+      ],
+      "exit": 4,
+      "files": {},
+      "name": "describe-extra-argument",
+      "report": {
+        "code": "invalid_arguments",
+        "status": "invalid_invocation"
+      }
+    },
+    {
+      "argv": [
+        "probantia-admission",
+        "admit"
+      ],
+      "exit": 4,
+      "files": {},
+      "name": "unknown-group",
+      "report": {
+        "code": "invalid_arguments",
+        "status": "invalid_invocation"
+      }
+    },
+    {
+      "argv": [
+        "probantia-admission"
+      ],
+      "exit": 4,
+      "files": {},
+      "name": "no-group",
+      "report": {
+        "code": "invalid_arguments",
+        "status": "invalid_invocation"
+      }
+    }
+  ]
+}
