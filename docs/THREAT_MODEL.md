@@ -23,12 +23,14 @@ Foundation qualification is in progress.
 ## Future domain inputs
 
 **Supplied data, with no authority.** The following inputs are treated strictly as supplied data:
+
 - domain submissions and their verdicts;
 - replay receipts and projections;
 - rights and approval references;
 - custody verification results.
 
 They grant no authority to:
+
 - raise a ceiling;
 - skip a gate;
 - turn an attested digest into a verified one.

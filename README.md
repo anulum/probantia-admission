@@ -39,6 +39,7 @@ Probantia Admission is part of the **Scientific Discovery and Experimentation** 
 There is no admit, verify or replay command, no registered record format, and no admission receipt or computed claim ceiling.
 
 **What does not exist yet:**
+
 - a record model or canonical-form implementation;
 - an admission gate, ceiling computation or receipt writer;
 - an adapter protocol;
@@ -71,6 +72,7 @@ There is no admit, verify or replay command, no registered record format, and no
 **Downstream:** Congruentia Benchmark, Probantia, Probantia Experiments, Probantia Registry, Probantia Agent Calibration and Probantia Laboratory Bridge import it.
 
 **Explicit non-claims and operating boundaries:**
+
 - Admission computes no scientific value and no domain verdict; it carries the domain's verdict verbatim.
 - A ceiling is computed, never asserted, and only at admission.
 - A refusal is a first-class record, never an error to be retried away.
@@ -79,6 +81,7 @@ There is no admit, verify or replay command, no registered record format, and no
 ## Current tooling
 
 Repository controls inspect:
+
 - metadata and source attribution;
 - workflows and dependency alignment;
 - native documentation and repository inventory;
@@ -101,6 +104,7 @@ None of the planned record schemas is registered or qualified by this foundation
 Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
 
 **Not claimed:**
+
 - a hosted service or released package;
 - a public CI status;
 - an admitted record, a computed ceiling or a conformance result.
@@ -126,6 +130,7 @@ Source is licensed under [AGPL-3.0-or-later](LICENSE). A commercial licence is a
 </p>
 
 ## Text and data mining reservation
+
 The rightsholder, Miroslav Šotek (ANULUM), expressly reserves the use of the
 works in this repository for text and data mining, including the collection of
 this content for, and its use in, training, fine-tuning or evaluating machine

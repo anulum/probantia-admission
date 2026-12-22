@@ -13,6 +13,7 @@ PROBANTIA-ADMISSION — repository foundation
 ## Current foundation
 
 **Being qualified:**
+
 - repository identity and legal texts;
 - architecture and governance;
 - native documentation;
@@ -28,12 +29,14 @@ PROBANTIA-ADMISSION — repository foundation
 4. **The experiment adapter protocol,** with its first adapter in Probantia Experiments.
 
 **Enrolled with every implementation change:**
+
 - strict native typing and linting;
 - native documentation;
 - meaningful statement and branch coverage;
 - affected boundary tests and benchmarks.
 
 **Requires its own evidence and explicit approval:**
+
 - publication of golden vectors as a public data stream;
 - public activation and release.
 

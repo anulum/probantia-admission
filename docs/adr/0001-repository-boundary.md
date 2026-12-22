@@ -17,6 +17,7 @@ Evidence from several domain projects must be judged by one rule. If each domain
 ## Decision
 
 **What Probantia Admission owns:**
+
 - record identity;
 - submission;
 - admission receipt;
@@ -43,6 +44,7 @@ Evidence from several domain projects must be judged by one rule. If each domain
 **What it cannot qualify:** unimplemented schemas, checks or records.
 
 **Architectural consequences:**
+
 - Every other repository of the group depends on this one, and it depends on none of them.
 - A change to a gate or a cap is a new version of the contract it implements, never a silent edit.
 - A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
