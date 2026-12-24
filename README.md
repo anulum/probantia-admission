@@ -35,7 +35,7 @@ Probantia Admission is being built to decide, deterministically, whether a piece
 
 Probantia Admission is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-**What this checkout holds:** repository validation tooling and documentation only. Full foundation qualification is in progress.
+**What this checkout holds:** the package `probantia-admission`, which prints the declared design and implements none of it, with the repository's validation tooling and documentation. Full foundation qualification is in progress.
 
 There is no admit, verify or replay command, no registered record format, and no admission receipt or computed claim ceiling.
 
@@ -107,7 +107,6 @@ Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting
 **Not claimed:**
 
 - a hosted service or released package;
-- a public CI status;
 - an admitted record, a computed ceiling or a conformance result.
 
 ## Licence
