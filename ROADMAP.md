@@ -38,6 +38,6 @@ PROBANTIA-ADMISSION — repository foundation
 **Requires its own evidence and explicit approval:**
 
 - publication of golden vectors as a public data stream;
-- public activation and release.
+- publication of the package and each further release.
 
 No availability date is promised. No performance or productivity gain is promised either.

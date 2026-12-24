@@ -10,7 +10,7 @@ PROBANTIA-ADMISSION — repository foundation
 
 # Probantia Admission
 
-Probantia Admission is being built to decide, deterministically, whether submitted scientific evidence may enter the record and how strong a claim it can carry: record identity, ordered gates, computed claim ceilings, receipts and golden vectors. Its current executable surface is repository validation tooling. It has no admit, verify or replay command, no registered record format and no admission receipt.
+Probantia Admission is being built to decide, deterministically, whether submitted scientific evidence may enter the record and how strong a claim it can carry: record identity, ordered gates, computed claim ceilings, receipts and golden vectors. Its current executable surface is the package `probantia-admission`, whose command prints the declared design, and repository validation tooling. It has no admit, verify or replay command, no registered record format and no admission receipt.
 
 A ceiling is computed, never asserted, and a refusal is a first-class record.
 
