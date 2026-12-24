@@ -17,9 +17,9 @@
   "qualified_owned_schema_ids": [],
   "repository_name": "PROBANTIA-ADMISSION",
   "tooling_python": {
-    "actual_version": "3.13.16",
+    "actual_version": "3.13.18",
     "design_baseline": "3.13",
-    "development_lock_sha256": "3508e76275634fb89bd66bcf4b49dfbec8b1444a8238b10b37f8b1fa8abc9ccc",
+    "development_lock_sha256": "c802f38158ed0bf6eacd6478803e4e20edab1460626866971423485f4eff5c66",
     "supported_range": ">=3.13.16,<3.14"
   }
 }
