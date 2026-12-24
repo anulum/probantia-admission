@@ -5848,14 +5848,16 @@
       ".github/workflows/scorecard.yml": "b792a4d74dfa32753eebfe2b4463662e4ec32c6f31897d750ca12f3d2bd14835",
       ".github/workflows/security-audit.yml": "83ab319148b931ec869a04232a19c47633c2f9189506cd1163961383ef3430ef",
       ".pre-commit-config.yaml": "50dc31b6d9a7dff00486a69e1e7d049af3053497cc51d801b446dc97534905b1",
-      "Makefile": "3d1e3b22502f9b2a1c6485b72b597753fa4e1354c9ec1d269e3cd72b41cb751e",
+      "Makefile": "71c32fdfb364781f384ae3b4abca19a24c2109ec726e1b98b52a47e254f78c0c",
       "native-tool-provenance.json": "2c5c0225806e3ed19373c04f9c7258856e2d9b241c249ec538b0e41e89716d6f",
       "pyproject.toml": "b8dfc3f37cccef8724b579668dc60f19bb1d1c8212796d4a061c2d6e7eacfba8",
       "requirements-dev.in": "c6188e610774f3412c0b5ff45c9eeebc9f6f8df77d3eb7462187ad5e74ed3a57",
       "requirements-dev.txt": "eede5a5ac2748810ad765d64513ec431a0ec0a4d2839888db2c24376b2e05da7",
+      "requirements-diffoscope.in": "4541d2c5e96ba2548b8394d927ba47c92987462d5317233635420d887b66c989",
+      "requirements-diffoscope.txt": "63bb1d51292ef3996dbb06ef9ada1fca2de8b0ca5e433de95c9b824e92001fb7",
       "requirements-rejection.in": "f14a2ae942fc53c787fb1f0060a47dd3ce8f7dcc46483dd6a314e51c48f6188b",
       "requirements-rejection.txt": "cb63b2cee8a86292bfa598617c8bb00310b10a8aa866a4498f63c3cef3a345e1",
-      "workflow-provenance.json": "e8a91a7142c2d02e884f25398327cdc84823c18cb1fa0176750f6d0fff580757"
+      "workflow-provenance.json": "3096cbd1452800c576f27304d978c9cda36c8a6850b1a40571eb2e20a993b287"
     },
     "installed_metadata_sha256": {
       "mkdocs-1.6.1.dist-info/METADATA": "fc27725a75617c8fa3a63108f1086ec2149071d6f8edf790a30b586f7700b34e",
