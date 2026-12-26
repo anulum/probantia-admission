@@ -14,7 +14,7 @@ from pathlib import Path
 
 from check_repository_metadata import LIFECYCLE, SCOPE
 
-PROVENANCE_SHA256 = "c7b4e8f61d2fc41d95baf9a12d4c2e2914a292bc3b912ad85b15dbb4b13711c0"
+PROVENANCE_SHA256 = "4e8b1411a30e858c0b6bbc72fd4120cedc835c7df0101ce82f2178f7cd612885"
 ROLES = {
     "ci.yml": "correctness",
     "pre-commit.yml": "hook-parity",
@@ -110,7 +110,7 @@ def _harden_step(endpoint_class: str) -> dict[str, object]:
 
 
 HARDEN_STEPS = {name: _harden_step(name) for name in EGRESS_ENDPOINTS}
-#: The package publication jobs have no audit record yet and keep audit mode until a release run records them.
+#: Jobs that run for a release only have one recorded run so far and keep audit mode until more have recorded them.
 HARDEN_AUDIT_STEP: dict[str, object] = {
     "name": "Audit the runner's network egress",
     "uses": HARDEN_RUNNER,
