@@ -71,7 +71,7 @@ There is no admit, verify or replay command, no registered record format, and no
 | The evidence-admission contract | the normative gates, caps and receipts this repository implements |
 | The custody envelope and the transparency log | verification results and inclusion proofs, owned and operated elsewhere |
 
-**Downstream:** Congruentia Benchmark, Probantia, Probantia Experiments, Probantia Registry, Probantia Agent Calibration and Probantia Laboratory Bridge import it.
+**Planned downstream:** Congruentia Benchmark, Probantia, Probantia Experiments, Probantia Registry, Probantia Agent Calibration and Probantia Laboratory Bridge import it.
 
 **Explicit non-claims and operating boundaries:**
 
@@ -107,7 +107,7 @@ The [documentation](https://anulum.github.io/probantia-admission/) has a tutoria
 
 **Not claimed:**
 
-- a hosted service or released package;
+- a hosted service or a package on PyPI;
 - an admitted record, a computed ceiling or a conformance result.
 
 ## Licence
