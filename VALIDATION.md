@@ -66,15 +66,15 @@ The second implemented capability is the claim-ceiling calculus, the function `p
 
 The third implemented capability is the decision of the ten gates, `probantia_admission.gates.decide` and `probantia_admission.gates.refusals`.
 
-**What its tests establish** (`tests/test_gates.py`, `tests/test_conformance_fixtures.py`):
+**What its tests establish** (`tests/test_gates.py`, `tests/test_conformance_cases.py`):
 
 - each gate refuses for its own ground and names the artefacts it is about, and a sound submission passes all ten;
 - for each pair of gates that can refuse one submission together, the earlier one decides, whatever the order of the facts. One pair cannot occur, because an envelope has one state;
-- the 236 fixtures of the contract's conformance package, computed again from their description, have the digests of its manifest, and each is decided as it expects;
+- each of the 300 cases of the conformance package for the contract's claim ceiling gets the decision that the tests state: by the digests of version 0.2.0 for its 236 cases, and for the 64 later ones by results that the tests state without asking the package;
 - every digest that a submission cites is listed in its role, a listed record that nothing cites is refused, and each role is held to its bytes, its owner and its attempt;
 - a submission that contradicts itself is refused before any gate looks at it.
 
-**Limits.** The facts of a submission are taken as stated where nothing here can check them; the page of the gates in the documentation lists them. The fixtures say nothing on the ground for a superseded artefact.
+**Limits.** The facts of a submission are taken as stated where nothing here can check them; the page of the gates in the documentation lists them. The contract names no ground for a superseded artefact; the seventh is our reading, and the package states it as one.
 
 ## Submission
 

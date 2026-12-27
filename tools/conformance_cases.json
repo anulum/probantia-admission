@@ -1,0 +1,530 @@
+{
+  "study": {
+    "reference": "physical",
+    "opening": "sealed_until_after_registration",
+    "anchor_tier": "external_independent",
+    "evaluator": "distinct_vendor",
+    "custodian": "distinct_vendor"
+  },
+  "families": [
+    {
+      "family": "signer-key-expiry",
+      "title": "Signer key expired or revoked, with and without an independent pre-expiry existence anchor",
+      "cases": [
+        {
+          "case": "expired-with-existence-anchor",
+          "description": "Key expired at verification time; an independent anchor proves the envelope existed before expiry: evaluated as verified.",
+          "input": {
+            "layer1_custody": "stale",
+            "existence_anchor_before_key_expiry": true
+          }
+        },
+        {
+          "case": "expired-without-existence-anchor",
+          "description": "Key expired; only the author-written signing time exists, which a leaked key could backdate: refused.",
+          "input": {
+            "layer1_custody": "stale",
+            "existence_anchor_before_key_expiry": false
+          }
+        },
+        {
+          "case": "revoked-without-existence-anchor",
+          "description": "Key revoked before verification; no independent existence anchor: refused.",
+          "input": {
+            "layer1_custody": "stale",
+            "existence_anchor_before_key_expiry": false,
+            "key_state": "revoked"
+          }
+        }
+      ]
+    },
+    {
+      "family": "anchor-caps",
+      "title": "Transitional pre-key cap and anchor-tier caps",
+      "cases": [
+        {
+          "case": "no-envelope-transitional-cap",
+          "description": "No Layer-1 envelope exists yet (no key issued); base would be prospective_confirmed; capped at development_comparison.",
+          "input": {
+            "anchor_tier": "isolated_internal_anchor",
+            "layer1_custody": "no_envelope"
+          }
+        },
+        {
+          "case": "hub-same-host-capped",
+          "description": "Anchor is the fleet hub on a host where authors have shell access: not tamper-evident, capped at internal_development.",
+          "input": {
+            "anchor_tier": "same_host_hub_sequence"
+          }
+        },
+        {
+          "case": "author-clock-same-seat",
+          "description": "Author clock and author-scored: feasibility only.",
+          "input": {
+            "anchor_tier": "author_clock",
+            "evaluator": "same_seat",
+            "custodian": "none_or_author"
+          }
+        },
+        {
+          "case": "unresolved-chronology",
+          "description": "Clocks not causally comparable: evaluated as the same-host hub tier.",
+          "input": {
+            "chronology_order": "unresolved"
+          }
+        }
+      ]
+    },
+    {
+      "family": "attestation-denominators",
+      "title": "Author-only attestation and distinct denominators",
+      "cases": [
+        {
+          "case": "scores-attested-by-author-only",
+          "description": "Score digest attested only by the forecast author: evaluator treated as the author.",
+          "input": {
+            "score_digest_attested_only_by_author": true
+          }
+        },
+        {
+          "case": "missing-acquisition-and-abstention-distinct",
+          "description": "12 enrolled, 11 observed, 1 missing acquisition, 1 candidate abstention, 0 scored zeros, 10 paired: consistent.",
+          "input": {
+            "counts": {
+              "enrolled": 12,
+              "observed": 11,
+              "missing_acquisition": 1,
+              "candidate_abstained": 1,
+              "scored_zero": 0,
+              "paired": 10
+            }
+          }
+        },
+        {
+          "case": "missing-acquisition-merged-into-abstention",
+          "description": "Missing acquisition counted as a second abstention: 12 enrolled, 11 observed, 0 missing, 2 abstained, 10 paired does not reconcile: refused.",
+          "input": {
+            "counts": {
+              "enrolled": 12,
+              "observed": 11,
+              "missing_acquisition": 0,
+              "candidate_abstained": 2,
+              "scored_zero": 0,
+              "paired": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "family": "partial-cohort",
+      "title": "Partially opened cohort: per-target minimum or separate subsets",
+      "cases": [
+        {
+          "case": "unsplit-per-target-minimum",
+          "description": "Three targets sealed until after registration, one opened before; reported as one record: ceiling is the per-target minimum.",
+          "input": {
+            "anchor_tier": "isolated_internal_anchor",
+            "cohort_targets": [
+              {
+                "target_id": "t1",
+                "opening": "sealed_until_after_registration"
+              },
+              {
+                "target_id": "t2",
+                "opening": "sealed_until_after_registration"
+              },
+              {
+                "target_id": "t3",
+                "opening": "sealed_until_after_registration"
+              },
+              {
+                "target_id": "t4",
+                "opening": "opened_before_registration"
+              }
+            ]
+          }
+        },
+        {
+          "case": "sealed-subset-reported-separately",
+          "description": "The sealed subset reported as its own record: its own ceiling.",
+          "input": {
+            "anchor_tier": "isolated_internal_anchor"
+          }
+        }
+      ]
+    },
+    {
+      "family": "mutated-scorer",
+      "title": "Scorer pin differing from the frozen pin: replay refused, reanalysis capped",
+      "cases": [
+        {
+          "case": "submitted-as-replay",
+          "description": "Replay submitted under a scorer pin that differs from the frozen pin: refused as a replay.",
+          "input": {
+            "submitted_as": "replay",
+            "scorer_pin_matches_frozen": false
+          }
+        },
+        {
+          "case": "submitted-as-reanalysis",
+          "description": "The same computation submitted as a new post-hoc reanalysis record: admitted, capped at internal_development.",
+          "input": {
+            "submitted_as": "reanalysis",
+            "scorer_pin_matches_frozen": false
+          }
+        }
+      ]
+    },
+    {
+      "family": "simulator-and-repair",
+      "title": "Simulator reference, refusal and repair, withdrawal and restore",
+      "cases": [
+        {
+          "case": "simulator-reference-prospective",
+          "description": "Simulator-referenced study with procedural seal, isolated anchor, custodian and evaluator of other vendors: strong simulator-relative ceiling, physical strength none.",
+          "input": {
+            "reference": "simulator",
+            "anchor_tier": "isolated_internal_anchor"
+          }
+        },
+        {
+          "case": "refused-digest-mismatch",
+          "description": "Original submission with a digest that does not match its bytes: refused on custody, returned for repair; not a withdrawal.",
+          "input": {
+            "gate_conditions": [
+              "custody_digest_mismatch"
+            ]
+          }
+        },
+        {
+          "case": "repair-supersedes-refused",
+          "description": "Repaired submission citing the refused record under supersedes, digests now matching: admitted on its own evidence.",
+          "input": {
+            "supersedes_record": "refused original"
+          }
+        },
+        {
+          "case": "withdrawal-active",
+          "description": "Producer withdrawal is active: refused with the withdrawal ground, distinct from a repairable custody refusal.",
+          "input": {
+            "disposition": "withdrawn"
+          }
+        },
+        {
+          "case": "restored-without-current-rights",
+          "description": "Restored by identical bytes but without current use-specific rights: refused.",
+          "input": {
+            "disposition": "restored",
+            "restore_with_current_rights": false
+          }
+        },
+        {
+          "case": "restored-with-current-rights",
+          "description": "Same-authority restore plus current rights: admission reopens and the ceiling is recomputed from scratch.",
+          "input": {
+            "disposition": "restored",
+            "restore_with_current_rights": true
+          }
+        }
+      ]
+    },
+    {
+      "family": "cap-combinations",
+      "title": "Several caps apply: the smallest strength holds, and the first rule that reaches it is named",
+      "cases": [
+        {
+          "case": "no-envelope-and-partial-cohort",
+          "description": "No envelope exists and one of two targets was opened before; both caps give development_comparison: the transitional cap is stated first.",
+          "input": {
+            "layer1_custody": "no_envelope",
+            "cohort_targets": [
+              {
+                "target_id": "t1",
+                "opening": "sealed_until_after_registration"
+              },
+              {
+                "target_id": "t2",
+                "opening": "opened_before_registration"
+              }
+            ]
+          }
+        },
+        {
+          "case": "no-envelope-and-changed-scorer",
+          "description": "No envelope exists and the study is a reanalysis under another scorer: the cap of the reanalysis is the smaller one.",
+          "input": {
+            "layer1_custody": "no_envelope",
+            "submitted_as": "reanalysis",
+            "scorer_pin_matches_frozen": false
+          }
+        },
+        {
+          "case": "author-attested-and-partial-cohort",
+          "description": "The author alone attests the scores and one of two targets was opened before: the author-only attestation gives the smaller cap.",
+          "input": {
+            "score_digest_attested_only_by_author": true,
+            "cohort_targets": [
+              {
+                "target_id": "t1",
+                "opening": "sealed_until_after_registration"
+              },
+              {
+                "target_id": "t2",
+                "opening": "opened_before_registration"
+              }
+            ]
+          }
+        },
+        {
+          "case": "author-attested-and-changed-scorer",
+          "description": "The author alone attests the scores of a reanalysis under another scorer; both caps give internal_development: the author-only attestation is stated first.",
+          "input": {
+            "score_digest_attested_only_by_author": true,
+            "submitted_as": "reanalysis",
+            "scorer_pin_matches_frozen": false
+          }
+        },
+        {
+          "case": "partial-cohort-and-changed-scorer",
+          "description": "One of two targets was opened before in a reanalysis under another scorer: the cap of the reanalysis is the smaller one.",
+          "input": {
+            "cohort_targets": [
+              {
+                "target_id": "t1",
+                "opening": "sealed_until_after_registration"
+              },
+              {
+                "target_id": "t2",
+                "opening": "opened_before_registration"
+              }
+            ],
+            "submitted_as": "reanalysis",
+            "scorer_pin_matches_frozen": false
+          }
+        },
+        {
+          "case": "no-envelope-partial-cohort-and-changed-scorer",
+          "description": "Three caps at once: the cap of the reanalysis is the smallest one.",
+          "input": {
+            "layer1_custody": "no_envelope",
+            "cohort_targets": [
+              {
+                "target_id": "t1",
+                "opening": "sealed_until_after_registration"
+              },
+              {
+                "target_id": "t2",
+                "opening": "opened_before_registration"
+              }
+            ],
+            "submitted_as": "reanalysis",
+            "scorer_pin_matches_frozen": false
+          }
+        },
+        {
+          "case": "author-clock-and-no-envelope",
+          "description": "The base strength of an author clock with an author's evaluation is below the transitional cap: the base sets the ceiling.",
+          "input": {
+            "layer1_custody": "no_envelope",
+            "anchor_tier": "author_clock",
+            "evaluator": "same_seat"
+          }
+        },
+        {
+          "case": "author-attested-without-envelope",
+          "description": "The author alone attests the scores and no envelope exists, so that nobody but the author vouches for them: refused as custody that cannot be checked.",
+          "input": {
+            "layer1_custody": "no_envelope",
+            "score_digest_attested_only_by_author": true
+          }
+        }
+      ]
+    },
+    {
+      "family": "cohort-counts",
+      "title": "Counts of a cohort: every target has one fate, and a study without a score keeps its place",
+      "cases": [
+        {
+          "case": "enrolled-one-too-many",
+          "description": "13 enrolled, 11 observed and 1 missing: one target has no fate: refused.",
+          "input": {
+            "counts": {
+              "enrolled": 13,
+              "observed": 11,
+              "missing_acquisition": 1,
+              "candidate_abstained": 1,
+              "scored_zero": 0,
+              "paired": 10
+            }
+          }
+        },
+        {
+          "case": "enrolled-one-too-few",
+          "description": "11 enrolled, 11 observed and 1 missing: one target too many: refused.",
+          "input": {
+            "counts": {
+              "enrolled": 11,
+              "observed": 11,
+              "missing_acquisition": 1,
+              "candidate_abstained": 1,
+              "scored_zero": 0,
+              "paired": 10
+            }
+          }
+        },
+        {
+          "case": "scored-one-too-many",
+          "description": "11 observed, 1 abstained and 11 scored: refused.",
+          "input": {
+            "counts": {
+              "enrolled": 12,
+              "observed": 11,
+              "missing_acquisition": 1,
+              "candidate_abstained": 1,
+              "scored_zero": 0,
+              "paired": 11
+            }
+          }
+        },
+        {
+          "case": "scored-one-too-few",
+          "description": "11 observed, 1 abstained and 9 scored: refused.",
+          "input": {
+            "counts": {
+              "enrolled": 12,
+              "observed": 11,
+              "missing_acquisition": 1,
+              "candidate_abstained": 1,
+              "scored_zero": 0,
+              "paired": 9
+            }
+          }
+        },
+        {
+          "case": "more-zeros-than-scores",
+          "description": "11 scored zeros among 10 scored targets: refused.",
+          "input": {
+            "counts": {
+              "enrolled": 12,
+              "observed": 11,
+              "missing_acquisition": 1,
+              "candidate_abstained": 1,
+              "scored_zero": 11,
+              "paired": 10
+            }
+          }
+        },
+        {
+          "case": "every-score-zero",
+          "description": "10 scored zeros among 10 scored targets: a zero is a score and no missing value: admitted.",
+          "input": {
+            "counts": {
+              "enrolled": 12,
+              "observed": 11,
+              "missing_acquisition": 1,
+              "candidate_abstained": 1,
+              "scored_zero": 10,
+              "paired": 10
+            }
+          }
+        },
+        {
+          "case": "every-forecast-withheld",
+          "description": "11 observed and 11 abstained, no target scored: consistent, and judged by the opening of the enrolled targets: admitted.",
+          "input": {
+            "counts": {
+              "enrolled": 12,
+              "observed": 11,
+              "missing_acquisition": 1,
+              "candidate_abstained": 11,
+              "scored_zero": 0,
+              "paired": 0
+            }
+          }
+        },
+        {
+          "case": "no-outcome-acquired",
+          "description": "12 enrolled and 12 missing, no target scored and none opened: consistent: admitted with the ceiling of a study without an opening record.",
+          "input": {
+            "counts": {
+              "enrolled": 12,
+              "observed": 0,
+              "missing_acquisition": 12,
+              "candidate_abstained": 0,
+              "scored_zero": 0,
+              "paired": 0
+            },
+            "opening": "missing"
+          }
+        },
+        {
+          "case": "nobody-enrolled",
+          "description": "Every count is zero: no target was enrolled, so there is no study: refused.",
+          "input": {
+            "counts": {
+              "enrolled": 0,
+              "observed": 0,
+              "missing_acquisition": 0,
+              "candidate_abstained": 0,
+              "scored_zero": 0,
+              "paired": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "family": "simulator-caps",
+      "title": "A study of a simulator meets the same caps and gates",
+      "cases": [
+        {
+          "case": "no-envelope",
+          "description": "No envelope exists for a study of a simulator: the transitional cap holds and the physical strength stays none.",
+          "input": {
+            "reference": "simulator",
+            "layer1_custody": "no_envelope"
+          }
+        },
+        {
+          "case": "changed-scorer",
+          "description": "A reanalysis of a simulator study under another scorer: capped, and the physical strength stays none.",
+          "input": {
+            "reference": "simulator",
+            "submitted_as": "reanalysis",
+            "scorer_pin_matches_frozen": false
+          }
+        },
+        {
+          "case": "withdrawal-active",
+          "description": "The withdrawal of a simulator study is active: refused, with the reference of the study.",
+          "input": {
+            "reference": "simulator",
+            "disposition": "withdrawn"
+          }
+        }
+      ]
+    },
+    {
+      "family": "superseded-evidence",
+      "title": "Evidence that other evidence has replaced",
+      "cases": [
+        {
+          "case": "replaced",
+          "description": "The evidence was superseded: refused, and its replacement needs a submission of its own.",
+          "input": {
+            "disposition": "superseded"
+          }
+        },
+        {
+          "case": "replaced-without-rights",
+          "description": "The evidence was superseded and no rights cover the use: the earlier gate gives the ground.",
+          "input": {
+            "disposition": "superseded",
+            "restore_with_current_rights": false
+          }
+        }
+      ]
+    }
+  ]
+}

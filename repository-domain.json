@@ -5,7 +5,7 @@
       "evidence": {
         "coverage_scope": "src/probantia_admission",
         "test_modules": [
-          "tests/test_conformance_fixtures.py",
+          "tests/test_conformance_cases.py",
           "tests/test_gates.py"
         ],
         "validation_anchor": "admission-gates"

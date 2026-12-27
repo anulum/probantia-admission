@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import ast
 import contextlib
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -21,6 +22,8 @@ from process_exit import run_main
 
 ROOT = Path(__file__).resolve().parents[1]
 START = "raise SystemExit(run_main(main))"
+# These commands use the package itself, so their documented call names its folder.
+WITH_PACKAGE = {"conformance_package.py"}
 
 
 def _started(path: Path) -> list[str]:
@@ -48,10 +51,17 @@ def test_every_maintained_command_starts_in_the_one_function() -> None:
 def test_a_command_whose_output_is_refused_ends_with_three(name: str) -> None:
     """End the real process with 3, and without a word, on a full device and on a closed output."""
     command = [sys.executable, str(ROOT / "tools" / name), "--help"]
+    environment = {**os.environ, **({"PYTHONPATH": "src"} if name in WITH_PACKAGE else {})}
     with Path("/dev/full").open("wb") as full:
         results = [
             subprocess.run(
-                arguments, cwd=ROOT, stdout=full, stderr=subprocess.PIPE, check=False, timeout=300
+                arguments,
+                cwd=ROOT,
+                env=environment,
+                stdout=full,
+                stderr=subprocess.PIPE,
+                check=False,
+                timeout=300,
             )
             for arguments in (command, ["/bin/sh", "-c", 'exec "$@" >&-', "sh", *command])
         ]

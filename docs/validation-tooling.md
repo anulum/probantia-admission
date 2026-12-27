@@ -381,6 +381,20 @@ The `Package publication` workflow calls `release-build.yml` at one full commit 
 
 ::: codemeta
 
+## Conformance package
+
+Other implementations of the evidence-admission contract can compare their decisions with ours: the package `claim-ceiling-procedure` holds inputs with the decision that each must get. In a checkout, `PYTHONPATH=src python tools/conformance_package.py write FOLDER AT` writes it into a new or empty folder. Its bytes depend on this checkout and on `AT`, the UTC time to the second that its manifest states, so anyone can write it again and compare. The result of a case is computed by the package `probantia_admission`; the tests hold it against one that they state without asking the package. The repository publishes the program and the cases, not a written package.
+
+`PYTHONPATH=src python tools/conformance_package.py check FOLDER` reads a package of the form `conformance_package.v1`, of any author, and lists everything that a receiver refuses: a manifest of another form, a name that breaks the naming rule, bytes that a digest does not match, a fixture that is private, missing or not indexed, and equal inputs with different results. It does not judge the results. It exits with 0 for nothing to refuse, 2 for a refusal, 3 for a file that is not available and 4 for an invalid call.
+
+The written cases lie in `tools/conformance_cases.json`; the program builds the 216 rows of the base table and the 42 pairs of gates that can refuse together.
+
+::: conformance_package
+
+::: conformance_cases
+
+::: conformance_check
+
 ## Public API
 
 `make api-diff`, also the preflight check `api-diff` and a step of its own in the CI validation job, compares the package's public API with the newest `vX.Y.Z` release tag. It reads the tag's `src` tree with git, unpacks it into a temporary directory (only directories and regular files below `src`), and analyses both trees statically with griffe, so no released code is imported or run. Every breaking change griffe finds is listed by kind and object. A breaking change is refused unless the declared version, read through the release check, raises the minor version (before 1.0) or the major version (from 1.0) against that release. A checkout without release tags, or without git, is unavailable, never a pass. A release without a package has no public API; the report then says `compared: false`. The newest release, 0.0.1, is such a release.
