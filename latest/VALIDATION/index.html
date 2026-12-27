@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Architecture and repository foundation for deterministic admission of scientific evidence with computed claim ceilings">
+        <meta name="description" content="The record model and the claim ceiling for a planned deterministic admission of scientific evidence, with repository validation tooling">
       
       
       
@@ -304,6 +304,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/record/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Record reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/ceiling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ceiling reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api/describe/" class="md-nav__link">
         
   
@@ -339,6 +393,33 @@
     
   
     Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/store-a-record/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Record tutorial
   
 
     
@@ -449,10 +530,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" checked>
         
           
-          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
             
   
   
@@ -470,8 +551,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_10">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_13">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -755,6 +836,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#record-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record identity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#claim-ceiling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claim ceiling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#local-and-ci-entry-points" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -830,6 +933,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#record-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record identity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#claim-ceiling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claim ceiling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#local-and-ci-entry-points" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -882,8 +1007,8 @@ PROBANTIA-ADMISSION — repository foundation
 <p>This checkout's repository foundation is under qualification. Another repository's tests or coverage do not qualify it.</p>
 <p><strong>Not qualified here:</strong></p>
 <ul>
-<li>any record schema;</li>
-<li>any gate, ceiling or receipt;</li>
+<li>any schema of a submission, receipt, ceiling, adapter or golden-vector package;</li>
+<li>any gate or receipt, or the ceiling of an actual study;</li>
 <li>any admitted record.</li>
 </ul>
 <h2 id="maintained-scope">Maintained scope</h2>
@@ -896,6 +1021,32 @@ PROBANTIA-ADMISSION — repository foundation
 </ul>
 <p><strong>Coverage target:</strong> full meaningful coverage of every maintained source file.</p>
 <p><strong>Test surface:</strong> each repository control exposes a public entry point tested on both success and refusal paths.</p>
+<h2 id="record-identity">Record identity</h2>
+<p>The first implemented capability is the record model, <code>probantia_admission.record</code>, run as <code>probantia-admission record verify|verify-edge|project</code> through the command module <code>probantia_admission.command</code>.</p>
+<p><strong>What its tests establish</strong> (<code>tests/test_record.py</code>, <code>tests/test_record_edges.py</code>, <code>tests/test_record_files.py</code>, <code>tests/test_record_properties.py</code>, <code>tests/test_record_schema.py</code>, <code>tests/test_canonical_vectors.py</code>):</p>
+<ul>
+<li>each of the 21 node kinds, stated by hand in every shape it has, keeps its bytes, and its identity is the digest that the standard library computes from the same document;</li>
+<li>every field is required, no other field is taken, and each listed breach of a rule is refused for its own reason;</li>
+<li>at every place of every shape, the reader and the hosted JSON Schema give one answer to a value of each form and to every word of a closed list, except for the rules that the schema's description leaves to the reader;</li>
+<li>every layout of a document, with its members and sets in any order, gives one identity, and only the one form is accepted as the record;</li>
+<li>the edge table equals an independent statement of it for all pairs of node kinds under each of the 25 edge kinds;</li>
+<li>no derived statement passes that is stronger than one it cites, for every pair of bases;</li>
+<li>a record file appears whole or not at all, never replaces a file, and is read only as a regular file with one name;</li>
+<li>each number sample of RFC 8785 is given back as the RFC writes it or refused by name.</li>
+</ul>
+<p><strong>Limits.</strong> That file and folder are synchronised with the disk is not shown by a test, because only a crash of the system would show it. The records of the tests are invented. A verified record is well formed and has the identity it is cited by; nothing here checks what it says, follows a history of records or decides an admission.</p>
+<h2 id="claim-ceiling">Claim ceiling</h2>
+<p>The second implemented capability is the claim-ceiling calculus, the function <code>probantia_admission.ceiling.claim_ceiling</code>.</p>
+<p><strong>What its tests establish</strong> (<code>tests/test_ceiling.py</code>):</p>
+<ul>
+<li>each of the 216 rows of the base table in the evidence-admission contract's calculus is reproduced; the table is written by hand in the tests, and the digest of its lines is that of the document;</li>
+<li>clocks that cannot be compared give no more than an anchor on a shared host;</li>
+<li>each further rule states its own limit, and for every procedure with one or two different openings the ceiling is the smallest of the limits that the rules leave alone;</li>
+<li>for the same procedures, one step more independence in any fact never lowers the ceiling;</li>
+<li>a study of a simulator has no strength as a claim about a measured system;</li>
+<li>a word that a field does not know is refused and never counts as independent.</li>
+</ul>
+<p><strong>Limits.</strong> The facts of a procedure are taken as stated: who evaluated, who kept the labels and what an anchor proves is not checked. The gates that refuse a submission before a ceiling is computed are not implemented. A ceiling says what a procedure can support, not what a study found.</p>
 <h2 id="local-and-ci-entry-points">Local and CI entry points</h2>
 <ul>
 <li><strong>Environment:</strong> the selected interpreter and hash-locked dependencies in <a href="../CONTRIBUTING/">Contributing</a>.</li>

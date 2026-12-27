@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Architecture and repository foundation for deterministic admission of scientific evidence with computed claim ceilings">
+        <meta name="description" content="The record model and the claim ceiling for a planned deterministic admission of scientific evidence, with repository validation tooling">
       
       
       
@@ -314,6 +314,60 @@
   
   
     <li class="md-nav__item">
+      <a href="api/record/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Record reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="api/ceiling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ceiling reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="api/describe/" class="md-nav__link">
         
   
@@ -349,6 +403,33 @@
     
   
     Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tutorials/store-a-record/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Record tutorial
   
 
     
@@ -457,10 +538,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
         
           
-          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
             
   
   
@@ -478,8 +559,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -766,10 +847,10 @@ PROBANTIA-ADMISSION — repository foundation
 -->
 
 <h1 id="probantia-admission">Probantia Admission</h1>
-<p>Probantia Admission is being built to decide, deterministically, whether submitted scientific evidence may enter the record and how strong a claim it can carry: record identity, ordered gates, computed claim ceilings, receipts and golden vectors. Its current executable surface is the package <code>probantia-admission</code>, whose command prints the declared design, and repository validation tooling. It has no admit, verify or replay command, no registered record format and no admission receipt.</p>
-<p>A ceiling is computed, never asserted, and a refusal is a first-class record.</p>
+<p>Probantia Admission is being built to decide, deterministically, whether submitted scientific evidence may enter the record and how strong a claim it can carry: record identity, ordered gates, computed claim ceilings, receipts and golden vectors. Its current executable surface is the package <code>probantia-admission</code>, which holds the record model and the claim-ceiling calculus, and repository validation tooling. It has no admit or replay command and no gate that writes an admission receipt, and nothing in it checks the facts that a ceiling is computed from.</p>
+<p>A ceiling is computed, never asserted. <a href="api/ceiling/"><code>claim_ceiling</code></a> computes it from a stated procedure; until the gates and the receipt writer exist, a receipt record still carries the ceiling that its author wrote. A refusal is a first-class record.</p>
 <p>Probantia Admission is part of the <strong>Scientific Discovery and Experimentation</strong> group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The <a href="https://github.com/anulum/probantia/blob/main/docs/ecosystem.md">group and project map</a> shows the group's seven repositories, their dependencies and where this repository sits.</p>
-<p>Read the <a href="tutorials/first-report/">tutorial</a>, <a href="ARCHITECTURE/">Architecture</a>, <a href="validation-tooling/">validation tooling</a>, <a href="THREAT_MODEL/">data boundaries</a> and the <a href="adr/0001-repository-boundary/">repository boundary decision</a>.</p>
+<p>Read the <a href="tutorials/first-report/">tutorial</a>, the <a href="tutorials/store-a-record/">record tutorial</a>, <a href="ARCHITECTURE/">Architecture</a>, <a href="validation-tooling/">validation tooling</a>, <a href="THREAT_MODEL/">data boundaries</a> and the <a href="adr/0001-repository-boundary/">repository boundary decision</a>.</p>
 
 
 

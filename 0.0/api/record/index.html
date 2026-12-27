@@ -1,0 +1,5694 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The record model and the claim ceiling for a planned deterministic admission of scientific evidence, with repository validation tooling">
+      
+      
+      
+        <link rel="canonical" href="https://anulum.github.io/probantia-admission/0.0/api/record/">
+      
+      
+        <link rel="prev" href="../command/">
+      
+      
+        <link rel="next" href="../ceiling/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/anulum_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Record reference - Probantia Admission</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="tdm-reservation" content="1"><style>.md-copyright{color:var(--md-footer-fg-color--light)}.md-typeset a{text-decoration:underline}.md-typeset pre>code{white-space:pre-wrap;overflow-wrap:anywhere}:root,[data-md-color-scheme=default]{--md-code-hl-comment-color:#5c6670;--md-code-hl-generic-color:#5c6670;--md-code-hl-operator-color:#5c6670;--md-code-hl-punctuation-color:#5c6670;--md-code-hl-variable-color:#5c6670}</style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#records" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Probantia Admission" class="md-header__button md-logo" aria-label="Probantia Admission" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Probantia Admission
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Record reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Probantia Admission" class="md-nav__button md-logo" aria-label="Probantia Admission" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    Probantia Admission
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../validation-tooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation tooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Record reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Record reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-common-part" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The common part
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-an-outcome-rests-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What an outcome rests on
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-receipt-decides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a receipt decides
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#edges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edges
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The schema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#codes-in-the-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Codes in the report
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.ArtifactIdentity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ArtifactIdentity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.Edge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.Node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Node
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.Projection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Projection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.load_record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        load_record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        main
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.parse_record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parse_record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.project_record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        project_record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.record_bytes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        record_bytes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.record_sha256" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        record_sha256
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.store_record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        store_record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.verify_edge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        verify_edge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        payload
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.AdmissionReceipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AdmissionReceipt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Anchor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anchor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.AttemptRef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AttemptRef
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Attestation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attestation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.BasisStatement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BasisStatement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Ceiling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ceiling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.CostRecord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CostRecord
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Disposition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disposition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.DomainDecision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DomainDecision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.DomainRecord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DomainRecord
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.EvaluationRef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EvaluationRef
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Forecast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forecast
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.FrameReview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FrameReview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.FreezeRecord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FreezeRecord
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.FreezeRef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FreezeRef
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.FrozenItem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FrozenItem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Hypothesis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hypothesis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.HypothesisRef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HypothesisRef
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.IntervalCustody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IntervalCustody
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.ModelUpdateProposal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ModelUpdateProposal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.OpeningRecord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpeningRecord
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.OutcomeRef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OutcomeRef
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.OwnCost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OwnCost
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Parent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.ProtocolFrame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ProtocolFrame
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.RecordError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RecordError
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RecordError">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia_admission.payload.RecordError.__str__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __str__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.ReplayCapsule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ReplayCapsule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.ReplicationBundle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ReplicationBundle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.RightsGrant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RightsGrant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.RoleAssignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RoleAssignment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.SourceCoordinate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SourceCoordinate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.StatementRef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        StatementRef
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Unavailability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unavailability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.VerdictRef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VerdictRef
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ceiling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ceiling reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../describe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Describe reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/first-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/store-a-record/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Record tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../THREAT_MODEL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and authority boundaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0001-repository-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribution and support
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribution and support
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributor conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GOVERNANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MAINTAINERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintainers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTORS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SUPPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting a concern
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../VALIDATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-common-part" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The common part
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-an-outcome-rests-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What an outcome rests on
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-receipt-decides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a receipt decides
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#edges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edges
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The schema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#codes-in-the-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Codes in the report
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.ArtifactIdentity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ArtifactIdentity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.Edge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.Node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Node
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.Projection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Projection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.load_record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        load_record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        main
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.parse_record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parse_record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.project_record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        project_record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.record_bytes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        record_bytes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.record_sha256" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        record_sha256
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.store_record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        store_record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.verify_edge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        verify_edge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        payload
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.AdmissionReceipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AdmissionReceipt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Anchor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anchor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.AttemptRef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AttemptRef
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Attestation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attestation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.BasisStatement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BasisStatement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Ceiling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ceiling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.CostRecord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CostRecord
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Disposition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disposition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.DomainDecision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DomainDecision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.DomainRecord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DomainRecord
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.EvaluationRef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EvaluationRef
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Forecast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forecast
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.FrameReview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FrameReview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.FreezeRecord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FreezeRecord
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.FreezeRef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FreezeRef
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.FrozenItem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FrozenItem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Hypothesis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hypothesis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.HypothesisRef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HypothesisRef
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.IntervalCustody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IntervalCustody
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.ModelUpdateProposal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ModelUpdateProposal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.OpeningRecord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpeningRecord
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.OutcomeRef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OutcomeRef
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.OwnCost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OwnCost
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Parent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.ProtocolFrame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ProtocolFrame
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.RecordError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RecordError
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RecordError">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia_admission.payload.RecordError.__str__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __str__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.ReplayCapsule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ReplayCapsule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.ReplicationBundle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ReplicationBundle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.RightsGrant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RightsGrant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.RoleAssignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RoleAssignment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.SourceCoordinate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SourceCoordinate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.StatementRef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        StatementRef
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.Unavailability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unavailability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.payload.VerdictRef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VerdictRef
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+PROBANTIA-ADMISSION — record reference
+-->
+
+<h1 id="records">Records</h1>
+<p>A record is one node or one edge of the record graph, as one JSON object in its RFC 8785 serialisation. The SHA-256 of its bytes is its identity. The <code>record</code> group of the <a href="../command/"><code>probantia-admission</code> command</a> works on record files:</p>
+<pre><code class="language-text">probantia-admission record verify RECORD
+probantia-admission record verify-edge EDGE FROM TO
+probantia-admission record project INPUT OUTPUT
+</code></pre>
+<ul>
+<li><code>verify</code> checks that a file is a record in its one form.</li>
+<li><code>verify-edge</code> also checks the two nodes that an edge joins: their identity, their kinds and what they say.</li>
+<li><code>project</code> reads a document in any JSON layout, with its members and sets in any order, and stores the one form under a new name. It never replaces a file. Its report adds the digest of the received bytes.</li>
+</ul>
+<p>Each prints one JSON report and exits 0 when verified or stored, 2 when refused, 3 when a file is unavailable or the report cannot be written and 4 for an invalid invocation. When one file is at fault, the report names it as the lines above do, for example <code>"file": "FROM"</code>.</p>
+<p>A verified record is well formed and has the identity it is cited by. Whether it is true, or may support a claim, is not checked.</p>
+<h2 id="the-common-part">The common part</h2>
+<p>Every record carries <code>artifact_identity</code>: the schema, the distribution, version and source commit of the program that wrote it, and the opaque role of its author. A node adds <code>node_kind</code> and <code>payload</code>. An edge adds <code>edge_kind</code>, <code>from_sha256</code>, <code>to_sha256</code> and <code>anchor_reference</code>, which is null or an anchor that is older than the edge. Neither the age of an anchor nor the holder of a role is checked.</p>
+<p>Every field is always present. A field that does not apply is null. Text is compared as it was written and never normalised: two spellings of a word are two texts, and so are a word and the same word with a blank after it.</p>
+<h2 id="what-an-outcome-rests-on">What an outcome rests on</h2>
+<p>An <code>outcome_ref</code> makes one or more statements. Each names its predicate and the exact place of the value in its source, and one basis for them, here from the weakest to the strongest:</p>
+<table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>blocked_missing_source</code></td>
+<td>Something that the statement needs is absent. The reason says what; no digest is put in its place.</td>
+</tr>
+<tr>
+<td><code>conditional_recomputation</code></td>
+<td>The value was computed again under a premise that nobody has shown. The reason states the premise.</td>
+</tr>
+<tr>
+<td><code>historical_as_reported</code></td>
+<td>The value stands so in the source, and nothing more was done.</td>
+</tr>
+<tr>
+<td><code>independently_verified</code></td>
+<td>Someone other than the producer checked it. The digest of their receipt stands in <code>verification_sha256</code>, which is null for every other basis.</td>
+</tr>
+</tbody>
+</table>
+<p><code>derived_from</code> cites the statements of other outcomes from which this one follows. The edge <code>derives</code> then refuses a derived statement that is stronger than a statement it cites. A basis that has changed is a new outcome, and a disposition <code>superseded</code> on the old one names it.</p>
+<p>When a domain can give no value, <code>unavailability</code> holds its reason and, by digest, the record of its diagnostics. Such an outcome is neither missing nor failed, and only a blocked statement may be derived from it. When the outcome is a delivered interval, <code>interval_custody</code> binds the subject as delivered, the calibration as requested and the artefact as issued, so two deliveries with equal coverage stay two outcomes.</p>
+<h2 id="what-a-receipt-decides">What a receipt decides</h2>
+<p>An <code>admission_receipt</code> names the submission it decides on by the digest of its canonical form, <code>submission_sha256</code>, and in <code>decided_utc</code> the time as of which it was decided: withdrawals and restorations count at that time, so whoever has the submission can decide on it again. It states one of four things. <code>admitted</code> comes with a ceiling and <code>pending</code> with its reason. <code>refused</code> comes with one ground from this list and, in <code>affected_sha256s</code>, the digest of each artefact that the ground is about. <code>not_submitted</code> comes with none of them, and with no submission.</p>
+<table>
+<thead>
+<tr>
+<th>Ground</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>target_data_present</code></td>
+<td>The submission carries target values, which must stay with their owner.</td>
+</tr>
+<tr>
+<td><code>custody_invalid</code></td>
+<td>The signed envelope does not verify.</td>
+</tr>
+<tr>
+<td><code>custody_stale_without_existence_anchor</code></td>
+<td>The key of the envelope has expired or was revoked, and nothing independent shows that the envelope is older.</td>
+</tr>
+<tr>
+<td><code>custody_unavailable_at_admission</code></td>
+<td>The envelope could not be checked.</td>
+</tr>
+<tr>
+<td><code>withdrawn_active</code></td>
+<td>An artefact is withdrawn and has not been restored.</td>
+</tr>
+<tr>
+<td><code>custody_digest_mismatch</code></td>
+<td>A cited digest is not the digest of the bytes it names.</td>
+</tr>
+<tr>
+<td><code>attempt_identity_mismatch</code></td>
+<td>Forecast, outcome, score or replay belong to different attempts, or one of them has been superseded.</td>
+</tr>
+<tr>
+<td><code>use_not_covered_by_rights</code></td>
+<td>The requested use goes beyond what was granted.</td>
+</tr>
+<tr>
+<td><code>cohort_accounting_mismatch</code></td>
+<td>The numbers of targets do not add up, or a target is missing without a reason.</td>
+</tr>
+<tr>
+<td><code>replay_not_reproduced</code></td>
+<td>A replay did not give the recorded result.</td>
+</tr>
+</tbody>
+</table>
+<p>A record holds the decision of whoever made it. The package does not yet find a ground itself.</p>
+<h2 id="edges">Edges</h2>
+<table>
+<thead>
+<tr>
+<th>Edge</th>
+<th>From</th>
+<th>To</th>
+<th>The nodes must say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>admits</code></td>
+<td>admission receipt</td>
+<td>attempt, evaluation</td>
+<td>The receipt has the status admitted and lists, verified or attested, the digest of the attempt's exact bytes or of the evaluation's result.</td>
+</tr>
+<tr>
+<td><code>attempts</code></td>
+<td>attempt</td>
+<td>request</td>
+<td></td>
+</tr>
+<tr>
+<td><code>bundles</code></td>
+<td>replication bundle</td>
+<td>receipt, attempt, evaluation, forecast, freeze record, opening record, outcome, frame, verdict</td>
+<td>The bundle lists the member.</td>
+</tr>
+<tr>
+<td><code>chains</code></td>
+<td>freeze record</td>
+<td>freeze record</td>
+<td>The later one names the earlier one.</td>
+</tr>
+<tr>
+<td><code>costs</code></td>
+<td>cost record</td>
+<td>request, attempt</td>
+<td></td>
+</tr>
+<tr>
+<td><code>decides</code></td>
+<td>domain decision; decision</td>
+<td>request; model update proposal</td>
+<td>The decision names what it decides.</td>
+</tr>
+<tr>
+<td><code>derives</code></td>
+<td>outcome</td>
+<td>outcome</td>
+<td>The first cites a statement of the second, and nothing it derives is stronger than what it cites.</td>
+</tr>
+<tr>
+<td><code>disposes</code></td>
+<td>disposition</td>
+<td>every kind but a disposition</td>
+<td>The disposition names its target.</td>
+</tr>
+<tr>
+<td><code>evaluates</code></td>
+<td>evaluation</td>
+<td>outcome</td>
+<td></td>
+</tr>
+<tr>
+<td><code>forecasts</code></td>
+<td>forecast</td>
+<td>frame</td>
+<td>The forecast names the frame.</td>
+</tr>
+<tr>
+<td><code>frames</code></td>
+<td>hypothesis</td>
+<td>frame</td>
+<td></td>
+</tr>
+<tr>
+<td><code>freezes</code></td>
+<td>freeze record</td>
+<td>frame</td>
+<td>The freeze names the frame.</td>
+</tr>
+<tr>
+<td><code>grants</code></td>
+<td>rights grant</td>
+<td>attempt, evaluation, outcome, replication bundle</td>
+<td>The grant names the artefact.</td>
+</tr>
+<tr>
+<td><code>holds</code></td>
+<td>admission receipt</td>
+<td>attempt, evaluation</td>
+<td>The receipt has the status pending.</td>
+</tr>
+<tr>
+<td><code>judges</code></td>
+<td>verdict</td>
+<td>attempt</td>
+<td></td>
+</tr>
+<tr>
+<td><code>opened_in</code></td>
+<td>outcome</td>
+<td>opening record</td>
+<td>The outcome names the opening record, which lists the domain's digest of the outcome.</td>
+</tr>
+<tr>
+<td><code>opens</code></td>
+<td>opening record</td>
+<td>forecast</td>
+<td>The opening names the forecast.</td>
+</tr>
+<tr>
+<td><code>produces</code></td>
+<td>attempt</td>
+<td>outcome</td>
+<td></td>
+</tr>
+<tr>
+<td><code>proposes</code></td>
+<td>model update proposal</td>
+<td>admission receipt</td>
+<td>The proposal lists the receipt, which has the status admitted.</td>
+</tr>
+<tr>
+<td><code>references</code></td>
+<td>hypothesis; frame</td>
+<td>hypothesis of a domain; freeze of a domain</td>
+<td></td>
+</tr>
+<tr>
+<td><code>refuses</code></td>
+<td>admission receipt</td>
+<td>attempt, evaluation</td>
+<td>The receipt has the status refused.</td>
+</tr>
+<tr>
+<td><code>repairs</code></td>
+<td>admission receipt</td>
+<td>admission receipt</td>
+<td>The earlier receipt has the status refused.</td>
+</tr>
+<tr>
+<td><code>requests</code></td>
+<td>request</td>
+<td>frame</td>
+<td>The request names the frame.</td>
+</tr>
+<tr>
+<td><code>reviews</code></td>
+<td>frame review</td>
+<td>frame</td>
+<td>The review names the frame.</td>
+</tr>
+<tr>
+<td><code>supersedes</code></td>
+<td>hypothesis, frame, forecast, request, model update proposal, replication bundle</td>
+<td>the same kind</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Where the last column is empty, the edge itself is the statement: nothing in the two nodes repeats it, and <code>verify-edge</code> checks their kinds only.</p>
+<h2 id="the-schema">The schema</h2>
+<p>The JSON Schema <code>probantia_admission.record_identity.v1</code> states the form of both shapes, and the package ships it. A schema looks at one value at a time, so these rules are left to <code>verify</code>:</p>
+<ul>
+<li>the file has at most 16 MiB, and its bytes are the one form, with every set in its order;</li>
+<li>a set names one thing once, also under members that differ: one name, one digest, one resource in one unit, one predicate at one place;</li>
+<li>an attempt is not its own parent, an artefact not its own replacement, and a digest not both verified and attested;</li>
+<li>a parent has one role in the ancestry of an attempt;</li>
+<li>the three artefacts of an interval differ;</li>
+<li>a time exists in the calendar;</li>
+<li>an edge joins two different nodes.</li>
+</ul>
+<p>What an edge asks of its two nodes is checked by <code>verify-edge</code>.</p>
+<h2 id="codes-in-the-report">Codes in the report</h2>
+<p>A refusal names its code and the rule that failed, for a field with its place in the record, and never repeats content of the record. A file that cannot be read or written is reported as <code>file_unavailable</code>, an invalid invocation as <code>invalid_arguments</code>.</p>
+<p>Storing ends in two steps: the record gets its name, then its hidden name <code>.record-…</code> in the same folder goes. If the system stops between them, or the second step fails, the record stands there whole under two names, and <code>verify</code> refuses it as <code>not_single_link</code>. Remove the hidden name, and verify again.</p>
+<table>
+<thead>
+<tr>
+<th>Code of a refusal</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>byte_order_mark</code></td>
+<td>The file starts with a byte order mark.</td>
+</tr>
+<tr>
+<td><code>cross_role_lineage_overlap</code></td>
+<td>One parent stands in the ancestry of an attempt in two roles.</td>
+</tr>
+<tr>
+<td><code>document_too_large</code></td>
+<td>The file, or the record to be stored, is longer than 16 MiB.</td>
+</tr>
+<tr>
+<td><code>duplicate_key</code></td>
+<td>An object holds a key twice.</td>
+</tr>
+<tr>
+<td><code>duplicate_member</code></td>
+<td>A set holds the same member twice.</td>
+</tr>
+<tr>
+<td><code>duplicate_occurrence</code></td>
+<td>A set names one thing twice under members that differ, an attempt stands among its own parents, an artefact is its own replacement, a digest is both verified and attested, or one artefact fills two places of an interval.</td>
+</tr>
+<tr>
+<td><code>edge_payload_mismatch</code></td>
+<td>What the two nodes say contradicts the edge.</td>
+</tr>
+<tr>
+<td><code>edge_to_itself</code></td>
+<td>An edge names one node at both ends.</td>
+</tr>
+<tr>
+<td><code>empty_set</code></td>
+<td>A set that needs a member has none.</td>
+</tr>
+<tr>
+<td><code>empty_text</code></td>
+<td>A text holds only blank characters.</td>
+</tr>
+<tr>
+<td><code>endpoint_digest_mismatch</code></td>
+<td>A node is not the one the edge names.</td>
+</tr>
+<tr>
+<td><code>endpoint_kind_mismatch</code></td>
+<td>The edge kind does not join these two node kinds.</td>
+</tr>
+<tr>
+<td><code>field_state_mismatch</code></td>
+<td>A field is set in a state that does not have it, or null in the state that asks for it.</td>
+</tr>
+<tr>
+<td><code>float_not_allowed</code></td>
+<td>A number has a fraction or an exponent.</td>
+</tr>
+<tr>
+<td><code>integer_out_of_range</code></td>
+<td>An integer is outside ±9007199254740991.</td>
+</tr>
+<tr>
+<td><code>invalid_unicode</code></td>
+<td>A string holds a lone surrogate.</td>
+</tr>
+<tr>
+<td><code>invalid_value</code></td>
+<td>A digest, name, role, amount, time or word has an invalid form, or a number is too small.</td>
+</tr>
+<tr>
+<td><code>missing_field</code></td>
+<td>An object lacks a field.</td>
+</tr>
+<tr>
+<td><code>nesting_too_deep</code></td>
+<td>The document nests deeper than 64 levels.</td>
+</tr>
+<tr>
+<td><code>non_finite_number</code></td>
+<td>A number is infinite or not a number.</td>
+</tr>
+<tr>
+<td><code>not_exactly_one</code></td>
+<td>Two fields of which one must be set are both set or both null.</td>
+</tr>
+<tr>
+<td><code>not_json</code></td>
+<td>The document is not one JSON value.</td>
+</tr>
+<tr>
+<td><code>not_regular_file</code></td>
+<td>The path is a symbolic link, a folder, a device, a pipe or a socket.</td>
+</tr>
+<tr>
+<td><code>not_single_link</code></td>
+<td>The file has a second name.</td>
+</tr>
+<tr>
+<td><code>not_utf8</code></td>
+<td>The file is not UTF-8.</td>
+</tr>
+<tr>
+<td><code>record_exists</code></td>
+<td>The output path exists already.</td>
+</tr>
+<tr>
+<td><code>record_not_canonical</code></td>
+<td>The bytes say a record, but not in its one form.</td>
+</tr>
+<tr>
+<td><code>unexpected_field</code></td>
+<td>An object has a field that does not belong to it.</td>
+</tr>
+<tr>
+<td><code>unknown_kind</code></td>
+<td>The record is of no known node or edge kind.</td>
+</tr>
+<tr>
+<td><code>unsupported_value</code></td>
+<td>A value given to the library is none that a strict document holds.</td>
+</tr>
+<tr>
+<td><code>wrong_schema</code></td>
+<td>The record names another schema.</td>
+</tr>
+<tr>
+<td><code>wrong_type</code></td>
+<td>A value has another JSON type than its place asks for, or a node stands where an edge belongs.</td>
+</tr>
+</tbody>
+</table>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="probantia_admission.record"></a>
+    <div class="doc doc-contents first">
+
+        <p>Read, identify and store records: the nodes and edges of the record graph.</p>
+<p>A record is one JSON object in one form only, its RFC 8785 serialisation, so the SHA-256 of its
+bytes is its identity. Every record names the program that produced it and the opaque role of
+its author. A node says one of 21 kinds of thing (:mod:<code>probantia_admission.payload</code>); an edge
+joins two nodes by their digests.</p>
+<p>What a record says is not judged here. A verified record is well formed and has the identity it
+is cited by; whether it may support a claim is another question.</p>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <p>A record as somebody wrote it, with its members in any order, is projected to its one form:</p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">statement</span> <span class="o">=</span> <span class="p">{</span>
+<span class="gp">... </span>    <span class="s2">"node_kind"</span><span class="p">:</span> <span class="s2">"hypothesis"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="s2">"payload"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"statement"</span><span class="p">:</span> <span class="s2">"The mode is damped."</span><span class="p">,</span> <span class="s2">"scope"</span><span class="p">:</span> <span class="s2">"One model."</span><span class="p">,</span> <span class="s2">"origin"</span><span class="p">:</span> <span class="s2">"A review."</span><span class="p">},</span>
+<span class="gp">... </span>    <span class="s2">"artifact_identity"</span><span class="p">:</span> <span class="p">{</span>
+<span class="gp">... </span>        <span class="s2">"schema_id"</span><span class="p">:</span> <span class="s2">"probantia_admission.record_identity.v1"</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">"producer_distribution"</span><span class="p">:</span> <span class="s2">"example-producer"</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">"producer_version"</span><span class="p">:</span> <span class="s2">"1.0.0"</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">"producer_commit_sha"</span><span class="p">:</span> <span class="s2">"0"</span> <span class="o">*</span> <span class="mi">40</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">"author_role_id"</span><span class="p">:</span> <span class="s2">"role-a1"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="p">},</span>
+<span class="gp">... </span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">received</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">statement</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">projection</span> <span class="o">=</span> <span class="n">project_record</span><span class="p">(</span><span class="n">received</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">projection</span><span class="o">.</span><span class="n">full_byte_sha256</span> <span class="o">==</span> <span class="n">projection</span><span class="o">.</span><span class="n">record_sha256</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="n">record_bytes</span><span class="p">(</span><span class="n">projection</span><span class="o">.</span><span class="n">record</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">parse_record</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">==</span> <span class="n">projection</span><span class="o">.</span><span class="n">record</span>
+<span class="go">True</span>
+</code></pre></div>
+    <p>Bytes in another form are refused as a record, although they say the same:</p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">parse_record</span><span class="p">(</span><span class="n">received</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">probantia_admission.payload.RecordError</span>: <span class="n">record_not_canonical: the bytes are not the record's one form</span>
+</code></pre></div>
+    <p>A record is stored once, and the command verifies what is stored:</p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">io</span><span class="o">,</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">folder</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"hypothesis.json"</span>
+<span class="gp">... </span>    <span class="n">stored</span> <span class="o">=</span> <span class="n">store_record</span><span class="p">(</span><span class="n">projection</span><span class="o">.</span><span class="n">record</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">loaded</span> <span class="o">=</span> <span class="n">load_record</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">report</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">()</span>
+<span class="gp">... </span>    <span class="n">code</span> <span class="o">=</span> <span class="n">main</span><span class="p">([</span><span class="s2">"verify"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)],</span> <span class="n">output</span><span class="o">=</span><span class="n">report</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stored</span> <span class="o">==</span> <span class="n">projection</span><span class="o">.</span><span class="n">record_sha256</span><span class="p">,</span> <span class="n">loaded</span> <span class="o">==</span> <span class="n">projection</span><span class="o">.</span><span class="n">record</span><span class="p">,</span> <span class="n">code</span>
+<span class="go">(True, True, 0)</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.record.ArtifactIdentity" class="doc doc-heading">
+            <code>ArtifactIdentity</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Which schema a record follows, which program wrote it, and in which opaque role.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.record.Edge" class="doc doc-heading">
+            <code>Edge</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One relation between two nodes, named by their digests.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.record.Node" class="doc doc-heading">
+            <code>Node</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One statement with its producer.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.record.Projection" class="doc doc-heading">
+            <code>Projection</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A record beside the digest of the bytes it was received in.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_admission.record.load_record" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">load_record</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Node</span> <span class="o">|</span> <span class="n">Edge</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Read and verify a record file.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>path</code>
+            </td>
+            <td>
+                  <code><span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A regular file with one name. A path that is itself a symbolic link is refused; a link
+among the folders before it is followed.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Node
+
+
+  
+      dataclass
+   (probantia_admission.record.Node)" href="#probantia_admission.record.Node">Node</a> | <a class="autorefs autorefs-internal" title="Edge
+
+
+  
+      dataclass
+   (probantia_admission.record.Edge)" href="#probantia_admission.record.Edge">Edge</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The verified record.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p><code>not_regular_file</code>, <code>not_single_link</code> and every refusal of :func:<code>parse_record</code> raise
+<code>RecordError</code>. A file that cannot be opened or read raises <code>OSError</code>.</p>
+</details>
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <p>A folder is not a record file:</p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">folder</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">load_record</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">))</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">probantia_admission.payload.RecordError</span>: <span class="n">not_regular_file: the path is no regular file</span>
+</code></pre></div>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_admission.record.main" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">output</span><span class="p">:</span> <span class="n">TextIO</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Run the record command and print one JSON report.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>argv</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>verify RECORD</code>, <code>verify-edge EDGE FROM TO</code> or <code>project INPUT OUTPUT</code>; the process
+arguments when omitted. <code>--help</code>, alone or after one of the three, prints usage.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output</code>
+            </td>
+            <td>
+                  <code><span title="typing.TextIO">TextIO</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Report destination, defaulting to standard output.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Zero when verified or stored, 2 for a refusal, 3 for a file that cannot be read or written
+or a report that cannot be written, and 4 for an invalid invocation. Help exits zero.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <p>The module example verifies a record file. A missing argument is an invalid invocation:</p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">report</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">main</span><span class="p">([</span><span class="s2">"verify"</span><span class="p">],</span> <span class="n">output</span><span class="o">=</span><span class="n">report</span><span class="p">)</span>
+<span class="go">4</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">getvalue</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+<span class="go">{"code": "invalid_arguments", "status": "invalid_invocation"}</span>
+</code></pre></div>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_admission.record.parse_record" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">parse_record</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Node</span> <span class="o">|</span> <span class="n">Edge</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Verify the bytes of a record and return it.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>data</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The exact received bytes, at most 16 MiB.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Node
+
+
+  
+      dataclass
+   (probantia_admission.record.Node)" href="#probantia_admission.record.Node">Node</a> | <a class="autorefs autorefs-internal" title="Edge
+
+
+  
+      dataclass
+   (probantia_admission.record.Edge)" href="#probantia_admission.record.Edge">Edge</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The record, whose identity is the SHA-256 of <code>data</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="RecordError (probantia_admission.payload.RecordError)" href="#probantia_admission.payload.RecordError">RecordError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>As :func:<code>project_record</code>, and <code>record_not_canonical</code> for bytes in another form.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_admission.record.project_record" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">project_record</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Projection</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Check a record in any JSON layout and give it its one form.</p>
+<p>White space, the escapes in a string, the sign of a zero, the order of members and the order of
+a set may differ from the one form. Everything else is held to the same rules as in
+:func:<code>parse_record</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>data</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The exact received bytes, at most 16 MiB.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Projection
+
+
+  
+      dataclass
+   (probantia_admission.record.Projection)" href="#probantia_admission.record.Projection">Projection</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The record with its identity and the digest of the received bytes, which stay the
+evidence of what was received.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p>Any strict JSON refusal and any rule of the form that does not hold raise <code>RecordError</code>.</p>
+</details>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_admission.record.record_bytes" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">record_bytes</span><span class="p">(</span><span class="n">record</span><span class="p">:</span> <span class="n">Node</span> <span class="o">|</span> <span class="n">Edge</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the one form of a record, after checking it like a received one.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>record</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Node
+
+
+  
+      dataclass
+   (probantia_admission.record.Node)" href="#probantia_admission.record.Node">Node</a> | <a class="autorefs autorefs-internal" title="Edge
+
+
+  
+      dataclass
+   (probantia_admission.record.Edge)" href="#probantia_admission.record.Edge">Edge</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A record that was parsed or made by hand. Its fields have the types that the classes state.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The RFC 8785 bytes, with every set in canonical order.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="RecordError (probantia_admission.payload.RecordError)" href="#probantia_admission.payload.RecordError">RecordError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>For an instance made by hand that no received record could give.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">probantia_admission.payload</span><span class="w"> </span><span class="kn">import</span> <span class="n">Hypothesis</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">identity</span> <span class="o">=</span> <span class="n">ArtifactIdentity</span><span class="p">(</span><span class="s2">"example-producer"</span><span class="p">,</span> <span class="s2">"1.0.0"</span><span class="p">,</span> <span class="s2">"0"</span> <span class="o">*</span> <span class="mi">40</span><span class="p">,</span> <span class="s2">"seat-7"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">record_bytes</span><span class="p">(</span><span class="n">Node</span><span class="p">(</span><span class="n">identity</span><span class="p">,</span> <span class="n">Hypothesis</span><span class="p">(</span><span class="s2">"The mode is damped."</span><span class="p">,</span> <span class="s2">"One model."</span><span class="p">,</span> <span class="s2">"A review."</span><span class="p">)))</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">probantia_admission.payload.RecordError</span>: <span class="n">invalid_value: record.artifact_identity.author_role_id has an invalid form</span>
+</code></pre></div>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_admission.record.record_sha256" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">record_sha256</span><span class="p">(</span><span class="n">record</span><span class="p">:</span> <span class="n">Node</span> <span class="o">|</span> <span class="n">Edge</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the identity of a record: the SHA-256 of its one form.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>record</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Node
+
+
+  
+      dataclass
+   (probantia_admission.record.Node)" href="#probantia_admission.record.Node">Node</a> | <a class="autorefs autorefs-internal" title="Edge
+
+
+  
+      dataclass
+   (probantia_admission.record.Edge)" href="#probantia_admission.record.Edge">Edge</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A record that was parsed or made by hand.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Sixty-four lowercase hexadecimal characters.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_admission.record.store_record" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">store_record</span><span class="p">(</span><span class="n">record</span><span class="p">:</span> <span class="n">Node</span> <span class="o">|</span> <span class="n">Edge</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Store a record under a new name and return its identity.</p>
+<p>The file appears whole or not at all, and an existing file is never changed. File and folder
+are synchronised with the disk before the function returns.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>record</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Node
+
+
+  
+      dataclass
+   (probantia_admission.record.Node)" href="#probantia_admission.record.Node">Node</a> | <a class="autorefs autorefs-internal" title="Edge
+
+
+  
+      dataclass
+   (probantia_admission.record.Edge)" href="#probantia_admission.record.Edge">Edge</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The record to store; it is checked like a received one.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>path</code>
+            </td>
+            <td>
+                  <code><span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The new file, in an existing folder of a file system that knows hard links.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The identity of the stored record.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p><code>record_exists</code> is raised as <code>RecordError</code> when the name is taken, and <code>OSError</code> when
+the file cannot be written. After an <code>OSError</code> or a crash of the system the name may exist:
+the record under it is whole, but it may have a second, hidden name <code>.record-…</code> in the same
+folder, and :func:<code>load_record</code> refuses it until that name is removed.</p>
+</details>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_admission.record.verify_edge" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">verify_edge</span><span class="p">(</span><span class="n">edge</span><span class="p">:</span> <span class="n">Node</span> <span class="o">|</span> <span class="n">Edge</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">Node</span> <span class="o">|</span> <span class="n">Edge</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">Node</span> <span class="o">|</span> <span class="n">Edge</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Hold an edge against the two nodes it joins.</p>
+<p>The three records are checked like received ones first.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>edge</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Node
+
+
+  
+      dataclass
+   (probantia_admission.record.Node)" href="#probantia_admission.record.Node">Node</a> | <a class="autorefs autorefs-internal" title="Edge
+
+
+  
+      dataclass
+   (probantia_admission.record.Edge)" href="#probantia_admission.record.Edge">Edge</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The edge; a node in its place is refused.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>source</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Node
+
+
+  
+      dataclass
+   (probantia_admission.record.Node)" href="#probantia_admission.record.Node">Node</a> | <a class="autorefs autorefs-internal" title="Edge
+
+
+  
+      dataclass
+   (probantia_admission.record.Edge)" href="#probantia_admission.record.Edge">Edge</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The node whose digest is <code>edge.from_sha256</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>target</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Node
+
+
+  
+      dataclass
+   (probantia_admission.record.Node)" href="#probantia_admission.record.Node">Node</a> | <a class="autorefs autorefs-internal" title="Edge
+
+
+  
+      dataclass
+   (probantia_admission.record.Edge)" href="#probantia_admission.record.Edge">Edge</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The node whose digest is <code>edge.to_sha256</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="RecordError (probantia_admission.payload.RecordError)" href="#probantia_admission.payload.RecordError">RecordError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>wrong_type</code> when an edge stands for a node or a node for the edge,
+<code>endpoint_digest_mismatch</code> when a node is not the one the edge names,
+<code>endpoint_kind_mismatch</code> when the edge kind does not join these two node kinds, and
+<code>edge_payload_mismatch</code> when what the nodes say contradicts the edge.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="probantia_admission.payload"></a>
+    <div class="doc doc-contents first">
+
+        <p>What a record node says, as one typed class for each of the 21 node kinds.</p>
+<p>Every class is frozen and closed: a field that does not apply holds <code>None</code>, and nothing else can
+be added. A tuple whose order carries no meaning is a set; its members differ and stand in the
+ascending order of their canonical bytes. The one ordered tuple is <code>FrameReview.points</code>.</p>
+<p>A payload names roles and has no field for the person, organisation or program that fills them. It
+names a record of another owner by digest, never by a copy. Text stays as it was written: nothing is
+normalised, and two spellings are two texts.</p>
+<p>:func:<code>probantia_admission.record.parse_record</code> builds these classes from received bytes and
+:func:<code>probantia_admission.record.record_bytes</code> turns them back. An instance made by hand is
+checked when it becomes a record; its fields must have the types that the class states.</p>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">payload</span> <span class="o">=</span> <span class="n">Hypothesis</span><span class="p">(</span><span class="n">statement</span><span class="o">=</span><span class="s2">"The mode is damped."</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="s2">"One model."</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s2">"A review."</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">payload</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="n">payload</span><span class="o">.</span><span class="n">scope</span>
+<span class="go">('hypothesis', 'One model.')</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.AdmissionReceipt" class="doc doc-heading">
+            <code>AdmissionReceipt</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The decision on a submission, with what was verified and what was only attested.</p>
+<p>A refusal states its ground and, in <code>affected_sha256s</code>, the artefacts that the ground is about.
+<code>submission_sha256</code> and <code>decided_utc</code> say what was decided on and as of when, so that
+somebody else can decide on the same submission again.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.Anchor" class="doc doc-heading">
+            <code>Anchor</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A point in an ordering, given as older than the record naming it; its age is not checked.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.AttemptRef" class="doc doc-heading">
+            <code>AttemptRef</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One attempt that a domain keeps, with its ancestry and its unit of independence.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.Attestation" class="doc doc-heading">
+            <code>Attestation</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A digest that a named role vouches for and the verifier did not recompute.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.BasisStatement" class="doc doc-heading">
+            <code>BasisStatement</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>What a statement about one value rests on, and the statements it is derived from.</p>
+<p>The basis belongs to the verifier that admits the value, not to its producer; who wrote the
+record is not checked here. <code>reason</code> says what the basis rests on or what is missing. The
+digest of the verifier's receipt stands in <code>verification_sha256</code> for a basis that was
+verified independently, and only there.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.Ceiling" class="doc doc-heading">
+            <code>Ceiling</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The strongest claim the procedure and custody support, and what it refers to.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.CostRecord" class="doc doc-heading">
+            <code>CostRecord</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A cost: a domain's own ledger entry by reference, or what this group spent itself.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.Decision" class="doc doc-heading">
+            <code>Decision</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A domain's answer to a proposed model change.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.Disposition" class="doc doc-heading">
+            <code>Disposition</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The withdrawal, restoration or replacement of an artefact.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.DomainDecision" class="doc doc-heading">
+            <code>DomainDecision</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A domain's answer to a request.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.DomainRecord" class="doc doc-heading">
+            <code>DomainRecord</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A record of another owner, by the digest of its canonical form and of its exact bytes.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.EvaluationRef" class="doc doc-heading">
+            <code>EvaluationRef</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A score, by the digests of the scorer and of its result.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.Forecast" class="doc doc-heading">
+            <code>Forecast</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A frozen set of forecasts under a frame.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.FrameReview" class="doc doc-heading">
+            <code>FrameReview</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A group's review of a protocol frame; it judges the protocol, not a result.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.FreezeRecord" class="doc doc-heading">
+            <code>FreezeRecord</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The freeze of a frame, chained to the freeze before it.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.FreezeRef" class="doc doc-heading">
+            <code>FreezeRef</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The freeze evidence that a domain keeps.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.FrozenItem" class="doc doc-heading">
+            <code>FrozenItem</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One named artefact that a freeze fixes.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.Hypothesis" class="doc doc-heading">
+            <code>Hypothesis</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A statement to be tested; its state follows from the graph and is never stored.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.HypothesisRef" class="doc doc-heading">
+            <code>HypothesisRef</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A hypothesis that a domain keeps.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.IntervalCustody" class="doc doc-heading">
+            <code>IntervalCustody</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>What one delivered interval is bound to, so that equal coverage never merges two deliveries.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.ModelUpdateProposal" class="doc doc-heading">
+            <code>ModelUpdateProposal</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A proposed model change and the admitted receipts it rests on.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.OpeningRecord" class="doc doc-heading">
+            <code>OpeningRecord</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The first opening of outcomes, with the older registration head that covers the forecast.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.OutcomeRef" class="doc doc-heading">
+            <code>OutcomeRef</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One outcome that a domain keeps, with its opening and what each statement about it rests on.</p>
+<p>An unavailable outcome is an outcome of its own: it is neither a missing value nor a failure.
+<code>interval_custody</code> is set when the outcome is a delivered interval.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.OwnCost" class="doc doc-heading">
+            <code>OwnCost</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One resource spent by this group, as an exact decimal quantity in a unit.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.Parent" class="doc doc-heading">
+            <code>Parent</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One source an attempt descends from, and what it was used for.</p>
+<p><code>parent_sha256</code> is the canonical digest under which its owner keeps the source.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.ProtocolFrame" class="doc doc-heading">
+            <code>ProtocolFrame</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One version of a protocol, by digest, with the verdicts it cites and its replay capsule.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.RecordError" class="doc doc-heading">
+            <code>RecordError</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="ValueError">ValueError</span></code></p>
+
+
+
+        <p>Refusal of a record, of an edge between records or of a record file, with a stable code.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>code</code>
+            </td>
+            <td>
+                  <code><span title="probantia_admission.payload.RefusalCode">RefusalCode</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Stable refusal code.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>detail</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Bounded context that names the place, never the refused content.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">error</span> <span class="o">=</span> <span class="n">RecordError</span><span class="p">(</span><span class="s2">"empty_set"</span><span class="p">,</span> <span class="s2">"payload.members has no member"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">error</span><span class="o">.</span><span class="n">code</span>
+<span class="go">'empty_set'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+<span class="go">'empty_set: payload.members has no member'</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia_admission.payload.RecordError.__str__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__str__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the code and the detail in one line.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.ReplayCapsule" class="doc doc-heading">
+            <code>ReplayCapsule</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>What a later run needs to repeat a frame: environment, build date and schema version.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.ReplicationBundle" class="doc doc-heading">
+            <code>ReplicationBundle</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The records a third party needs to repeat a result.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.Request" class="doc doc-heading">
+            <code>Request</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A question to a domain under a frame.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.RightsGrant" class="doc doc-heading">
+            <code>RightsGrant</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The use of one artefact that its rights authority permits.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.RoleAssignment" class="doc doc-heading">
+            <code>RoleAssignment</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The opaque roles that author, execute, keep and evaluate a frozen frame.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.SourceCoordinate" class="doc doc-heading">
+            <code>SourceCoordinate</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The exact place of a value in its source, as named parts in ascending order of their names.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.StatementRef" class="doc doc-heading">
+            <code>StatementRef</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A statement of another outcome: the digest of its node, the predicate and the coordinate.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.Unavailability" class="doc doc-heading">
+            <code>Unavailability</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Why a domain gives no value, in its own word, and its diagnostics, which are never a value.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.payload.VerdictRef" class="doc doc-heading">
+            <code>VerdictRef</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A domain's verdict in its own words, and where the words stand in the domain's record.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Concepts © 1996–2026 and code © 2020–2026 Miroslav Šotek · AGPL-3.0-or-later, commercial licence available
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

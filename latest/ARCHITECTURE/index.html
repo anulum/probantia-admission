@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Architecture and repository foundation for deterministic admission of scientific evidence with computed claim ceilings">
+        <meta name="description" content="The record model and the claim ceiling for a planned deterministic admission of scientific evidence, with repository validation tooling">
       
       
       
@@ -296,6 +296,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#record-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#intended-domain-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -397,6 +408,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/record/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Record reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/ceiling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ceiling reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api/describe/" class="md-nav__link">
         
   
@@ -432,6 +497,33 @@
     
   
     Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/store-a-record/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Record tutorial
   
 
     
@@ -540,10 +632,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
         
           
-          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
             
   
   
@@ -561,8 +653,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -841,6 +933,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#record-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#intended-domain-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -906,6 +1009,14 @@ PROBANTIA-ADMISSION — repository foundation
 <p><strong>What each control does:</strong> it inspects its fixed, declared local scope.</p>
 <p><strong>What received metadata cannot do:</strong> select another acceptance policy or grant domain authority.</p>
 <p>Foundation qualification is in progress.</p>
+<h2 id="record-model">Record model</h2>
+<p><strong>One form.</strong> A record is one JSON object in its RFC 8785 serialisation. The SHA-256 of these bytes is its identity, and no identifier stands inside the bytes. A set stands in the ascending order of its members' canonical bytes, so one set has one form.</p>
+<p><strong>Two shapes.</strong> A node says one of 21 kinds of thing. An edge joins two nodes by their digests, under one of 25 kinds; the closed edge table names the node kinds it may join and what the two nodes must say.</p>
+<p><strong>Producer.</strong> Each record names its schema, the distribution, version and source commit that wrote it, and an opaque role. It has no field for a person; whether a role or a text betrays one is not checked.</p>
+<p><strong>No binary fraction.</strong> An amount is a decimal text with one spelling, and every other number is an integer within ±9007199254740991. Programs that agree on the values therefore write the same bytes. Text is not normalised.</p>
+<p><strong>What a statement rests on.</strong> Each statement about an outcome names its basis and the statements it is derived from. The edge <code>derives</code> refuses a derived statement that is stronger than one it cites, and an unavailable outcome supports no value.</p>
+<p><strong>Files.</strong> A record is written under a hidden name, synchronised and then given its own name, which fails when the name exists. It is read only from a regular file that has one name.</p>
+<p><strong>Layers.</strong> The command stands above the two groups <code>record</code> and <code>describe</code>. The reader of the form, the edge table and the file access lie below <code>record</code>, then the payload types, then the strict JSON reader. The import check of the repository holds this order.</p>
 <h2 id="intended-domain-boundaries">Intended domain boundaries</h2>
 <table>
 <thead>
@@ -963,7 +1074,7 @@ PROBANTIA-ADMISSION — repository foundation
 <li><code>probantia_admission.adapter_protocol.v1</code></li>
 <li><code>probantia_admission.golden_vector_package.v1</code></li>
 </ul>
-<p>These are planned identifiers. None of them is registered or qualified here.</p>
+<p>The first of them is implemented here as a prototype, with its schema in <code>schemas/</code>. The other five are planned identifiers, and none of them is registered or qualified here.</p>
 <p>Read <a href="../validation-tooling/">validation tooling</a> for the executable repository interfaces.</p>
 
 

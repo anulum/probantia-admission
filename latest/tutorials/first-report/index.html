@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Architecture and repository foundation for deterministic admission of scientific evidence with computed claim ceilings">
+        <meta name="description" content="The record model and the claim ceiling for a planned deterministic admission of scientific evidence, with repository validation tooling">
       
       
       
@@ -16,7 +16,7 @@
         <link rel="prev" href="../../api/describe/">
       
       
-        <link rel="next" href="../../package/">
+        <link rel="next" href="../store-a-record/">
       
       
         
@@ -64,7 +64,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#read-the-declared-design-from-python" class="md-skip">
+        <a href="#read-the-declared-state-from-python" class="md-skip">
           Skip to content
         </a>
       
@@ -306,6 +306,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../../api/record/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Record reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/ceiling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ceiling reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../api/describe/" class="md-nav__link">
         
   
@@ -440,6 +494,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../store-a-record/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Record tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../package/" class="md-nav__link">
         
   
@@ -529,10 +610,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
         
           
-          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
             
   
   
@@ -550,8 +631,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -878,8 +959,8 @@ Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA-ADMISSION — tutorial
 -->
 
-<h1 id="read-the-declared-design-from-python">Read the declared design from Python</h1>
-<p>This page takes a few minutes. It prints the repository's declared design, reads one field of it and shows how the package refuses. The checks run every example on this page and compare its output.</p>
+<h1 id="read-the-declared-state-from-python">Read the declared state from Python</h1>
+<p>This page takes a few minutes. It prints the repository's declared state, reads one field of it and shows how the package refuses. The checks run every example on this page and compare its output.</p>
 <h2 id="install-the-package">Install the package</h2>
 <p>From a checkout of the repository, with CPython 3.13.16 or later, up to 3.15:</p>
 <pre><code class="language-text">python -m pip install .
@@ -899,9 +980,9 @@ probantia-admission describe
 ('PROBANTIA-ADMISSION', 'described')
 
 </code></pre>
-<p>The report states what the package does not do yet: it names no capability and makes no claim.</p>
+<p>The report states what the package holds: two capabilities, as a prototype, and no claim.</p>
 <pre><code class="language-pycon">&gt;&gt;&gt; report[&quot;evidence_maturity&quot;], report[&quot;capabilities&quot;], report[&quot;claims&quot;]
-('architecture_only', [], [])
+('computational_prototype', ['claim-ceiling', 'record-identity'], [])
 
 </code></pre>
 <h2 id="see-a-refusal">See a refusal</h2>
@@ -920,7 +1001,7 @@ probantia-admission describe
 descriptor_not_selected 2
 
 </code></pre>
-<p>The <a href="../../api/command/">command reference</a> and the <a href="../../api/describe/">describe reference</a> list every code.</p>
+<p>The <a href="../../api/command/">command reference</a> and the <a href="../../api/describe/">describe reference</a> list every code. The <a href="../store-a-record/">record tutorial</a> goes on with the package's own work.</p>
 
 
 

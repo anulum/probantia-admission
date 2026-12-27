@@ -1,6 +1,6 @@
 # Probantia Admission
 
-> Architecture and repository foundation for deterministic admission of scientific evidence with computed claim ceilings
+> The record model and the claim ceiling for a planned deterministic admission of scientific evidence, with repository validation tooling
 
 ## Documentation
 
@@ -8,8 +8,11 @@
 - [Architecture](ARCHITECTURE/)
 - [Validation tooling](validation-tooling/)
 - [Command reference](api/command/)
+- [Record reference](api/record/)
+- [Ceiling reference](api/ceiling/)
 - [Describe reference](api/describe/)
 - [Tutorial](tutorials/first-report/)
+- [Record tutorial](tutorials/store-a-record/)
 - [Package description](package/)
 - [Data and authority boundaries](THREAT_MODEL/)
 - [Repository boundary](adr/0001-repository-boundary/)
