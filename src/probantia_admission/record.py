@@ -63,28 +63,30 @@ A record is stored once, and the command verifies what is stored:
 from __future__ import annotations
 
 import hashlib
-import json
 import re
 import sys
-from collections.abc import Generator, Sequence
-from contextlib import contextmanager
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TextIO
 
+from probantia_admission._command_report import (
+    FileFault,
+    emit,
+    fault,
+    invalid_invocation,
+    named_file,
+    report,
+)
 from probantia_admission._edge_rules import EDGE_KINDS, endpoint_rule
 from probantia_admission._record_files import (
     MAX_RECORD_BYTES,
+    parse_document,
     read_record_file,
     write_record_file,
 )
 from probantia_admission._record_form import Members, anchor, document, read_payload
-from probantia_admission._strict_json import (
-    JsonValue,
-    StrictJsonError,
-    canonical_bytes,
-    parse_strict,
-)
+from probantia_admission._strict_json import JsonValue, StrictJsonError, canonical_bytes
 from probantia_admission.payload import Anchor, NodePayload, RecordError
 
 __all__ = [
@@ -205,13 +207,6 @@ def _document(record: Node | Edge) -> JsonValue:
     }
 
 
-def _strict(data: bytes) -> JsonValue:
-    try:
-        return parse_strict(data, max_bytes=MAX_RECORD_BYTES)
-    except StrictJsonError as error:
-        raise RecordError(error.code, error.detail) from None
-
-
 def record_bytes(record: Node | Edge) -> bytes:
     """Return the one form of a record, after checking it like a received one.
 
@@ -286,7 +281,7 @@ def project_record(data: bytes) -> Projection:
     -----
     Any strict JSON refusal and any rule of the form that does not hold raise ``RecordError``.
     """
-    record = _record(_strict(data))
+    record = _record(parse_document(data))
     return Projection(
         full_byte_sha256=hashlib.sha256(data).hexdigest(),
         record_sha256=record_sha256(record),
@@ -312,7 +307,7 @@ def parse_record(data: bytes) -> Node | Edge:
     RecordError
         As :func:`project_record`, and ``record_not_canonical`` for bytes in another form.
     """
-    record = _record(_strict(data))
+    record = _record(parse_document(data))
     if canonical_bytes(_document(record)) != data:
         raise RecordError("record_not_canonical", "the bytes are not the record's one form")
     return record
@@ -424,20 +419,6 @@ _USAGE = (
 _ARGUMENTS = {"verify": 1, "verify-edge": 3, "project": 2}
 
 
-def _emit(output: TextIO, text: str, code: int) -> int:
-    """Write and flush one report; a destination that fails turns the exit code into 3 or higher."""
-    try:
-        output.write(text)
-        output.flush()
-    except (OSError, ValueError):
-        return max(3, code)
-    return code
-
-
-def _report(output: TextIO, report: dict[str, JsonValue], code: int) -> int:
-    return _emit(output, json.dumps(report, sort_keys=True, ensure_ascii=False) + "\n", code)
-
-
 def _described(record: Node | Edge, status: str) -> dict[str, JsonValue]:
     """Return what a report says about a record: its shape, kind, identity and the status."""
     if isinstance(record, Edge):
@@ -452,26 +433,8 @@ def _described(record: Node | Edge, status: str) -> dict[str, JsonValue]:
     }
 
 
-class _FileFault(Exception):
-    """A refusal or failure of one file, with the name that the usage gives the file."""
-
-    def __init__(self, file: str, cause: RecordError | OSError) -> None:
-        super().__init__(file)
-        self.file = file
-        self.cause = cause
-
-
-@contextmanager
-def _file(name: str) -> Generator[None]:
-    """Name the file at which the work inside stops."""
-    try:
-        yield
-    except (RecordError, OSError) as error:
-        raise _FileFault(name, error) from error
-
-
 def _load(name: str, path: Path) -> Node | Edge:
-    with _file(name):
+    with named_file(name):
         return load_record(path)
 
 
@@ -482,22 +445,14 @@ def _verify_edge_files(paths: Sequence[Path]) -> dict[str, JsonValue]:
 
 
 def _project_file(source: Path, target: Path) -> dict[str, JsonValue]:
-    with _file("INPUT"):
+    with named_file("INPUT"):
         projection = project_record(read_record_file(source))
-    with _file("OUTPUT"):
+    with named_file("OUTPUT"):
         store_record(projection.record, target)
     return {
         **_described(projection.record, "stored"),
         "full_byte_sha256": projection.full_byte_sha256,
     }
-
-
-def _fault(output: TextIO, error: RecordError | OSError, **place: JsonValue) -> int:
-    """Report a refusal with its code and detail, or a file that cannot be read or written."""
-    if isinstance(error, RecordError):
-        refused = {"status": "refused", "code": error.code, "detail": error.detail}
-        return _report(output, {**refused, **place}, 2)
-    return _report(output, {"status": "unavailable", "code": "file_unavailable", **place}, 3)
 
 
 def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> int:
@@ -533,19 +488,19 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
     if arguments[-1:] in (["--help"], ["-h"]) and (
         len(arguments) == 1 or (len(arguments) == 2 and arguments[0] in _ARGUMENTS)
     ):
-        return _emit(stream, _USAGE, 0)
+        return emit(stream, _USAGE, 0)
     if not arguments or _ARGUMENTS.get(arguments[0]) != len(arguments) - 1:
-        return _report(stream, {"status": "invalid_invocation", "code": "invalid_arguments"}, 4)
+        return invalid_invocation(stream)
     paths = [Path(argument) for argument in arguments[1:]]
     try:
         if arguments[0] == "verify":
-            report = _described(_load("RECORD", paths[0]), "verified")
+            found = _described(_load("RECORD", paths[0]), "verified")
         elif arguments[0] == "verify-edge":
-            report = _verify_edge_files(paths)
+            found = _verify_edge_files(paths)
         else:
-            report = _project_file(*paths)
-    except _FileFault as error:
-        return _fault(stream, error.cause, file=error.file)
+            found = _project_file(*paths)
+    except FileFault as error:
+        return fault(stream, error.cause, file=error.file)
     except RecordError as error:
-        return _fault(stream, error)
-    return _report(stream, report, 0)
+        return fault(stream, error)
+    return report(stream, found, 0)

@@ -34,14 +34,25 @@ Foundation qualification is in progress.
 
 **Files.** A record is written under a hidden name, synchronised and then given its own name, which fails when the name exists. It is read only from a regular file that has one name.
 
-**Layers.** The command stands above the two groups `record` and `describe`. The reader of the form, the edge table and the file access lie below `record`, then the payload types, then the strict JSON reader. The import check of the repository holds this order.
+**Layers.** The command stands above the groups `describe`, `outcome` and `submission`. Below them lies the reader of a submission document, then the gates and the reader of named files, then `record` and the ceiling, then the reader of the form, the edge table, the file access and the reports, then the payload types, then the strict JSON reader. The import check of the repository holds this order.
+
+## Submission and gates
+
+**Facts are read where they can be.** The document names files, and the program computes their digests and reads grants and dispositions from records. A digest is cited and computed again. Every cited digest is that of a listed artefact, also for the envelope, the counts, the scorers and a replay, so nothing is cited that has neither a file nor somebody who vouches for it. Whether an envelope was issued, whether only the author vouches for what scores rest on and whether a reanalysis changed the scorer follow from other members, so the document has no member for them.
+
+**The order is fixed.** Each of the ten gates looks at one kind of fault. The first one that refuses gives the ground of the decision.
+
+**The same files give the same report.** The time of the decision is an argument. The report names every grant and disposition that was read, so that a reader who knows the archive finds what was left out.
+
+**A domain keeps its verdict.** The gates never read it. The check of a loop outcome compares the carried verdict with the record of the domain's verdict that the caller names.
 
 ## Intended domain boundaries
 
 | Record | Responsibility | Required evidence |
 | --- | --- | --- |
 | Record identity | Kinds, identity, canonical form and digests | Canonical bytes and their digest; the observation basis set by the verifier |
-| Submission | What a domain submits | Verdict verbatim, projection digest, replay receipt, rights per use |
+| Submission | What a domain submits | The judged attempt or evaluation; the digest of each artefact, a verdict or projection among them; the rights per use; the facts on custody, counts and replay |
+| Loop outcome | What a loop reports to a domain | The domain's verdict unchanged, the ground of a refusal, the owner's decision on an update |
 | Admission receipt | The admission decision | Status, first failing gate, verified and attested digests, policy digest |
 | Claim ceiling | The computed claim strength | Reference, strength and every applied cap |
 | Adapter protocol | The contract experiments implement | Declared operations and their refusal forms |
@@ -57,11 +68,12 @@ Foundation qualification is in progress.
 
 - `probantia_admission.record_identity.v1`
 - `probantia_admission.submission.v1`
+- `probantia_admission.loop_outcome.v1`
 - `probantia_admission.admission_receipt.v1`
 - `probantia_admission.claim_ceiling.v1`
 - `probantia_admission.adapter_protocol.v1`
 - `probantia_admission.golden_vector_package.v1`
 
-The first of them is implemented here as a prototype, with its schema in `schemas/`. The other five are planned identifiers, and none of them is registered or qualified here.
+The first three of them are implemented here as prototypes, with their schemas in `schemas/`. The other four are planned identifiers, and none of them is registered or qualified here.
 
 Read [validation tooling](validation-tooling.md) for the executable repository interfaces.

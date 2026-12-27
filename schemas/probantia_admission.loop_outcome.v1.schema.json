@@ -1,0 +1,224 @@
+{
+  "$defs": {
+    "digest": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "domain_record": {
+      "additionalProperties": false,
+      "properties": {
+        "canonical_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "full_byte_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "schema_id": {
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^[a-z][a-z0-9_-]{0,63}(?:\\.[a-z0-9][a-z0-9_-]{0,63}){1,7}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "canonical_sha256",
+        "full_byte_sha256",
+        "owner",
+        "schema_id"
+      ],
+      "type": "object"
+    },
+    "file_name": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^(?![A-Z_]+$)[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$",
+      "type": "string"
+    },
+    "owner": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[a-z][a-z0-9-]{0,63}$",
+      "type": "string"
+    },
+    "text": {
+      "pattern": "[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u001c\\u001d\\u001e\\u001f\\u0020\\u0085\\u00a0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]",
+      "type": "string"
+    },
+    "verdict_ref": {
+      "additionalProperties": false,
+      "properties": {
+        "authority": {
+          "$ref": "#/$defs/text"
+        },
+        "pointer": {
+          "oneOf": [
+            {
+              "const": ""
+            },
+            {
+              "pattern": "^(?:/(?:[^/~]|~[01])*)+$",
+              "type": "string"
+            }
+          ]
+        },
+        "record": {
+          "$ref": "#/$defs/domain_record"
+        },
+        "scope": {
+          "$ref": "#/$defs/text"
+        },
+        "verdict": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "authority",
+        "pointer",
+        "record",
+        "scope",
+        "verdict"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "probantia_admission.loop_outcome.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "else": {
+        "properties": {
+          "submission_sha256": {
+            "type": "string"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "loop_status": {
+            "const": "not_submitted"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "submission_sha256": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "else": {
+        "properties": {
+          "pending_reason": {
+            "type": "null"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "loop_status": {
+            "const": "pending"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "pending_reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "description": "What a loop reports to a domain about one submission. Rules beyond this schema, enforced by probantia_admission.outcome: the file has at most 16777216 bytes and is strict JSON, in which a member has one occurrence; the named file is the record of a decision. An unknown ground or an unknown state of the update fits this schema and is a finding of the check, not a fault of the document.",
+  "properties": {
+    "domain_verdict": {
+      "$ref": "#/$defs/verdict_ref"
+    },
+    "ground": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "loop_status": {
+      "enum": [
+        "admitted",
+        "refused",
+        "pending",
+        "not_submitted"
+      ]
+    },
+    "owner_decision": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/file_name"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "owner_update": {
+      "$ref": "#/$defs/text"
+    },
+    "pending_reason": {
+      "enum": [
+        "awaiting_opening",
+        "awaiting_review",
+        "awaiting_domain_verdict",
+        null
+      ]
+    },
+    "proposal_sha256": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/digest"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "schema_id": {
+      "const": "probantia_admission.loop_outcome.v1"
+    },
+    "submission_sha256": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/digest"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "domain_verdict",
+    "ground",
+    "loop_status",
+    "owner_decision",
+    "owner_update",
+    "pending_reason",
+    "proposal_sha256",
+    "schema_id",
+    "submission_sha256"
+  ],
+  "type": "object"
+}

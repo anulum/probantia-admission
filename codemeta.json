@@ -11,7 +11,7 @@
   ],
   "codeRepository": "https://github.com/anulum/probantia-admission",
   "datePublished": "2026-12-08",
-  "description": "Records and claim ceilings of a deterministic evidence-admission engine: canonical records, their identity and edges, and the strongest claim a procedure can support.",
+  "description": "The gates, records and claim ceilings of a deterministic evidence-admission engine: whether a submission may support a claim, and the strongest claim its procedure allows.",
   "developmentStatus": "https://www.repostatus.org/#wip",
   "identifier": "https://doi.org/10.5281/zenodo.24905848",
   "issueTracker": "https://github.com/anulum/probantia-admission/issues",

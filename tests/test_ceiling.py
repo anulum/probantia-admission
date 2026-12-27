@@ -362,6 +362,6 @@ def test_an_unknown_word_never_counts_as_independent(field: str, value: object) 
 
 
 def test_a_procedure_names_at_least_one_target() -> None:
-    """Refuse a study without a scored target."""
+    """Refuse a procedure that states no opening."""
     with pytest.raises(RecordError, match=r"^empty_set: procedure\.openings has no member$"):
         replace(STUDY, openings=())

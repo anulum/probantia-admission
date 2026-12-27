@@ -7,7 +7,7 @@
 # PROBANTIA-ADMISSION — repository identity and validation foundation
 
 site_name: Probantia Admission
-site_description: The record model and the claim ceiling for a planned deterministic admission of scientific evidence, with repository validation tooling
+site_description: The record model, the admission gates and the claim ceiling of a deterministic admission of scientific evidence, with repository validation tooling
 site_url: https://anulum.github.io/probantia-admission/
 strict: true
 copyright: Concepts © 1996–2026 and code © 2020–2026 Miroslav Šotek · AGPL-3.0-or-later, commercial licence available
@@ -27,10 +27,12 @@ nav:
   - Validation tooling: validation-tooling.md
   - Command reference: api/command.md
   - Record reference: api/record.md
+  - Gates reference: api/gates.md
   - Ceiling reference: api/ceiling.md
   - Describe reference: api/describe.md
   - Tutorial: tutorials/first-report.md
   - Record tutorial: tutorials/store-a-record.md
+  - Submission tutorial: tutorials/decide-on-a-submission.md
   - Package description: package.md
   - Data and authority boundaries: THREAT_MODEL.md
   - Repository boundary: adr/0001-repository-boundary.md

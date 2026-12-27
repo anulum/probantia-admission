@@ -21,11 +21,12 @@ from typing import Literal, cast
 
 from probantia_admission._strict_json import JsonValue, canonical_bytes
 from probantia_admission.payload import (
+    ADMISSION_STATUSES,
     ANCHOR_TIERS,
     CLAIM_REFERENCES,
+    GROUNDS,
     STRENGTHS,
     AdmissionReceipt,
-    AdmissionStatus,
     AncestryRole,
     Anchor,
     AttemptRef,
@@ -46,7 +47,6 @@ from probantia_admission.payload import (
     FreezeRecord,
     FreezeRef,
     FrozenItem,
-    Ground,
     Hypothesis,
     HypothesisRef,
     IntervalCustody,
@@ -79,23 +79,10 @@ _BASES: tuple[Basis, ...] = (
     "independently_verified",
 )
 _ANCESTRY_ROLES: tuple[AncestryRole, ...] = ("calibration", "training", "test", "evaluation")
-_STATUSES: tuple[AdmissionStatus, ...] = ("admitted", "refused", "pending", "not_submitted")
-_PENDING_REASONS: tuple[PendingReason, ...] = (
+PENDING_REASONS: tuple[PendingReason, ...] = (
     "awaiting_opening",
     "awaiting_review",
     "awaiting_domain_verdict",
-)
-_GROUNDS: tuple[Ground, ...] = (
-    "target_data_present",
-    "custody_invalid",
-    "custody_stale_without_existence_anchor",
-    "custody_unavailable_at_admission",
-    "withdrawn_active",
-    "custody_digest_mismatch",
-    "attempt_identity_mismatch",
-    "use_not_covered_by_rights",
-    "cohort_accounting_mismatch",
-    "replay_not_reproduced",
 )
 _VERDICTS: tuple[Verdict, ...] = ("CLEAR", "CHANGES_REQUESTED")
 _DOMAIN_ANSWERS: tuple[DomainAnswer, ...] = ("accepted", "declined", "deferred")
@@ -182,7 +169,7 @@ class Members:
 
     def matching(self, name: str, pattern: re.Pattern[str]) -> str:
         """Return a string of the given form."""
-        return _matching(*self.take(name), pattern)
+        return matching(*self.take(name), pattern)
 
     def digest(self, name: str) -> str:
         """Return a SHA-256 in lowercase hexadecimal."""
@@ -257,7 +244,7 @@ def _text(value: JsonValue, where: str) -> str:
     return value
 
 
-def _matching(value: JsonValue, where: str, pattern: re.Pattern[str]) -> str:
+def matching(value: JsonValue, where: str, pattern: re.Pattern[str]) -> str:
     if not isinstance(value, str):
         raise RecordError("wrong_type", f"{where} must be a string")
     if pattern.fullmatch(value) is None:
@@ -265,12 +252,12 @@ def _matching(value: JsonValue, where: str, pattern: re.Pattern[str]) -> str:
     return value
 
 
-def _digest(value: JsonValue, where: str) -> str:
-    return _matching(value, where, _HEX64)
+def digest(value: JsonValue, where: str) -> str:
+    return matching(value, where, _HEX64)
 
 
-def _utc_second(value: JsonValue, where: str) -> str:
-    text = _matching(value, where, _UTC_SECOND)
+def utc_second(value: JsonValue, where: str) -> str:
+    text = matching(value, where, _UTC_SECOND)
     try:
         datetime.fromisoformat(text)
     except ValueError:
@@ -278,7 +265,7 @@ def _utc_second(value: JsonValue, where: str) -> str:
     return text
 
 
-def _once(keys: Iterable[Hashable], where: str) -> None:
+def once(keys: Iterable[Hashable], where: str) -> None:
     """Refuse a set that names one thing twice under members that differ."""
     listed = list(keys)
     if len(set(listed)) != len(listed):
@@ -292,7 +279,7 @@ def _exactly_one(first: object, second: object, where: str) -> None:
         )
 
 
-def _applies(value: object, expected: bool, where: str) -> None:
+def applies(value: object, expected: bool, where: str) -> None:
     """Refuse a value where the field does not apply, and null where it does."""
     if (value is not None) != expected:
         raise RecordError("field_state_mismatch", f"{where} does not agree with the state")
@@ -409,7 +396,7 @@ def _basis_statement(value: JsonValue, where: str) -> BasisStatement:
     )
     entry.close()
     verified = statement.basis == "independently_verified"
-    _applies(statement.verification_sha256, verified, f"{where}.verification_sha256")
+    applies(statement.verification_sha256, verified, f"{where}.verification_sha256")
     return statement
 
 
@@ -431,7 +418,7 @@ def _interval_custody(value: JsonValue, where: str) -> IntervalCustody:
         issued_artifact_sha256=entry.digest("issued_artifact_sha256"),
     )
     entry.close()
-    _once(astuple(custody), where)
+    once(astuple(custody), where)
     return custody
 
 
@@ -482,15 +469,15 @@ def _protocol_frame(entry: Members, _: str) -> ProtocolFrame:
         version=entry.text("version"),
         text_sha256=entry.digest("text_sha256"),
         domain_choices_sha256=entry.digest("domain_choices_sha256"),
-        verdict_sha256s=entry.members("verdict_sha256s", _digest),
+        verdict_sha256s=entry.members("verdict_sha256s", digest),
         replay_capsule=entry.part("replay_capsule", _replay_capsule),
     )
 
 
 def _freeze_record(entry: Members, where: str) -> FreezeRecord:
     frozen_items = entry.members("frozen_items", _frozen_item, minimum=1)
-    _once((item.name for item in frozen_items), f"{where}.frozen_items")
-    _once((item.sha256 for item in frozen_items), f"{where}.frozen_items")
+    once((item.name for item in frozen_items), f"{where}.frozen_items")
+    once((item.sha256 for item in frozen_items), f"{where}.frozen_items")
     return FreezeRecord(
         frame_sha256=entry.digest("frame_sha256"),
         previous_freeze_sha256=entry.maybe("previous_freeze_sha256", entry.digest),
@@ -525,7 +512,7 @@ def _forecast(entry: Members, _: str) -> Forecast:
 def _opening_record(entry: Members, _: str) -> OpeningRecord:
     return OpeningRecord(
         forecast_sha256=entry.digest("forecast_sha256"),
-        outcome_sha256s=entry.members("outcome_sha256s", _digest, minimum=1),
+        outcome_sha256s=entry.members("outcome_sha256s", digest, minimum=1),
         custodian_role_id=entry.role("custodian_role_id"),
         anchor=entry.part("anchor", anchor),
     )
@@ -565,7 +552,7 @@ def _attempt_ref(entry: Members, where: str) -> AttemptRef:
             "cross_role_lineage_overlap", f"{where}.ancestry uses one parent in two roles"
         )
     parents = [parent.parent_sha256 for parent in attempt.ancestry]
-    _once(parents, f"{where}.ancestry")
+    once(parents, f"{where}.ancestry")
     if {attempt.record.canonical_sha256, attempt.record.full_byte_sha256} & set(parents):
         raise RecordError("duplicate_occurrence", f"{where}.ancestry names the attempt itself")
     return attempt
@@ -586,9 +573,9 @@ def _outcome_ref(entry: Members, where: str) -> OutcomeRef:
         observation_basis=entry.members("observation_basis", _basis_statement, minimum=1),
     )
     statements = ((said.predicate, said.source_coordinate) for said in outcome.observation_basis)
-    _once(statements, f"{where}.observation_basis")
+    once(statements, f"{where}.observation_basis")
     if outcome.unavailability is not None:
-        _applies(outcome.interval_custody, False, f"{where}.interval_custody")
+        applies(outcome.interval_custody, False, f"{where}.interval_custody")
     return outcome
 
 
@@ -614,28 +601,28 @@ def _evaluation_ref(entry: Members, _: str) -> EvaluationRef:
 def _admission_receipt(entry: Members, where: str) -> AdmissionReceipt:
     receipt = AdmissionReceipt(
         submission_sha256=entry.maybe("submission_sha256", entry.digest),
-        decided_utc=entry.part("decided_utc", _utc_second),
-        admission_status=entry.choice("admission_status", _STATUSES),
-        pending_reason=entry.maybe_choice("pending_reason", _PENDING_REASONS),
-        ground=entry.maybe_choice("ground", _GROUNDS),
+        decided_utc=entry.part("decided_utc", utc_second),
+        admission_status=entry.choice("admission_status", ADMISSION_STATUSES),
+        pending_reason=entry.maybe_choice("pending_reason", PENDING_REASONS),
+        ground=entry.maybe_choice("ground", GROUNDS),
         affected_sha256s=entry.maybe(
-            "affected_sha256s", lambda name: entry.members(name, _digest, minimum=1)
+            "affected_sha256s", lambda name: entry.members(name, digest, minimum=1)
         ),
         ceiling=entry.maybe("ceiling", lambda name: entry.part(name, _ceiling)),
-        verified_digests=entry.members("verified_digests", _digest),
+        verified_digests=entry.members("verified_digests", digest),
         attested_digests=entry.members("attested_digests", _attestation),
         outward_verifiable=entry.flag("outward_verifiable"),
         trust_policy_sha256=entry.digest("trust_policy_sha256"),
     )
     status = receipt.admission_status
     submitted = status != "not_submitted"
-    _applies(receipt.submission_sha256, submitted, f"{where}.submission_sha256")
-    _applies(receipt.pending_reason, status == "pending", f"{where}.pending_reason")
-    _applies(receipt.ground, status == "refused", f"{where}.ground")
-    _applies(receipt.affected_sha256s, status == "refused", f"{where}.affected_sha256s")
-    _applies(receipt.ceiling, status == "admitted", f"{where}.ceiling")
+    applies(receipt.submission_sha256, submitted, f"{where}.submission_sha256")
+    applies(receipt.pending_reason, status == "pending", f"{where}.pending_reason")
+    applies(receipt.ground, status == "refused", f"{where}.ground")
+    applies(receipt.affected_sha256s, status == "refused", f"{where}.affected_sha256s")
+    applies(receipt.ceiling, status == "admitted", f"{where}.ceiling")
     attested = [attestation.sha256 for attestation in receipt.attested_digests]
-    _once([*receipt.verified_digests, *attested], f"{where}.attested_digests")
+    once([*receipt.verified_digests, *attested], f"{where}.attested_digests")
     return receipt
 
 
@@ -643,7 +630,7 @@ def _model_update_proposal(entry: Members, _: str) -> ModelUpdateProposal:
     return ModelUpdateProposal(
         model=entry.text("model"),
         model_version=entry.text("model_version"),
-        admitted_receipt_sha256s=entry.members("admitted_receipt_sha256s", _digest, minimum=1),
+        admitted_receipt_sha256s=entry.members("admitted_receipt_sha256s", digest, minimum=1),
         expected_effect=entry.text("expected_effect"),
         validity_window_change=entry.text("validity_window_change"),
     )
@@ -673,20 +660,20 @@ def _disposition(entry: Members, where: str) -> Disposition:
         target_artifact_sha256=entry.digest("target_artifact_sha256"),
         disposition=entry.choice("disposition", _DISPOSITIONS),
         reason_code=entry.matching("reason_code", _WORD),
-        effective_utc=entry.part("effective_utc", _utc_second),
+        effective_utc=entry.part("effective_utc", utc_second),
         authority_reference=entry.text("authority_reference"),
         replacement_artifact_sha256=entry.maybe("replacement_artifact_sha256", entry.digest),
     )
     replacement = disposition.replacement_artifact_sha256
     superseded = disposition.disposition == "superseded"
-    _applies(replacement, superseded, f"{where}.replacement_artifact_sha256")
-    _once([disposition.target_artifact_sha256, replacement], where)
+    applies(replacement, superseded, f"{where}.replacement_artifact_sha256")
+    once([disposition.target_artifact_sha256, replacement], where)
     return disposition
 
 
 def _replication_bundle(entry: Members, _: str) -> ReplicationBundle:
     return ReplicationBundle(
-        member_sha256s=entry.members("member_sha256s", _digest, minimum=1),
+        member_sha256s=entry.members("member_sha256s", digest, minimum=1),
         environment_sha256=entry.digest("environment_sha256"),
         release_decision_sha256=entry.maybe("release_decision_sha256", entry.digest),
     )
@@ -698,7 +685,7 @@ def _cost_record(entry: Members, where: str) -> CostRecord:
         own_costs=entry.maybe("own_costs", lambda name: entry.members(name, _own_cost, minimum=1)),
     )
     _exactly_one(cost.domain_spend, cost.own_costs, where)
-    _once(((own.resource, own.unit) for own in cost.own_costs or ()), f"{where}.own_costs")
+    once(((own.resource, own.unit) for own in cost.own_costs or ()), f"{where}.own_costs")
     return cost
 
 
@@ -727,7 +714,7 @@ _READERS: dict[str, Callable[[Members, str], NodePayload]] = {
 }
 
 
-def read_payload(kind: JsonValue, value: JsonValue) -> NodePayload:
+def read_payload(kind: JsonValue, value: JsonValue, where: str = "record.payload") -> NodePayload:
     """Return the payload of a node of the given kind.
 
     Parameters
@@ -736,6 +723,8 @@ def read_payload(kind: JsonValue, value: JsonValue) -> NodePayload:
         The node kind as received.
     value : JsonValue
         The payload as received.
+    where : str
+        How a refusal names the payload.
 
     Returns
     -------
@@ -752,8 +741,8 @@ def read_payload(kind: JsonValue, value: JsonValue) -> NodePayload:
         raise RecordError(
             "unknown_kind", f"record.node_kind is none of: {', '.join(sorted(_READERS))}"
         )
-    entry = Members(value, "record.payload")
-    payload = reader(entry, "record.payload")
+    entry = Members(value, where)
+    payload = reader(entry, where)
     entry.close()
     return payload
 
@@ -782,7 +771,7 @@ def document(value: object) -> JsonValue:
     if isinstance(value, tuple):
         return [document(item) for item in cast("tuple[object, ...]", value)]
     if isinstance(value, SourceCoordinate):
-        _once((name for name, _ in value.parts), "a source coordinate")
+        once((name for name, _ in value.parts), "a source coordinate")
         return {name: document(part) for name, part in value.parts}
     if is_dataclass(value) and not isinstance(value, type):
         return {field.name: document(getattr(value, field.name)) for field in fields(value)}

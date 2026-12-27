@@ -22,7 +22,7 @@ project:
   repositories:
   - name: PROBANTIA-ADMISSION
     url: https://github.com/anulum/probantia-admission
-    comment: The record model with its command-line package and the claim-ceiling calculus, before a stable release.
+    comment: The record model, the admission gates and the claim-ceiling calculus with their command-line package, before a stable release.
   vulnerability-reporting:
     reports-accepted: true
     bug-bounty-available: false

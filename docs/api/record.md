@@ -54,17 +54,17 @@ An `admission_receipt` names the submission it decides on by the digest of its c
 | Ground | Meaning |
 | --- | --- |
 | `target_data_present` | The submission carries target values, which must stay with their owner. |
-| `custody_invalid` | The signed envelope does not verify. |
+| `custody_invalid` | The signed envelope does not verify, or a signed statement inside an artefact does not hold. |
 | `custody_stale_without_existence_anchor` | The key of the envelope has expired or was revoked, and nothing independent shows that the envelope is older. |
-| `custody_unavailable_at_admission` | The envelope could not be checked. |
+| `custody_unavailable_at_admission` | The envelope could not be checked, or there is none and only the author vouches for an artefact. |
 | `withdrawn_active` | An artefact is withdrawn and has not been restored. |
 | `custody_digest_mismatch` | A cited digest is not the digest of the bytes it names. |
-| `attempt_identity_mismatch` | Forecast, outcome, score or replay belong to different attempts, or one of them has been superseded. |
-| `use_not_covered_by_rights` | The requested use goes beyond what was granted. |
-| `cohort_accounting_mismatch` | The numbers of targets do not add up, or a target is missing without a reason. |
-| `replay_not_reproduced` | A replay did not give the recorded result. |
+| `attempt_identity_mismatch` | An artefact or the judged record belongs to another attempt, or it has been superseded. |
+| `use_not_covered_by_rights` | The requested use goes beyond what was granted, or an approval belongs to no grant. |
+| `cohort_accounting_mismatch` | The numbers of targets do not add up, or a target is missing, abstained or excluded without a reason. |
+| `replay_not_reproduced` | A replay did not give the recorded result, or the scorer is not the frozen one. |
 
-A record holds the decision of whoever made it. The package does not yet find a ground itself.
+A record holds the decision of whoever made it. The package finds a ground itself with [`submission decide`](gates.md#deciding-on-files); it does not write a receipt yet.
 
 ## Edges
 

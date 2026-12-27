@@ -1,6 +1,32 @@
 {
   "capabilities": [
     {
+      "capability_id": "admission-gates",
+      "evidence": {
+        "coverage_scope": "src/probantia_admission",
+        "test_modules": [
+          "tests/test_conformance_fixtures.py",
+          "tests/test_gates.py"
+        ],
+        "validation_anchor": "admission-gates"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia_admission.gates",
+      "public_entry_points": [
+        "CitedArtifact",
+        "Cohort",
+        "Envelope",
+        "JudgedRecord",
+        "Refusal",
+        "Replay",
+        "RequestedUse",
+        "Submission",
+        "decide",
+        "refusals"
+      ],
+      "schema_ids_qualified": []
+    },
+    {
       "capability_id": "claim-ceiling",
       "evidence": {
         "coverage_scope": "src/probantia_admission",
@@ -18,6 +44,29 @@
         "claim_ceiling"
       ],
       "schema_ids_qualified": []
+    },
+    {
+      "capability_id": "loop-outcome",
+      "evidence": {
+        "coverage_scope": "src/probantia_admission",
+        "test_modules": [
+          "tests/test_document_schemas.py",
+          "tests/test_outcome.py",
+          "tests/test_outcome_command.py"
+        ],
+        "validation_anchor": "loop-outcome"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia_admission.outcome",
+      "public_entry_points": [
+        "Diagnostic",
+        "LoopOutcome",
+        "diagnostics",
+        "main"
+      ],
+      "schema_ids_qualified": [
+        "probantia_admission.loop_outcome.v1"
+      ]
     },
     {
       "capability_id": "record-identity",
@@ -54,17 +103,44 @@
       "schema_ids_qualified": [
         "probantia_admission.record_identity.v1"
       ]
+    },
+    {
+      "capability_id": "submission",
+      "evidence": {
+        "coverage_scope": "src/probantia_admission",
+        "test_modules": [
+          "tests/test_document_schemas.py",
+          "tests/test_submission.py"
+        ],
+        "validation_anchor": "submission"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia_admission.submission",
+      "public_entry_points": [
+        "AuthoredDisposition",
+        "LoadedSubmission",
+        "ReadRecord",
+        "RepairedRefusal",
+        "current_state",
+        "load_submission",
+        "main"
+      ],
+      "schema_ids_qualified": [
+        "probantia_admission.submission.v1"
+      ]
     }
   ],
   "claims": [],
   "evidence_maturity": "computational_prototype",
   "lifecycle": "release_or_deployment",
   "qualified_owned_schema_ids": [
-    "probantia_admission.record_identity.v1"
+    "probantia_admission.loop_outcome.v1",
+    "probantia_admission.record_identity.v1",
+    "probantia_admission.submission.v1"
   ],
   "repository_name": "PROBANTIA-ADMISSION",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "9ecc8c71453ad18dccc7ed95a7ce1ca658b34bc56066f1b2375285dba3f1886b"
+    "sha256": "49daea97480d626ddfd07896866809023794af1bd6116f346783aa6f2b37a3f7"
   }
 }

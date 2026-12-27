@@ -14,20 +14,20 @@ PROBANTIA-ADMISSION — repository foundation
 
 The checkout contains:
 
-- the package `probantia-admission` with the record model, its command and the claim-ceiling calculus;
+- the package `probantia-admission` with the record model, the submission, the admission gates, the claim-ceiling calculus, the loop outcome and their command;
 - repository validation tooling;
 - dedicated tests;
 - workflow definitions;
 - native documentation.
 
-Two domain components are implemented, the record model and the claim-ceiling calculus. The metadata records both capabilities and the schema of the first, and no claim. Submissions, gates, receipts, adapters and golden vectors are planned.
+Five domain components are implemented: the record model, the submission, the admission gates, the claim-ceiling calculus and the loop outcome. The metadata records these capabilities and the schemas of the record, the submission and the loop outcome, and no claim. The receipt writer, adapters and golden vectors are planned.
 
 ## Intended data flow
 
-1. **Submission.** A domain project submits its verdict, projection, replay receipt and rights references as one immutable submission.
-2. **Gates.** The ordered gates run; the first failure refuses with its ground, and later gates are not consulted.
-3. **Ceiling.** For an admitted submission, the calculus computes the base strength from chronology, evaluator and custodian independence, then applies every cap. This step is implemented; it takes the facts as stated, because the gates before it are not.
-4. **Receipt.** The receipt separates verified from attested digests and records the ceiling and the policy it was computed under.
+1. **Submission.** A domain project submits its evidence with the approvals, grants and dispositions, and the facts on custody, counts and replay, as one document. A verdict or a projection is a piece of evidence like any other: its bytes are cited by their digest and never read.
+2. **Gates.** The ordered gates run; the first failure refuses with its ground. The report also lists what later gates would refuse, so that everything can be repaired at once.
+3. **Ceiling.** For an admitted submission, the calculus computes the base strength from chronology, evaluator and custodian independence, then applies every cap. It takes the independence of people and the tier of an anchor as stated.
+4. **Receipt.** The receipt separates verified from attested digests and records the ceiling and the policy it was computed under. The three steps before it are implemented; this one is planned.
 
 ## Ownership
 

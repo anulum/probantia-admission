@@ -18,10 +18,10 @@ from pathlib import Path
 
 MAX_BYTES = 2_097_152
 SELECTED_INPUTS = {
-    "mkdocs.yml": "b7fddcea83e4421dfbb092146cb83213cee6bdff58af1894b9091b5c9ecc5636",
+    "mkdocs.yml": "217389da4f3be61ada9a6007392619ca7d5abb0e40a8e4613bb30180e0d77a22",
     "tools/documentation_hooks.py": "780a39fc5bde3601ff430e49745fecda5a03062de9feecf68fbdd6ba5a70d070",
     "CITATION.cff": "873e739d13413147581a69898b862a400fb4b30e10f2a8b40cdc73bb4bbe27a2",
-    ".zenodo.json": "6c5f9ceaa44e0a77507de28eb9086203d5838569ae8f2e7d2cf3fd3788a45083",
+    ".zenodo.json": "e7e0cc547dd31e853336ccbdd056c339aa10376c9f430e1ea6313a3e0edd90f6",
 }
 ROOT_DOCUMENTS = frozenset(
     {
@@ -99,8 +99,11 @@ API_MODULES = frozenset(
         "guard_mutation",
         "probantia_admission.ceiling",
         "probantia_admission.describe",
+        "probantia_admission.gates",
+        "probantia_admission.outcome",
         "probantia_admission.payload",
         "probantia_admission.record",
+        "probantia_admission.submission",
         "probantia_admission.command",
     }
 )

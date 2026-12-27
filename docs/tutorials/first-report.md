@@ -40,11 +40,11 @@ The second command prints one JSON report.
 
 ```
 
-The report states what the package holds: two capabilities, as a prototype, and no claim.
+The report states what the package holds: five capabilities, as a prototype, and no claim.
 
 ```pycon
 >>> report["evidence_maturity"], report["capabilities"], report["claims"]
-('computational_prototype', ['claim-ceiling', 'record-identity'], [])
+('computational_prototype', ['admission-gates', 'claim-ceiling', 'loop-outcome', 'record-identity', 'submission'], [])
 
 ```
 

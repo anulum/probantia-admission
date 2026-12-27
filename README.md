@@ -36,16 +36,16 @@ Probantia Admission is being built to decide, deterministically, whether a piece
 
 Probantia Admission is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-**What this checkout holds:** the record model and the claim-ceiling calculus, in the package `probantia-admission`, with the repository's validation tooling and documentation. Full foundation qualification is in progress.
+**What this checkout holds:** the record model, the ten admission gates and the claim-ceiling calculus, in the package `probantia-admission`, with the repository's validation tooling and documentation. Full foundation qualification is in progress.
 
-There is no admit or replay command and no gate that writes an admission receipt, and nothing here checks the facts that a ceiling is computed from.
+The command `probantia-admission submission decide` decides on a submission. It writes no admission receipt and does not replay anything, and it takes the state of custody, the replay and the independence of people as a submission states them.
 
 **What does not exist yet:**
 
-- an admission gate or a receipt writer;
+- a receipt writer;
 - an adapter protocol;
-- the other five planned record schemas;
-- any admitted record.
+- the schemas of the admission receipt, the claim ceiling, the adapter protocol and the golden vector package;
+- a decision on the evidence of any actual study.
 
 ## Boundary
 
@@ -54,9 +54,10 @@ There is no admit or replay command and no gate that writes an admission receipt
 | Record | Scope |
 |---|---|
 | Record identity | Record kinds, identity rules, canonical form (RFC 8785) and digests; the observation basis of every value (historical as reported, conditional recomputation, independently verified, blocked by a missing source) |
-| Submission | A domain's immutable submission: its verdict carried verbatim, the projection, the replay receipt, and the rights and approval references for each use |
+| Submission | What a domain submits for one use of one attempt or evaluation: its evidence by digest, a verdict or a projection among it as the domain wrote it; the approvals, grants and dispositions; and the facts on custody, counts and replay |
+| Loop outcome | What a loop reports to a domain: the domain's verdict unchanged, the decision, and an update of a model only as its owner decided |
 | Admission receipt | Admitted, refused or pending, the first failing gate in fixed order, verified and attested digests with the attesting role, and the trust policy digest |
-| Claim ceiling | The computed reference and strength with every cap that applied; produced only at admission |
+| Claim ceiling | The computed reference and strength with every cap that applied; computed from the facts of the procedure, never stated by a submitter |
 | Adapter protocol | What the discovery cycle asks of an experiment: inspect inputs and arrays, check retention, name planted challenges, give the decision rule |
 | Golden vector package | Fixture families with hand-stated expectations, shipped as data with a manifest and digests |
 
@@ -74,8 +75,8 @@ There is no admit or replay command and no gate that writes an admission receipt
 
 **Explicit non-claims and operating boundaries:**
 
-- Admission computes no scientific value and no domain verdict; it carries the domain's verdict verbatim.
-- A ceiling is to be computed at admission and never asserted. Until that part exists, a receipt record only carries the ceiling that its author wrote.
+- Admission computes no scientific value and no domain verdict, and it returns the domain's verdict unchanged.
+- A ceiling is computed at admission and never asserted. Until a receipt writer exists, a receipt record only carries the ceiling that its author wrote.
 - A refusal is a first-class record, never an error to be retried away.
 - A source digest that was only registered is an attestation; it does not promote a value.
 
@@ -88,7 +89,7 @@ Repository controls inspect:
 - native documentation and repository inventory;
 - preflight orchestration.
 
-Metadata declares computational-prototype maturity with two implemented capabilities, the record model and the claim ceiling, and an empty claim inventory.
+Metadata declares computational-prototype maturity with five implemented capabilities, the record model, the submission, the admission gates, the claim ceiling and the loop outcome, and an empty claim inventory.
 
 ## Records
 
@@ -99,6 +100,18 @@ The command `probantia-admission record` verifies a stored record, checks an edg
 - Use the exact environment in [Contributing](CONTRIBUTING.md).
 - Full CI and preflight belong in CI or in an explicitly admitted pre-push environment.
 - See [Validation](VALIDATION.md) for the maintained validation scope.
+
+## Admission gates
+
+A submission is a JSON document in one folder with the files that it names: the evidence, the approvals, the envelope, the counts, the scorer, and the records of the judged attempt or evaluation, of grants and of dispositions. The command reads them all, computes the digest of every file and lets ten gates decide:
+
+```text
+probantia-admission submission decide submission.json 2026-12-27T09:00:00Z
+```
+
+The report states the ground of every gate that refuses with the artefacts it is about, or the ceiling of the admitted submission. The digests that were computed and agree stand apart from those that somebody only attests. The command exits with 0 when the submission is admitted and with 5 when a gate refuses.
+
+`probantia-admission outcome check` looks at what a loop reports back to a domain: the domain's verdict must be unchanged, only the owner of a model accepts or rejects an update of it, and a refusal states one of the ten grounds. See the [submission tutorial](docs/tutorials/decide-on-a-submission.md), the [gates reference](docs/api/gates.md) and [Validation](VALIDATION.md#admission-gates).
 
 ## Claim ceilings
 
@@ -127,18 +140,18 @@ A ceiling is a bound on procedure and never a result. See the [ceiling reference
 
 ## Intended evidence
 
-Every receipt will be canonical JSON with a digest sidecar, will name its trust policy and gate order, and will keep the domain verdict, the refusal and any repair as separate records. A repaired submission links to the refusal it repairs.
+Every receipt will be canonical JSON with a digest sidecar, will name its trust policy and gate order, and will keep the domain verdict, the refusal and any repair as separate records. A submission after a refusal can name the receipt of that refusal, so that the two stay linked.
 
-The schema `probantia_admission.record_identity.v1` is implemented as a prototype. None of the other five planned record schemas is registered or qualified here.
+The schemas `probantia_admission.record_identity.v1`, `probantia_admission.submission.v1` and `probantia_admission.loop_outcome.v1` are implemented as prototypes. None of the other four planned record schemas is registered or qualified here.
 
 ## Documentation and support
 
-The [documentation](https://anulum.github.io/probantia-admission/) has two tutorials, the command, record and ceiling references and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
+The [documentation](https://anulum.github.io/probantia-admission/) has three tutorials, the command, record, gates and ceiling references and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
 
 **Not claimed:**
 
 - a hosted service or a package on PyPI;
-- an admitted record, the ceiling of any actual study or a conformance result.
+- a decision on any actual study, its ceiling or a conformance result.
 
 ## Licence
 

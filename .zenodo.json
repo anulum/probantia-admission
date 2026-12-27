@@ -6,7 +6,7 @@
       "orcid": "0009-0009-3560-0851"
     }
   ],
-  "description": "A prototype of the record model and of the claim-ceiling calculus, with repository validation tooling and the design of a deterministic admission of scientific evidence: ordered admission gates, computed claim ceilings, receipts and golden vectors. No admission command, gate or receipt writer is released.",
+  "description": "A prototype of a deterministic admission of scientific evidence: the record model, ten ordered admission gates, computed claim ceilings and the check of a loop outcome, with repository validation tooling and the design of receipts and golden vectors. No receipt writer is released.",
   "keywords": [
     "evidence admission",
     "claim strength",

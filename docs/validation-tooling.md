@@ -405,7 +405,7 @@ For every push to main the workflow `compatibility.yml` runs the lowest lane on 
 
 ## Timing report
 
-`make benchmarks` times the strict JSON reader, the canonical writer and the identity of a record beside the standard library's work on three fixed documents and three fixed records, and writes `.tool-cache/reports/benchmarks.json`. The report has the percentiles of each row, the mean with its standard uncertainty, the median of every round and the facts needed to read them: the command, the commit, the processors, the load, the frequency governor, the hardware and the versions. The strict reader refuses more than the standard library does, and the record model holds every field to the rules of its kind, so a row shows the cost of these checks and compares no products. The machine is never isolated, and the report says so. The workflow `benchmarks.yml` keeps one report a week as an artefact. This documentation publishes no figure.
+`make benchmarks` times the strict JSON reader, the canonical writer, the identity of a record and the decision on a submission beside the standard library's work on three fixed documents, records and submissions, and writes `.tool-cache/reports/benchmarks.json`. The report has the percentiles of each row, the mean with its standard uncertainty, the median of every round and the facts needed to read them: the command, the commit, the processors, the load, the frequency governor, the hardware and the versions. The strict reader refuses more than the standard library does, and the record model holds every field to the rules of its kind, and a decision reads every file of a submission and asks the ten gates, so a row shows the cost of these checks and compares no products. The machine is never isolated, and the report says so. The workflow `benchmarks.yml` keeps one report a week as an artefact. This documentation publishes no figure.
 
 ::: measure
 
@@ -424,6 +424,7 @@ The check is `tools/fuzz_checks.py`. The tests run it on the documents worth kee
 - **A reader** runs the installation commands of the tutorial, from the checkout and without the network.
 - **A peer system** receives the report of `describe`, compares it with the descriptor of the commit and names the field that differs.
 - **An author** writes two records by hand, stores their one form, joins them by an edge and notices a word that was changed on the way.
+- **A submitter** decides on a submission with the line of the README, learns which grant is missing, adds it and is admitted, and is refused again when a result has changed since.
 - **A reviewer** runs the ceiling example of the README in the installed package and gets the line that the page prints.
 - **A visitor** opens the documentation site that `make site` builds, served under its public path, follows the redirect to the newest version and reaches every page of the navigation.
 - **A contributor** prepares a checkout as CONTRIBUTING.md says, is stopped by the hooks for a spelling fault and for a commit subject of another form, and commits once both are corrected.

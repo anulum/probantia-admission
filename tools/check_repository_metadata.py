@@ -41,10 +41,11 @@ def _as_list(value: object) -> list[object]:
     return value if isinstance(value, list) else []
 
 
-#: The six record schemas this repository plans to own and byte-host, in contract order.
+#: The seven record schemas this repository plans to own and byte-host, in contract order.
 PLANNED_OWNED_SCHEMA_IDS = (
     "probantia_admission.record_identity.v1",
     "probantia_admission.submission.v1",
+    "probantia_admission.loop_outcome.v1",
     "probantia_admission.admission_receipt.v1",
     "probantia_admission.claim_ceiling.v1",
     "probantia_admission.adapter_protocol.v1",
@@ -54,6 +55,29 @@ PLANNED_OWNED_SCHEMA_IDS = (
 MATURITY_ORDER = ("architecture_only", "computational_prototype")
 #: The implemented capabilities, selected in source like every other descriptor field.
 CAPABILITIES: tuple[dict[str, object], ...] = (
+    {
+        "capability_id": "admission-gates",
+        "evidence": {
+            "coverage_scope": "src/probantia_admission",
+            "test_modules": ["tests/test_conformance_fixtures.py", "tests/test_gates.py"],
+            "validation_anchor": "admission-gates",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia_admission.gates",
+        "public_entry_points": [
+            "CitedArtifact",
+            "Cohort",
+            "Envelope",
+            "JudgedRecord",
+            "Refusal",
+            "Replay",
+            "RequestedUse",
+            "Submission",
+            "decide",
+            "refusals",
+        ],
+        "schema_ids_qualified": [],
+    },
     {
         "capability_id": "claim-ceiling",
         "evidence": {
@@ -65,6 +89,22 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
         "module": "probantia_admission.ceiling",
         "public_entry_points": ["CeilingLimit", "Eligibility", "Procedure", "claim_ceiling"],
         "schema_ids_qualified": [],
+    },
+    {
+        "capability_id": "loop-outcome",
+        "evidence": {
+            "coverage_scope": "src/probantia_admission",
+            "test_modules": [
+                "tests/test_document_schemas.py",
+                "tests/test_outcome.py",
+                "tests/test_outcome_command.py",
+            ],
+            "validation_anchor": "loop-outcome",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia_admission.outcome",
+        "public_entry_points": ["Diagnostic", "LoopOutcome", "diagnostics", "main"],
+        "schema_ids_qualified": ["probantia_admission.loop_outcome.v1"],
     },
     {
         "capability_id": "record-identity",
@@ -99,6 +139,26 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
             "verify_edge",
         ],
         "schema_ids_qualified": ["probantia_admission.record_identity.v1"],
+    },
+    {
+        "capability_id": "submission",
+        "evidence": {
+            "coverage_scope": "src/probantia_admission",
+            "test_modules": ["tests/test_document_schemas.py", "tests/test_submission.py"],
+            "validation_anchor": "submission",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia_admission.submission",
+        "public_entry_points": [
+            "AuthoredDisposition",
+            "LoadedSubmission",
+            "ReadRecord",
+            "RepairedRefusal",
+            "current_state",
+            "load_submission",
+            "main",
+        ],
+        "schema_ids_qualified": ["probantia_admission.submission.v1"],
     },
 )
 #: Repository maturity follows from the capability inventory, never the reverse.

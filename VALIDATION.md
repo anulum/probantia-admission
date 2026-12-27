@@ -14,9 +14,8 @@ This checkout's repository foundation is under qualification. Another repository
 
 **Not qualified here:**
 
-- any schema of a submission, receipt, ceiling, adapter or golden-vector package;
-- any gate or receipt, or the ceiling of an actual study;
-- any admitted record.
+- any schema of a receipt, ceiling, adapter or golden-vector package;
+- any receipt, or the decision on an actual study.
 
 ## Maintained scope
 
@@ -61,7 +60,48 @@ The second implemented capability is the claim-ceiling calculus, the function `p
 - a study of a simulator has no strength as a claim about a measured system;
 - a word that a field does not know is refused and never counts as independent.
 
-**Limits.** The facts of a procedure are taken as stated: who evaluated, who kept the labels and what an anchor proves is not checked. The gates that refuse a submission before a ceiling is computed are not implemented. A ceiling says what a procedure can support, not what a study found.
+**Limits.** The facts of a procedure are taken as stated: who evaluated, who kept the labels and what an anchor proves is not checked. A ceiling says what a procedure can support, not what a study found.
+
+## Admission gates
+
+The third implemented capability is the decision of the ten gates, `probantia_admission.gates.decide` and `probantia_admission.gates.refusals`.
+
+**What its tests establish** (`tests/test_gates.py`, `tests/test_conformance_fixtures.py`):
+
+- each gate refuses for its own ground and names the artefacts it is about, and a sound submission passes all ten;
+- for each pair of gates that can refuse one submission together, the earlier one decides, whatever the order of the facts. One pair cannot occur, because an envelope has one state;
+- the 236 fixtures of the contract's conformance package, computed again from their description, have the digests of its manifest, and each is decided as it expects;
+- every digest that a submission cites is listed in its role, a listed record that nothing cites is refused, and each role is held to its bytes, its owner and its attempt;
+- a submission that contradicts itself is refused before any gate looks at it.
+
+**Limits.** The facts of a submission are taken as stated where nothing here can check them; the page of the gates in the documentation lists them. The fixtures say nothing on the ground for a superseded artefact.
+
+## Submission
+
+The fourth implemented capability reads a submission from files, `probantia-admission submission decide`.
+
+**What its tests establish** (`tests/test_submission.py`, `tests/test_document_schemas.py`):
+
+- the digests, grants, dispositions and repairs are those of real files in a folder, and bytes that changed are noticed;
+- a disposition counts from its second on, only the role that withdrew restores, and a withdrawal and a restoration in one second are refused when the state depends on their order;
+- each member is required, no other is taken, and a file is reached by its name only;
+- a signed statement that does not hold refuses whatever the envelope says, and one that nobody checked is named in the report;
+- one role is never the author for one artefact and another person for a second, and a repair names no refusal of a later time;
+- the shipped JSON Schemas and the readers accept and refuse the same documents, except for the rules that a schema's description leaves to the reader;
+- evidence of any length is read piece by piece, and a report that cannot be written never looks like an admission.
+
+**Limits.** A withdrawal that a submission does not list is not seen. The records of the tests are invented.
+
+## Loop outcome
+
+The fifth implemented capability checks what a loop reports to a domain, `probantia-admission outcome check`.
+
+**What its tests establish** (`tests/test_outcome.py`, `tests/test_outcome_command.py`, `tests/test_document_schemas.py`):
+
+- a changed verdict, an update that its owner did not decide and a ground in free text are each found, in one agreed order;
+- an answer counts only when it is written in the owner's role, is about this proposal and says what the outcome reports.
+
+**Limits.** Whether the role that a decision names as owner owns the model is not known here.
 
 ## Local and CI entry points
 

@@ -5,12 +5,14 @@
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA-ADMISSION — package identity
-"""Probantia Admission: records and claim ceilings of a deterministic evidence-admission engine.
+"""Probantia Admission: the gates, records and claim ceilings of a deterministic admission.
 
-:mod:`probantia_admission.record` reads, identifies and stores records,
-:mod:`probantia_admission.ceiling` computes the strongest claim that a stated procedure can support,
-and :mod:`probantia_admission.describe` prints the repository's declared state. The package admits
-nothing.
+:mod:`probantia_admission.submission` reads a submission from files,
+:mod:`probantia_admission.gates` decides on it and :mod:`probantia_admission.ceiling` computes the
+strongest claim that its procedure can support. :mod:`probantia_admission.record` reads, identifies
+and stores records, :mod:`probantia_admission.outcome` checks what a loop reports to a domain, and
+:mod:`probantia_admission.describe` prints the repository's declared state. The package writes no
+admission receipt.
 """
 
 __all__ = ["__version__"]

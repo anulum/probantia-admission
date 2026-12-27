@@ -36,6 +36,7 @@ from documentation_policy import CONCEPT_DOI as DOCUMENTED_DOI
 from probantia_admission import __version__, describe
 from probantia_admission.ceiling import LimitRule
 from probantia_admission.describe import CONCEPT_DOI, DISTRIBUTION, REPOSITORY
+from probantia_admission.outcome import DiagnosticCode
 from probantia_admission.payload import STRENGTHS, Basis, Ground, RefusalCode
 from probantia_admission.record import SCHEMA_ID
 
@@ -523,6 +524,13 @@ def test_the_ceiling_reference_names_every_strength_and_every_rule() -> None:
     page = (ROOT / "docs" / "api" / "ceiling.md").read_text(encoding="utf-8")
     assert _first_column(page, "Strength") == list(STRENGTHS)
     assert _first_column(page, "Rule") == list(_words(LimitRule))
+
+
+def test_the_gates_reference_names_every_ground_and_every_diagnostic() -> None:
+    """Keep the tables of the gates reference equal to the words of the package, in order."""
+    page = (ROOT / "docs" / "api" / "gates.md").read_text(encoding="utf-8")
+    assert _first_column(page, "Ground") == list(_words(Ground))
+    assert _first_column(page, "Diagnostic") == list(_words(DiagnosticCode))
 
 
 def _first_column(page: str, title: str) -> list[str]:

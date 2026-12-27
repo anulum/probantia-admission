@@ -4,10 +4,12 @@
   exit 0
   usage: probantia-admission GROUP ARGUMENTS
   groups:
-    describe  print the declared state of the project
-    record    verify, join and store records
+    describe    print the declared state of the project
+    outcome     check what a loop reports to a domain
+    record      verify, join and store records
+    submission  decide on a submission
   Run 'probantia-admission GROUP --help' for a group's usage.
-  Exit 0 done, 2 refused, 3 unavailable file, 4 invalid invocation.
+  Exit 0 done, 2 refused, 3 unavailable file, 4 invalid invocation, 5 the answer is no.
   
   '''
 # ---
@@ -30,7 +32,23 @@
 # name: test_the_report_is_the_recorded_one[describe]
   '''
   exit 0
-  {"capabilities": ["claim-ceiling", "record-identity"], "claims": [], "concept_doi": "10.5281/zenodo.24905848", "distribution": "probantia-admission", "evidence_maturity": "computational_prototype", "lifecycle": "release_or_deployment", "planned_owned_schema_ids": ["probantia_admission.record_identity.v1", "probantia_admission.submission.v1", "probantia_admission.admission_receipt.v1", "probantia_admission.claim_ceiling.v1", "probantia_admission.adapter_protocol.v1", "probantia_admission.golden_vector_package.v1"], "public_remote": "https://github.com/anulum/probantia-admission", "qualified_owned_schema_ids": ["probantia_admission.record_identity.v1"], "repository": "PROBANTIA-ADMISSION", "statement": "Prototype: this package reads, identifies and stores records and computes the claim ceiling of a stated procedure. It admits nothing and makes no claim.", "status": "described", "version": "VERSION"}
+  {"capabilities": ["admission-gates", "claim-ceiling", "loop-outcome", "record-identity", "submission"], "claims": [], "concept_doi": "10.5281/zenodo.24905848", "distribution": "probantia-admission", "evidence_maturity": "computational_prototype", "lifecycle": "release_or_deployment", "planned_owned_schema_ids": ["probantia_admission.record_identity.v1", "probantia_admission.submission.v1", "probantia_admission.loop_outcome.v1", "probantia_admission.admission_receipt.v1", "probantia_admission.claim_ceiling.v1", "probantia_admission.adapter_protocol.v1", "probantia_admission.golden_vector_package.v1"], "public_remote": "https://github.com/anulum/probantia-admission", "qualified_owned_schema_ids": ["probantia_admission.loop_outcome.v1", "probantia_admission.record_identity.v1", "probantia_admission.submission.v1"], "repository": "PROBANTIA-ADMISSION", "statement": "Prototype: this package reads, identifies and stores records, decides on a submission by ten gates and computes its claim ceiling. It writes no admission receipt and makes no claim.", "status": "described", "version": "VERSION"}
+  
+  '''
+# ---
+# name: test_the_report_is_the_recorded_one[outcome --help]
+  '''
+  exit 0
+  usage: probantia-admission outcome check OUTCOME VERDICT
+  VERDICT is the record of the domain's own verdict.
+  Exit 0 sound, 5 malformed, 2 no valid outcome, 3 unavailable file, 4 invalid invocation.
+  
+  '''
+# ---
+# name: test_the_report_is_the_recorded_one[outcome check]
+  '''
+  exit 4
+  {"code": "invalid_arguments", "status": "invalid_invocation"}
   
   '''
 # ---
@@ -52,6 +70,30 @@
   '''
 # ---
 # name: test_the_report_is_the_recorded_one[record verify]
+  '''
+  exit 4
+  {"code": "invalid_arguments", "status": "invalid_invocation"}
+  
+  '''
+# ---
+# name: test_the_report_is_the_recorded_one[submission --help]
+  '''
+  exit 0
+  usage: probantia-admission submission decide SUBMISSION AT
+  AT is the time of the decision, such as 2026-12-27T09:00:00Z.
+  Exit 0 admitted, 5 refused by a gate, 2 no valid submission, 3 unavailable file,
+  4 invalid invocation.
+  
+  '''
+# ---
+# name: test_the_report_is_the_recorded_one[submission decide no-such-submission.json 2026-12-27T09:00:00Z]
+  '''
+  exit 3
+  {"code": "file_unavailable", "file": "SUBMISSION", "status": "unavailable"}
+  
+  '''
+# ---
+# name: test_the_report_is_the_recorded_one[submission decide no-such-submission.json now]
   '''
   exit 4
   {"code": "invalid_arguments", "status": "invalid_invocation"}

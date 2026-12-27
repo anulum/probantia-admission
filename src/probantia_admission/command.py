@@ -7,30 +7,34 @@
 # PROBANTIA-ADMISSION — command line
 """Run the ``probantia-admission`` command: one entry point, one subcommand group per part.
 
-The command carries the project's name. Its groups are ``describe`` and ``record``:
+The command carries the project's name. Its groups are ``describe``, ``outcome``,
+``record`` and ``submission``:
 
 .. code-block:: text
 
     probantia-admission describe
+    probantia-admission outcome check OUTCOME VERDICT
     probantia-admission record verify RECORD
     probantia-admission record verify-edge EDGE FROM TO
     probantia-admission record project INPUT OUTPUT
+    probantia-admission submission decide SUBMISSION AT
 
 Everything after the group name goes unchanged to the group's own entry point,
-:func:`probantia_admission.describe.main` or :func:`probantia_admission.record.main`. That entry
+:func:`probantia_admission.describe.main`, :func:`probantia_admission.outcome.main`,
+:func:`probantia_admission.record.main` or :func:`probantia_admission.submission.main`. That entry
 point writes the report and chooses the exit code.
 """
 
 from __future__ import annotations
 
 import io
-import json
 import os
 import sys
 from collections.abc import Sequence
 from typing import Protocol, TextIO
 
-from probantia_admission import describe, record
+from probantia_admission import describe, outcome, record, submission
+from probantia_admission._command_report import emit, invalid_invocation
 
 __all__ = ["main", "run"]
 
@@ -43,26 +47,23 @@ class _Group(Protocol):
         ...
 
 
-_GROUPS: dict[str, _Group] = {"describe": describe.main, "record": record.main}
-
-
-def _emit(output: TextIO, text: str, code: int) -> int:
-    """Write and flush the usage or the invocation report; a failing destination gives 3 or higher."""
-    try:
-        output.write(text)
-        output.flush()
-    except (OSError, ValueError):
-        return max(3, code)
-    return code
+_GROUPS: dict[str, _Group] = {
+    "describe": describe.main,
+    "outcome": outcome.main,
+    "record": record.main,
+    "submission": submission.main,
+}
 
 
 _USAGE = (
     "usage: probantia-admission GROUP ARGUMENTS\n"
     "groups:\n"
-    "  describe  print the declared state of the project\n"
-    "  record    verify, join and store records\n"
+    "  describe    print the declared state of the project\n"
+    "  outcome     check what a loop reports to a domain\n"
+    "  record      verify, join and store records\n"
+    "  submission  decide on a submission\n"
     "Run 'probantia-admission GROUP --help' for a group's usage.\n"
-    "Exit 0 done, 2 refused, 3 unavailable file, 4 invalid invocation.\n"
+    "Exit 0 done, 2 refused, 3 unavailable file, 4 invalid invocation, 5 the answer is no.\n"
 )
 
 
@@ -92,11 +93,10 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
     stream = sys.stdout if output is None else output
     arguments = list(sys.argv[1:] if argv is None else argv)
     if arguments in (["--help"], ["-h"]):
-        return _emit(stream, _USAGE, 0)
+        return emit(stream, _USAGE, 0)
     group = _GROUPS.get(arguments[0]) if arguments else None
     if group is None:
-        report = {"code": "invalid_arguments", "status": "invalid_invocation"}
-        return _emit(stream, json.dumps(report, sort_keys=True, ensure_ascii=False) + "\n", 4)
+        return invalid_invocation(stream)
     return group(arguments[1:], output=stream)
 
 

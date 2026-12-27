@@ -10,10 +10,10 @@ PROBANTIA-ADMISSION — repository foundation
 
 # Probantia Admission
 
-Probantia Admission is being built to decide, deterministically, whether submitted scientific evidence may enter the record and how strong a claim it can carry: record identity, ordered gates, computed claim ceilings, receipts and golden vectors. Its current executable surface is the package `probantia-admission`, which holds the record model and the claim-ceiling calculus, and repository validation tooling. It has no admit or replay command and no gate that writes an admission receipt, and nothing in it checks the facts that a ceiling is computed from.
+Probantia Admission is being built to decide, deterministically, whether submitted scientific evidence may enter the record and how strong a claim it can carry: record identity, ordered gates, computed claim ceilings, receipts and golden vectors. Its current executable surface is the package `probantia-admission`, which holds the record model, the ten admission gates and the claim-ceiling calculus, and repository validation tooling. It writes no admission receipt and does not replay anything, and it takes the state of custody, the replay and the independence of people as a submission states them.
 
-A ceiling is computed, never asserted. [`claim_ceiling`](api/ceiling.md) computes it from a stated procedure; until the gates and the receipt writer exist, a receipt record still carries the ceiling that its author wrote. A refusal is a first-class record.
+A ceiling is computed, never asserted. [`submission decide`](api/gates.md) computes it for a submission that passes all [gates](api/gates.md#the-gates-in-their-order); until a receipt writer exists, a receipt record still carries the ceiling that its author wrote. A refusal is a first-class record.
 
 Probantia Admission is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-Read the [tutorial](tutorials/first-report.md), the [record tutorial](tutorials/store-a-record.md), [Architecture](ARCHITECTURE.md), [validation tooling](validation-tooling.md), [data boundaries](THREAT_MODEL.md) and the [repository boundary decision](adr/0001-repository-boundary.md).
+Read the [tutorial](tutorials/first-report.md), the [record tutorial](tutorials/store-a-record.md), the [submission tutorial](tutorials/decide-on-a-submission.md), [Architecture](ARCHITECTURE.md), [validation tooling](validation-tooling.md), [data boundaries](THREAT_MODEL.md) and the [repository boundary decision](adr/0001-repository-boundary.md).

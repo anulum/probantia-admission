@@ -30,18 +30,21 @@ Foundation qualification is in progress.
 
 **Form, not truth.** A digest shows that the bytes are the cited ones. It does not show who wrote them: the producer, the role and the basis of a statement are what the record says, and nothing here verifies a signature.
 
-## Future domain inputs
+## Received submissions
 
-**Supplied data, with no authority.** The following inputs are treated strictly as supplied data:
+**Names, never paths.** A submission names files of its own folder. A name with a slash or a leading dot is refused, and each named file is opened like a record: a regular file with one name.
 
-- domain submissions and their verdicts;
-- replay receipts and projections;
-- rights and approval references;
-- custody verification results.
+**Exit codes.** A named file with a second name, a symbolic link or a folder is refused with 2, and a file that cannot be opened ends with 3.
 
-They grant no authority to:
+**What nobody can check here is said.** Whether an artefact carries target values, whether an envelope or a signed statement inside an artefact verifies, whether a replay agreed and who is independent of whom is taken as stated. The [gates reference](api/gates.md#what-is-taken-as-stated) lists these facts.
 
-- raise a ceiling;
+**What is left out stays unknown.** A withdrawal that the submission does not list is not seen. The report names every disposition and every grant that was read, and the comparison with the archive is the work of the registry.
+
+## Inputs of others
+
+**Supplied data, with no authority.** Submissions, grants, approvals, dispositions and verdicts are supplied data, and so are the replay receipts, projections and custody results that planned parts will read. None of them can:
+
+- state a ceiling: it is computed from the facts of the procedure, and a stated one is no member of a submission;
 - skip a gate;
 - turn an attested digest into a verified one.
 
@@ -53,10 +56,10 @@ They grant no authority to:
 
 | Threat | Architectural rule |
 | --- | --- |
-| A verdict reused under a different attempt or rights tuple | Every gate checks the attempt identity and the use against the rights references; a mismatch refuses |
+| A verdict reused under a different attempt or rights tuple | The seventh gate compares the attempt of each artefact and of the judged record, and the eighth the requested use with the grants; an artefact that states no attempt is listed in the report |
 | A caller-supplied derived input (for example consistency or a ceiling) that no longer matches the records | Derived inputs are recomputed or bound by digest to the exact records they were decided over |
 | A replay that silently changed the scorer or analysis | A changed pin refuses as replay not reproduced; a reanalysis is a new record with its own cap |
-| A missing source presented as available | A missing source is recorded as unavailable with its expected digest and never admits positively |
+| A missing source presented as available | A named file that is not there ends the command with 3, and nothing is decided. An artefact without a file must say who attests its digest, and the report lists it as attested, never as verified |
 
 ## Residuals named, not removed
 

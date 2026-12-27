@@ -76,14 +76,14 @@ type LimitRule = Literal[
     "mutated_scorer_reanalysis",
 ]
 
-_OPENINGS: tuple[Opening, ...] = (
+OPENINGS: tuple[Opening, ...] = (
     "missing",
     "opened_before_registration",
     "sealed_until_after_registration",
 )
-_ORDERS: tuple[ChronologyOrder, ...] = ("unresolved", "resolved")
-_EVALUATORS: tuple[Evaluator, ...] = ("same_seat", "distinct_seat_same_vendor", "distinct_vendor")
-_CUSTODIANS: tuple[Custodian, ...] = (
+ORDERS: tuple[ChronologyOrder, ...] = ("unresolved", "resolved")
+EVALUATORS: tuple[Evaluator, ...] = ("same_seat", "distinct_seat_same_vendor", "distinct_vendor")
+CUSTODIANS: tuple[Custodian, ...] = (
     "none_or_author",
     "distinct_seat_same_vendor",
     "distinct_vendor",
@@ -103,6 +103,7 @@ class Procedure:
     openings : tuple[Opening, ...]
         For each scored target, whether its labels were ``sealed_until_after_registration`` of the
         forecast, ``opened_before_registration``, or whether no opening is recorded: ``missing``.
+        A study that scored no target says it for each enrolled one.
         Two subsets that are reported separately are two procedures.
     anchor_tier : AnchorTier
         What proves the order of registration and opening, from the author's own clock to an
@@ -161,11 +162,11 @@ class Procedure:
             raise RecordError("empty_set", "procedure.openings has no member")
         known = {
             "reference": self.reference in CLAIM_REFERENCES,
-            "openings": all(opening in _OPENINGS for opening in self.openings),
+            "openings": all(opening in OPENINGS for opening in self.openings),
             "anchor_tier": self.anchor_tier in ANCHOR_TIERS,
-            "chronology_order": self.chronology_order in _ORDERS,
-            "evaluator": self.evaluator in _EVALUATORS,
-            "custodian": self.custodian in _CUSTODIANS,
+            "chronology_order": self.chronology_order in ORDERS,
+            "evaluator": self.evaluator in EVALUATORS,
+            "custodian": self.custodian in CUSTODIANS,
             "envelope_issued": self.envelope_issued in _FLAGS,
             "scores_attested_by_author_only": self.scores_attested_by_author_only in _FLAGS,
             "reanalysis_with_changed_scorer": self.reanalysis_with_changed_scorer in _FLAGS,

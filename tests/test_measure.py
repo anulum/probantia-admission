@@ -20,23 +20,47 @@ from typing import Any
 import pytest
 
 from command_runner import run_child
-from measure import CPU_INFORMATION, RECORDS, first_value, main, operations, revision, summary
+from measure import (
+    CPU_INFORMATION,
+    DECIDED_AT,
+    EVIDENCE,
+    RECORDS,
+    first_value,
+    main,
+    operations,
+    revision,
+    submission,
+    summary,
+)
 from probantia_admission import __version__
+from probantia_admission.ceiling import Eligibility
+from probantia_admission.gates import decide
+from probantia_admission.submission import load_submission
 
 ROOT = Path(__file__).resolve().parents[1]
 FEW = ["--warm-up", "1", "--samples", "4", "--rounds", "2"]
 
 
-def test_both_implementations_do_the_same_work() -> None:
+def test_both_implementations_do_the_same_work(tmp_path: Path) -> None:
     """Return the same value and the same bytes from both implementations of every document."""
-    rows = operations()
-    assert len(rows) == 6 * len(RECORDS)
-    assert {row.name for row in rows} == {"read", "write", "identify"}
+    rows = operations(tmp_path)
+    assert len(rows) == 8 * len(RECORDS)
+    assert {row.name for row in rows} == {"read", "write", "identify", "decide"}
     assert len({(row.name, row.implementation, row.document_bytes) for row in rows}) == len(rows)
     for package, standard in zip(rows[::2], rows[1::2], strict=True):
         assert (package.name, package.document_bytes) == (standard.name, standard.document_bytes)
         assert (package.implementation, standard.implementation) == ("package", "standard library")
         assert package.call() == standard.call()
+
+
+def test_every_gate_admits_the_timed_submission(tmp_path: Path) -> None:
+    """Time the whole way to a decision and not the first gate that refuses."""
+    for evidence in EVIDENCE:
+        folder = tmp_path / str(evidence)
+        folder.mkdir()
+        stated = load_submission(submission(folder, evidence), DECIDED_AT).submission
+        assert len(stated.artifacts) == len(list(folder.glob("scores-*"))) + 4 == evidence + 4
+        assert isinstance(decide(stated), Eligibility)
 
 
 def test_the_summary_of_known_samples() -> None:
@@ -72,7 +96,7 @@ def test_the_report_names_its_origin(tmp_path: Path) -> None:
     assert machine["processors"] and machine["platform"] and machine["architecture"]
     assert machine["python"].startswith("CPython 3.")
     assert len(machine["load_before"]) == len(machine["load_after"]) == 3
-    assert len(report["rows"]) == 6 * len(RECORDS)
+    assert len(report["rows"]) == 8 * len(RECORDS)
     for row in report["rows"]:
         order = ["minimum_ns", "p50_ns", "p95_ns", "p99_ns", "maximum_ns"]
         figures = [row[name] for name in order]

@@ -8,8 +8,8 @@ Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA-ADMISSION — changelog entry
 -->
 
-A refusal of a JSON document or of the packaged descriptor can now cross from one process to another with its code and its detail. Until now
-a process of a pool that met one ended without a result and broke the pool.
+A refusal of a JSON document or of the packaged descriptor now keeps its parts between processes. Until now a process
+of a pool that met one ended without a result and broke the pool.
 
 The canonical form of a text is written in one substitution instead of character by character, so the digest of a
 document with long texts takes a fraction of the time. The bytes are the same.

@@ -108,7 +108,7 @@
       "guards": [
         {
           "count": 4,
-          "function": "read_record_file",
+          "function": "_open_regular",
           "kind": "raise"
         }
       ],
@@ -176,12 +176,12 @@
         },
         {
           "count": 2,
-          "function": "_matching",
+          "function": "matching",
           "kind": "raise"
         },
         {
           "count": 1,
-          "function": "_once",
+          "function": "once",
           "kind": "raise"
         },
         {
@@ -191,7 +191,7 @@
         },
         {
           "count": 1,
-          "function": "_applies",
+          "function": "applies",
           "kind": "raise"
         },
         {
@@ -268,11 +268,6 @@
           "kind": "raise"
         },
         {
-          "count": 1,
-          "function": "_fault",
-          "kind": "return"
-        },
-        {
           "count": 2,
           "function": "main",
           "kind": "return"
@@ -283,6 +278,205 @@
         "tests/test_record.py",
         "tests/test_record_edges.py",
         "tests/test_record_files.py"
+      ]
+    },
+    {
+      "guards": [
+        {
+          "count": 1,
+          "function": "FileFault.reraise",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "fault",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_admission/_command_report.py",
+      "tests": [
+        "tests/test_submission.py"
+      ]
+    },
+    {
+      "guards": [
+        {
+          "count": 1,
+          "function": "any_node_at",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "node_at",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "edge_at",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia_admission/_named_files.py",
+      "tests": [
+        "tests/test_submission.py"
+      ]
+    },
+    {
+      "guards": [
+        {
+          "count": 2,
+          "function": "_hold_together",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_openings",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "submission_document",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia_admission/_submission_form.py",
+      "tests": [
+        "tests/test_submission.py"
+      ]
+    },
+    {
+      "guards": [
+        {
+          "count": 1,
+          "function": "_known",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_digest",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_named",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_agrees",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "Cohort.__post_init__",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "Submission.__post_init__",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "Submission._list_every_cited_record",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_unchecked_custody",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_other_result",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_admission/gates.py",
+      "tests": [
+        "tests/test_gates.py"
+      ]
+    },
+    {
+      "guards": [
+        {
+          "count": 1,
+          "function": "LoopOutcome.__post_init__",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_update_has_authority",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_stated",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "main",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_admission/outcome.py",
+      "tests": [
+        "tests/test_outcome.py",
+        "tests/test_outcome_command.py"
+      ]
+    },
+    {
+      "guards": [
+        {
+          "count": 2,
+          "function": "_state_after",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "current_state",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_repaired",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "_judged",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_require_evidence",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_procedure",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_dispositions",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_decision",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "main",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_admission/submission.py",
+      "tests": [
+        "tests/test_submission.py"
       ]
     }
   ]

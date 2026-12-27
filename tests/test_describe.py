@@ -31,23 +31,34 @@ def _descriptor(**change: object) -> bytes:
 
 
 def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
-    """Describe the declared state with its two capabilities, their one schema and no claim."""
+    """Describe the declared state with its capabilities, their schemas and no claim."""
     report = describe.describe(PACKAGED.read_bytes())
     assert report["repository"] == "PROBANTIA-ADMISSION"
     assert report["evidence_maturity"] == "computational_prototype"
-    assert report["capabilities"] == ["claim-ceiling", "record-identity"]
+    assert report["capabilities"] == [
+        "admission-gates",
+        "claim-ceiling",
+        "loop-outcome",
+        "record-identity",
+        "submission",
+    ]
     assert report["claims"] == []
-    assert report["qualified_owned_schema_ids"] == ["probantia_admission.record_identity.v1"]
+    assert report["qualified_owned_schema_ids"] == [
+        "probantia_admission.loop_outcome.v1",
+        "probantia_admission.record_identity.v1",
+        "probantia_admission.submission.v1",
+    ]
     assert report["planned_owned_schema_ids"] == [
         "probantia_admission.record_identity.v1",
         "probantia_admission.submission.v1",
+        "probantia_admission.loop_outcome.v1",
         "probantia_admission.admission_receipt.v1",
         "probantia_admission.claim_ceiling.v1",
         "probantia_admission.adapter_protocol.v1",
         "probantia_admission.golden_vector_package.v1",
     ]
     assert report["concept_doi"] == CONCEPT_DOI
-    assert "admits nothing" in str(report["statement"])
+    assert "writes no admission receipt and makes no claim" in str(report["statement"])
 
 
 @pytest.mark.parametrize(
@@ -75,13 +86,9 @@ def test_a_descriptor_that_is_not_one_strict_object_is_refused(data: bytes) -> N
         {"capabilities": ["record-identity"]},
         {"capabilities": [{"capability_id": "x"}]},
         {"capabilities": [{"capability_id": "record-identity"}]},
-        {
-            "capabilities": [
-                {"capability_id": "record-identity"},
-                {"capability_id": "claim-ceiling"},
-            ]
-        },
-        {"capabilities": [{"capability_id": "claim-ceiling"}, {"capability_id": "x"}]},
+        {"capabilities": [{"capability_id": name} for name in reversed(describe.CAPABILITIES)]},
+        {"capabilities": [{"capability_id": name} for name in describe.CAPABILITIES[1:]]},
+        {"capabilities": [{"capability_id": name} for name in (*describe.CAPABILITIES, "x")]},
         {"qualified_owned_schema_ids": []},
         {"qualified_owned_schema_ids": ["probantia_admission.submission.v1"]},
         {"claims": ["x"]},

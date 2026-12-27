@@ -50,6 +50,6 @@ Each rule states a limit of its own. The ceiling is the smallest, and `set_by` n
 
 ## What is not decided here
 
-The function takes the facts of a procedure as stated. Whether an evaluator is of another vendor, or an anchor proves what its tier says, must be checked where the records are. The gates that refuse a submission, for example one with a digest that does not match or one that was withdrawn, come before any ceiling and are not implemented. Restoring a withdrawn submission gives no ceiling back: it is computed again.
+The function takes the facts of a procedure as stated. Whether an evaluator is of another vendor, or an anchor proves what its tier says, must be checked where the records are. The [gates](gates.md) that refuse a submission, for example one with a digest that does not match or one that was withdrawn, come before any ceiling. Restoring a withdrawn submission gives no ceiling back: it is computed again.
 
 ::: probantia_admission.ceiling

@@ -4,8 +4,8 @@
 # © Code 2020–2026 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
-# PROBANTIA-ADMISSION — journeys of a reader, a peer system, an author, a reviewer, a visitor and a contributor
-"""Follow six people from their first step to their last, with real commands, files, processes and HTTP.
+# PROBANTIA-ADMISSION — journeys of a reader, a peer system, an author, a submitter, a reviewer, a visitor and a contributor
+"""Follow seven people from their first step to their last, with real commands, files, processes and HTTP.
 
 A journey takes its commands from the page the person reads, so the page and the behaviour cannot drift apart. Every step
 uses what the step before it left behind. Nothing comes from the network: files that the locked environment and the
@@ -33,6 +33,7 @@ import pytest
 
 from project_environment import environment_executable
 from record_documents import edge, node
+from submission_documents import FILES, SOUND
 
 ROOT = Path(__file__).resolve().parents[1]
 ENVIRONMENT = ROOT / environment_executable("python").parents[1]
@@ -196,6 +197,34 @@ def test_an_author_stores_a_record_that_a_peer_checks_by_its_digest(
     path.write_bytes(path.read_bytes().replace(b"damped", b"driven"))
     assert record("verify", "hypothesis.json")["record_sha256"] != identities["hypothesis"]
     assert record("verify-edge", *files, expected=2)["code"] == "endpoint_digest_mismatch"
+
+
+def test_a_submitter_is_refused_repairs_the_submission_and_is_admitted(
+    installed: tuple[Path, dict[str, str], str], tmp_path: Path
+) -> None:
+    """Decide with the line of the README on real files: a grant is missing, then a result has changed."""
+    _, variables, _ = installed
+    [line] = _printed_commands("README.md", "Admission gates")
+    for name, data in FILES.items():
+        (tmp_path / name).write_bytes(data)
+
+    def decided(expected: int, **changes: Any) -> dict[str, Any]:
+        document = json.dumps({**SOUND, **changes}, indent=2)
+        (tmp_path / "submission.json").write_text(document, encoding="utf-8")
+        report: dict[str, Any] = json.loads(
+            _run(["/bin/bash", "-c", line], tmp_path, variables, expected=expected).stdout
+        )
+        return report
+
+    [refusal] = decided(5, grants=SOUND["grants"][:1])["refusals"]
+    assert refusal["ground"] == "use_not_covered_by_rights"
+    assert [one["name"] for one in refusal["affected"]] == ["trace"]
+    admitted = decided(0)
+    assert admitted["eligibility"]["ceiling"]["strength"] == "prospective_confirmed"
+    scores = tmp_path / "scores.csv"
+    scores.write_bytes(scores.read_bytes().replace(b"0.5", b"0.9"))
+    assert decided(5)["refusals"][0]["ground"] == "custody_digest_mismatch"
+    assert decided(5)["submission_sha256"] == admitted["submission_sha256"]
 
 
 def test_a_reviewer_gets_the_ceiling_that_the_readme_prints(

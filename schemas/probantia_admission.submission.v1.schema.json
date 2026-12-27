@@ -1,0 +1,715 @@
+{
+  "$defs": {
+    "artifact": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "attestation": {
+                "type": "null"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "file": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "attestation": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "attempt_id": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attestation": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/attestation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "carries_target_data": {
+          "type": "boolean"
+        },
+        "file": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/file_name"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "role": {
+          "enum": [
+            "evidence",
+            "approval",
+            "envelope",
+            "counts",
+            "scorer",
+            "replay"
+          ]
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "signed_statement": {
+          "enum": [
+            "none",
+            "verified",
+            "unchecked",
+            "invalid"
+          ]
+        }
+      },
+      "required": [
+        "attempt_id",
+        "attestation",
+        "carries_target_data",
+        "file",
+        "name",
+        "role",
+        "sha256",
+        "signed_statement"
+      ],
+      "type": "object"
+    },
+    "attestation": {
+      "additionalProperties": false,
+      "properties": {
+        "attested_by": {
+          "enum": [
+            "author",
+            "other_person"
+          ]
+        },
+        "attesting_role_id": {
+          "$ref": "#/$defs/role"
+        },
+        "signed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "attested_by",
+        "attesting_role_id",
+        "signed"
+      ],
+      "type": "object"
+    },
+    "cohort": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_abstained": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "enrolled": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "excluded_by_protocol": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "missing_acquisition": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "observed": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "paired": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "record_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "scored_zero": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "without_reason": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "candidate_abstained",
+        "enrolled",
+        "excluded_by_protocol",
+        "missing_acquisition",
+        "observed",
+        "paired",
+        "record_sha256",
+        "scored_zero",
+        "without_reason"
+      ],
+      "type": "object"
+    },
+    "digest": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "envelope": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "sha256": {
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "state": {
+                "const": "no_envelope"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sha256": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "else": {
+            "properties": {
+              "older_anchor": {
+                "type": "null"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "state": {
+                "const": "stale"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "older_anchor": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "older_anchor": {
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": [
+            "verified",
+            "invalid",
+            "stale",
+            "unavailable",
+            "no_envelope"
+          ]
+        }
+      },
+      "required": [
+        "older_anchor",
+        "sha256",
+        "state"
+      ],
+      "type": "object"
+    },
+    "file_name": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^(?![A-Z_]+$)[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$",
+      "type": "string"
+    },
+    "openings": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "missing": {
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "opened_before_registration": {
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "sealed_until_after_registration": {
+              "minimum": 1
+            }
+          }
+        }
+      ],
+      "properties": {
+        "missing": {
+          "maximum": 1000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "opened_before_registration": {
+          "maximum": 1000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sealed_until_after_registration": {
+          "maximum": 1000000,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "missing",
+        "opened_before_registration",
+        "sealed_until_after_registration"
+      ],
+      "type": "object"
+    },
+    "procedure": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_tier": {
+          "enum": [
+            "author_clock",
+            "same_host_hub_sequence",
+            "isolated_internal_anchor",
+            "external_independent"
+          ]
+        },
+        "chronology_order": {
+          "enum": [
+            "unresolved",
+            "resolved"
+          ]
+        },
+        "custodian": {
+          "enum": [
+            "none_or_author",
+            "distinct_seat_same_vendor",
+            "distinct_vendor"
+          ]
+        },
+        "evaluator": {
+          "enum": [
+            "same_seat",
+            "distinct_seat_same_vendor",
+            "distinct_vendor"
+          ]
+        },
+        "openings": {
+          "$ref": "#/$defs/openings"
+        },
+        "reference": {
+          "enum": [
+            "simulator",
+            "physical"
+          ]
+        }
+      },
+      "required": [
+        "anchor_tier",
+        "chronology_order",
+        "custodian",
+        "evaluator",
+        "openings",
+        "reference"
+      ],
+      "type": "object"
+    },
+    "repair": {
+      "additionalProperties": false,
+      "properties": {
+        "refusal": {
+          "$ref": "#/$defs/file_name"
+        },
+        "refused": {
+          "$ref": "#/$defs/file_name"
+        },
+        "refuses": {
+          "$ref": "#/$defs/file_name"
+        }
+      },
+      "required": [
+        "refusal",
+        "refused",
+        "refuses"
+      ],
+      "type": "object"
+    },
+    "replay": {
+      "additionalProperties": false,
+      "properties": {
+        "agreed": {
+          "type": "boolean"
+        },
+        "record_sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "agreed",
+        "record_sha256"
+      ],
+      "type": "object"
+    },
+    "requested_use": {
+      "additionalProperties": false,
+      "properties": {
+        "audience": {
+          "$ref": "#/$defs/text"
+        },
+        "derivative_scope": {
+          "$ref": "#/$defs/text"
+        },
+        "permitted_use": {
+          "$ref": "#/$defs/text"
+        },
+        "purpose": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "audience",
+        "derivative_scope",
+        "permitted_use",
+        "purpose"
+      ],
+      "type": "object"
+    },
+    "role": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^role-[a-z0-9]{2,16}$",
+      "type": "string"
+    },
+    "text": {
+      "pattern": "[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u001c\\u001d\\u001e\\u001f\\u0020\\u0085\\u00a0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]",
+      "type": "string"
+    }
+  },
+  "$id": "probantia_admission.submission.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "submitted_as": {
+            "const": "replay"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "replay": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "else": {
+        "properties": {
+          "artifacts": {
+            "items": {
+              "properties": {
+                "attestation": {
+                  "properties": {
+                    "signed": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "envelope": {
+            "properties": {
+              "state": {
+                "const": "no_envelope"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "else": {
+        "properties": {
+          "artifacts": {
+            "contains": {
+              "properties": {
+                "role": {
+                  "const": "envelope"
+                }
+              }
+            },
+            "maxContains": 1
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "envelope": {
+            "properties": {
+              "state": {
+                "const": "no_envelope"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "artifacts": {
+            "not": {
+              "contains": {
+                "properties": {
+                  "role": {
+                    "const": "envelope"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "else": {
+        "properties": {
+          "artifacts": {
+            "contains": {
+              "properties": {
+                "role": {
+                  "const": "replay"
+                }
+              }
+            },
+            "maxContains": 1
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "replay": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "artifacts": {
+            "not": {
+              "contains": {
+                "properties": {
+                  "role": {
+                    "const": "replay"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "description": "What somebody submits for one requested use, with the names of the files that show it. Every named file lies in the folder of the document. Rules beyond this schema, enforced by probantia_admission.submission: the file has at most 16777216 bytes and is strict JSON, in which a number has one form and a member one occurrence; two artefacts differ in name and in digest; the digests of the envelope, of the counts, of both scorers and of the replay are those of the artefacts in these roles, and only a scorer may be another one, which the judged record names; one role vouches as the author or as another person and never as both; no record is listed under two names; all openings together count at most 1000000 targets; the named files are records of the kinds that their places ask for, what they say agrees with the document, and a refusal that is repaired was not decided after the time of the decision.",
+  "properties": {
+    "artifacts": {
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "role": {
+                "const": "counts"
+              }
+            }
+          },
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "role": {
+                "const": "scorer"
+              }
+            }
+          },
+          "maxContains": 3
+        }
+      ],
+      "contains": {
+        "properties": {
+          "role": {
+            "const": "evidence"
+          }
+        }
+      },
+      "items": {
+        "$ref": "#/$defs/artifact"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "attempt_id": {
+      "$ref": "#/$defs/text"
+    },
+    "cohort": {
+      "$ref": "#/$defs/cohort"
+    },
+    "dispositions": {
+      "items": {
+        "$ref": "#/$defs/file_name"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "envelope": {
+      "$ref": "#/$defs/envelope"
+    },
+    "frozen_scorer_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "grants": {
+      "items": {
+        "$ref": "#/$defs/file_name"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "procedure": {
+      "$ref": "#/$defs/procedure"
+    },
+    "repairs": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/repair"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "replay": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/replay"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "requested_use": {
+      "$ref": "#/$defs/requested_use"
+    },
+    "schema_id": {
+      "const": "probantia_admission.submission.v1"
+    },
+    "scorer_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "subject": {
+      "$ref": "#/$defs/file_name"
+    },
+    "submitted_as": {
+      "enum": [
+        "original",
+        "replay",
+        "reanalysis"
+      ]
+    }
+  },
+  "required": [
+    "artifacts",
+    "attempt_id",
+    "cohort",
+    "dispositions",
+    "envelope",
+    "frozen_scorer_sha256",
+    "grants",
+    "procedure",
+    "repairs",
+    "replay",
+    "requested_use",
+    "schema_id",
+    "scorer_sha256",
+    "subject",
+    "submitted_as"
+  ],
+  "type": "object"
+}

@@ -5,29 +5,32 @@
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA-ADMISSION — reading a record file and storing one once
-"""Read one record file within its bounds and store one without ever replacing a file."""
+"""Read files within their bounds and store a record without ever replacing a file."""
 
 from __future__ import annotations
 
 import errno
+import hashlib
 import os
 import secrets
 import stat
+from io import BufferedReader
 from pathlib import Path
 
+from probantia_admission._strict_json import JsonValue, StrictJsonError, parse_strict
 from probantia_admission.payload import RecordError
 
 # The contract's envelope boundary: heavier content travels by digest.
 MAX_RECORD_BYTES = 16 * 1024 * 1024
 
 
-def read_record_file(path: Path) -> bytes:
-    """Read at most one byte more than a record may have.
+def _open_regular(path: Path) -> BufferedReader:
+    """Open a file whose content nobody can exchange under another name.
 
     The path must name a regular file that has one name. A symbolic link, a folder, a pipe, a
     socket or a device is refused with ``not_regular_file``, and a file with a second name,
     through which it could change, with ``not_single_link``. A file that cannot be opened or read
-    raises ``OSError``. The caller's parser refuses content longer than ``MAX_RECORD_BYTES``.
+    raises ``OSError``.
     """
     try:
         descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
@@ -43,12 +46,29 @@ def read_record_file(path: Path) -> bytes:
             raise RecordError("not_regular_file", "the path is no regular file")
         if found.st_nlink != 1:
             raise RecordError("not_single_link", "the file has a second name")
-        handle = os.fdopen(descriptor, "rb")
+        return os.fdopen(descriptor, "rb")
     except BaseException:
         os.close(descriptor)
         raise
-    with handle:
+
+
+def read_record_file(path: Path) -> bytes:
+    """Read at most one byte more than a record may have.
+
+    A path that names no regular file with one name is refused. The caller's parser refuses
+    content longer than ``MAX_RECORD_BYTES``.
+    """
+    with _open_regular(path) as handle:
         return handle.read(MAX_RECORD_BYTES + 1)
+
+
+def file_sha256(path: Path) -> str:
+    """Return the SHA-256 of a file of any length, read piece by piece.
+
+    A path that names no regular file with one name is refused, as for a record.
+    """
+    with _open_regular(path) as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
 def write_record_file(path: Path, data: bytes) -> None:
@@ -89,3 +109,11 @@ def write_record_file(path: Path, data: bytes) -> None:
         os.fsync(folder)
     finally:
         os.close(folder)
+
+
+def parse_document(data: bytes) -> JsonValue:
+    """Parse the bytes of one file as strict JSON and refuse them with the code of the parser."""
+    try:
+        return parse_strict(data, max_bytes=MAX_RECORD_BYTES)
+    except StrictJsonError as error:
+        raise RecordError(error.code, error.detail) from None

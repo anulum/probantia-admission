@@ -143,6 +143,26 @@ ANCHOR_TIERS: tuple[AnchorTier, ...] = (
     "isolated_internal_anchor",
     "external_independent",
 )
+#: What a loop can say about a submission.
+ADMISSION_STATUSES: tuple[AdmissionStatus, ...] = (
+    "admitted",
+    "refused",
+    "pending",
+    "not_submitted",
+)
+#: The grounds of a refusal, in the order in which the gates look at a submission.
+GROUNDS: tuple[Ground, ...] = (
+    "target_data_present",
+    "custody_invalid",
+    "custody_stale_without_existence_anchor",
+    "custody_unavailable_at_admission",
+    "withdrawn_active",
+    "custody_digest_mismatch",
+    "attempt_identity_mismatch",
+    "use_not_covered_by_rights",
+    "cohort_accounting_mismatch",
+    "replay_not_reproduced",
+)
 #: What a claim may be about.
 CLAIM_REFERENCES: tuple[ClaimReference, ...] = ("simulator", "physical")
 #: The strengths of a claim, from the weakest to the strongest.

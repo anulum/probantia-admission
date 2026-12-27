@@ -41,8 +41,10 @@ def test_help_lists_the_groups() -> None:
         assert main([flag], output=stream) == 0
         usage = stream.getvalue()
         assert usage.startswith("usage: probantia-admission GROUP ARGUMENTS\n")
-        assert "  describe  print the declared state of the project\n" in usage
-        assert "  record    verify, join and store records\n" in usage
+        assert "  describe    print the declared state of the project\n" in usage
+        assert "  outcome     check what a loop reports to a domain\n" in usage
+        assert "  record      verify, join and store records\n" in usage
+        assert "  submission  decide on a submission\n" in usage
 
 
 def test_a_missing_or_unknown_group_is_an_invalid_invocation() -> None:
