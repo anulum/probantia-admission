@@ -491,7 +491,7 @@ def test_required_initial_nonclaim_cannot_silently_disappear(candidate: Path) ->
     """Refuse removal of the current explicit unsupported runtime boundary."""
     path = candidate / "README.md"
     path.write_text(
-        path.read_text().replace("There is no admit, verify or replay command", "Changed boundary")
+        path.read_text().replace("There is no admit or replay command", "Changed boundary")
     )
     assert "initial_nonclaim_missing" in _codes(candidate)[1]
 

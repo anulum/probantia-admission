@@ -22,7 +22,7 @@ project:
   repositories:
   - name: PROBANTIA-ADMISSION
     url: https://github.com/anulum/probantia-admission
-    comment: The declared design with a describe command; it has no executable research runtime.
+    comment: The record model with its command-line package, before a stable release.
   vulnerability-reporting:
     reports-accepted: true
     bug-bounty-available: false
@@ -37,7 +37,7 @@ project:
     support-policy: https://github.com/anulum/probantia-admission/blob/main/SUPPORT.md
 repository:
   url: https://github.com/anulum/probantia-admission
-  status: concept
+  status: WIP
   accepts-change-request: true
   accepts-automated-change-request: true
   core-team:

@@ -53,7 +53,42 @@ PLANNED_OWNED_SCHEMA_IDS = (
 #: The closed maturity order of design D3; nothing above ``computational_prototype`` exists yet.
 MATURITY_ORDER = ("architecture_only", "computational_prototype")
 #: The implemented capabilities, selected in source like every other descriptor field.
-CAPABILITIES: tuple[dict[str, object], ...] = ()
+CAPABILITIES: tuple[dict[str, object], ...] = (
+    {
+        "capability_id": "record-identity",
+        "evidence": {
+            "coverage_scope": "src/probantia_admission",
+            "test_modules": [
+                "tests/test_canonical_vectors.py",
+                "tests/test_command.py",
+                "tests/test_record.py",
+                "tests/test_record_edges.py",
+                "tests/test_record_files.py",
+                "tests/test_record_properties.py",
+                "tests/test_record_schema.py",
+                "tests/test_strict_json.py",
+            ],
+            "validation_anchor": "record-identity",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia_admission.record",
+        "public_entry_points": [
+            "ArtifactIdentity",
+            "Edge",
+            "Node",
+            "Projection",
+            "load_record",
+            "main",
+            "parse_record",
+            "project_record",
+            "record_bytes",
+            "record_sha256",
+            "store_record",
+            "verify_edge",
+        ],
+        "schema_ids_qualified": ["probantia_admission.record_identity.v1"],
+    },
+)
 #: Repository maturity follows from the capability inventory, never the reverse.
 EVIDENCE_MATURITY = MATURITY_ORDER[1] if CAPABILITIES else MATURITY_ORDER[0]
 #: The sorted union of every capability's qualified schema identifiers.

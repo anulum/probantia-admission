@@ -9,9 +9,11 @@
       "files": {},
       "name": "describe",
       "report": {
-        "capabilities": [],
+        "capabilities": [
+          "record-identity"
+        ],
         "claims": [],
-        "evidence_maturity": "architecture_only",
+        "evidence_maturity": "computational_prototype",
         "repository": "PROBANTIA-ADMISSION",
         "status": "described"
       }
@@ -50,6 +52,135 @@
       "exit": 4,
       "files": {},
       "name": "no-group",
+      "report": {
+        "code": "invalid_arguments",
+        "status": "invalid_invocation"
+      }
+    },
+    {
+      "argv": [
+        "probantia-admission",
+        "record",
+        "verify",
+        "record.json"
+      ],
+      "exit": 0,
+      "files": {
+        "record.json": "{\"artifact_identity\":{\"author_role_id\":\"role-au1\",\"producer_commit_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.2.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"hypothesis\",\"payload\":{\"origin\":\"A review of earlier runs.\",\"scope\":\"One model of one grid.\",\"statement\":\"The mode is damped.\"}}"
+      },
+      "name": "verify-record",
+      "report": {
+        "kind": "hypothesis",
+        "record": "node",
+        "record_sha256": "f5fc71ab611185ca9994b7a7da86d7e6a54d321fc627e3f8608a51f3d00abbae",
+        "status": "verified"
+      }
+    },
+    {
+      "argv": [
+        "probantia-admission",
+        "record",
+        "verify",
+        "record.json"
+      ],
+      "exit": 2,
+      "files": {
+        "record.json": "{\"artifact_identity\":{\"author_role_id\":\"role-au1\",\"producer_commit_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.2.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"hypothesis\",\"payload\":{\"origin\":\"A review of earlier runs.\",\"scope\":\"One model of one grid.\",\"statement\":\"The mode is damped.\"}}\n"
+      },
+      "name": "verify-not-canonical",
+      "report": {
+        "code": "record_not_canonical",
+        "status": "refused"
+      }
+    },
+    {
+      "argv": [
+        "probantia-admission",
+        "record",
+        "verify-edge",
+        "edge.json",
+        "from.json",
+        "to.json"
+      ],
+      "exit": 0,
+      "files": {
+        "edge.json": "{\"anchor_reference\":null,\"artifact_identity\":{\"author_role_id\":\"role-au1\",\"producer_commit_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.2.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"edge_kind\":\"frames\",\"from_sha256\":\"f5fc71ab611185ca9994b7a7da86d7e6a54d321fc627e3f8608a51f3d00abbae\",\"to_sha256\":\"674d466cd3e3c8b176c2d34094b6cec99234f969bde6b036083fcdd0f2115fdc\"}",
+        "from.json": "{\"artifact_identity\":{\"author_role_id\":\"role-au1\",\"producer_commit_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.2.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"hypothesis\",\"payload\":{\"origin\":\"A review of earlier runs.\",\"scope\":\"One model of one grid.\",\"statement\":\"The mode is damped.\"}}",
+        "to.json": "{\"artifact_identity\":{\"author_role_id\":\"role-au1\",\"producer_commit_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.2.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"protocol_frame\",\"payload\":{\"domain_choices_sha256\":\"18631d1b91c8ce0334dc07ea9bc17c999fab87c02d1cb3bb3307e185df0a17bf\",\"replay_capsule\":{\"environment_kind\":\"wheelhouse\",\"environment_sha256\":\"864a2a8463c9d595dd4dff4304e1e3be1bb44951fe55df19eddc70c451fb3ea2\",\"schema_version\":\"1.0.0\",\"source_date_epoch\":315532800},\"text_sha256\":\"c646bdf8ed23009c7d159d14d473091a3c7f48b131ccba85f7f5253e75e0f40b\",\"verdict_sha256s\":[],\"version\":\"0.6\"}}"
+      },
+      "name": "verify-edge",
+      "report": {
+        "kind": "frames",
+        "record": "edge",
+        "record_sha256": "b6c2c5644e62611825a6682392af4a41512fa42f6fe9fdd6b427057015170857",
+        "status": "verified"
+      }
+    },
+    {
+      "argv": [
+        "probantia-admission",
+        "record",
+        "verify-edge",
+        "edge.json",
+        "from.json",
+        "to.json"
+      ],
+      "exit": 2,
+      "files": {
+        "edge.json": "{\"anchor_reference\":null,\"artifact_identity\":{\"author_role_id\":\"role-au1\",\"producer_commit_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.2.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"edge_kind\":\"frames\",\"from_sha256\":\"f5fc71ab611185ca9994b7a7da86d7e6a54d321fc627e3f8608a51f3d00abbae\",\"to_sha256\":\"674d466cd3e3c8b176c2d34094b6cec99234f969bde6b036083fcdd0f2115fdc\"}",
+        "from.json": "{\"artifact_identity\":{\"author_role_id\":\"role-au1\",\"producer_commit_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.2.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"protocol_frame\",\"payload\":{\"domain_choices_sha256\":\"18631d1b91c8ce0334dc07ea9bc17c999fab87c02d1cb3bb3307e185df0a17bf\",\"replay_capsule\":{\"environment_kind\":\"wheelhouse\",\"environment_sha256\":\"864a2a8463c9d595dd4dff4304e1e3be1bb44951fe55df19eddc70c451fb3ea2\",\"schema_version\":\"1.0.0\",\"source_date_epoch\":315532800},\"text_sha256\":\"c646bdf8ed23009c7d159d14d473091a3c7f48b131ccba85f7f5253e75e0f40b\",\"verdict_sha256s\":[],\"version\":\"0.6\"}}",
+        "to.json": "{\"artifact_identity\":{\"author_role_id\":\"role-au1\",\"producer_commit_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.2.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"hypothesis\",\"payload\":{\"origin\":\"A review of earlier runs.\",\"scope\":\"One model of one grid.\",\"statement\":\"The mode is damped.\"}}"
+      },
+      "name": "verify-edge-turned",
+      "report": {
+        "code": "endpoint_digest_mismatch",
+        "status": "refused"
+      }
+    },
+    {
+      "argv": [
+        "probantia-admission",
+        "record",
+        "project",
+        "draft.json",
+        "record.json"
+      ],
+      "exit": 0,
+      "files": {
+        "draft.json": "{\n  \"artifact_identity\": {\n    \"schema_id\": \"probantia_admission.record_identity.v1\",\n    \"producer_distribution\": \"example-producer\",\n    \"producer_version\": \"1.2.0\",\n    \"producer_commit_sha\": \"0123456789abcdef0123456789abcdef01234567\",\n    \"author_role_id\": \"role-au1\"\n  },\n  \"node_kind\": \"hypothesis\",\n  \"payload\": {\n    \"statement\": \"The mode is damped.\",\n    \"scope\": \"One model of one grid.\",\n    \"origin\": \"A review of earlier runs.\"\n  }\n}\n"
+      },
+      "name": "project",
+      "report": {
+        "kind": "hypothesis",
+        "record": "node",
+        "record_sha256": "f5fc71ab611185ca9994b7a7da86d7e6a54d321fc627e3f8608a51f3d00abbae",
+        "status": "stored"
+      }
+    },
+    {
+      "argv": [
+        "probantia-admission",
+        "record",
+        "verify",
+        "missing.json"
+      ],
+      "exit": 3,
+      "files": {},
+      "name": "verify-missing",
+      "report": {
+        "code": "file_unavailable",
+        "status": "unavailable"
+      }
+    },
+    {
+      "argv": [
+        "probantia-admission",
+        "record",
+        "verify"
+      ],
+      "exit": 4,
+      "files": {},
+      "name": "record-without-file",
       "report": {
         "code": "invalid_arguments",
         "status": "invalid_invocation"

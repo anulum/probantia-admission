@@ -14,13 +14,13 @@ PROBANTIA-ADMISSION — repository foundation
 
 The checkout contains:
 
-- the package `probantia-admission`, whose command prints the declared design;
+- the package `probantia-admission` with the record model and its command;
 - repository validation tooling;
 - dedicated tests;
 - workflow definitions;
 - native documentation.
 
-No domain component of Probantia Admission is implemented yet. The metadata keeps domain capabilities, claims and qualified record formats empty.
+One domain component is implemented, the record model. The metadata records this capability and its schema, and no claim. Submissions, gates, ceilings, adapters and golden vectors are planned.
 
 ## Intended data flow
 
@@ -31,7 +31,7 @@ No domain component of Probantia Admission is implemented yet. The metadata keep
 
 ## Ownership
 
-**This project owns** the planned Probantia Admission records and their boundary rules.
+**This project owns** the Probantia Admission records, implemented and planned, and their boundary rules.
 
 **Owned elsewhere:**
 

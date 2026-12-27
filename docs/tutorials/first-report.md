@@ -8,9 +8,9 @@ Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA-ADMISSION — tutorial
 -->
 
-# Read the declared design from Python
+# Read the declared state from Python
 
-This page takes a few minutes. It prints the repository's declared design, reads one field of it and shows how the package refuses. The checks run every example on this page and compare its output.
+This page takes a few minutes. It prints the repository's declared state, reads one field of it and shows how the package refuses. The checks run every example on this page and compare its output.
 
 ## Install the package
 
@@ -40,11 +40,11 @@ The second command prints one JSON report.
 
 ```
 
-The report states what the package does not do yet: it names no capability and makes no claim.
+The report states what the package holds: one capability, as a prototype, and no claim.
 
 ```pycon
 >>> report["evidence_maturity"], report["capabilities"], report["claims"]
-('architecture_only', [], [])
+('computational_prototype', ['record-identity'], [])
 
 ```
 
@@ -71,4 +71,4 @@ descriptor_not_selected 2
 
 ```
 
-The [command reference](../api/command.md) and the [describe reference](../api/describe.md) list every code.
+The [command reference](../api/command.md) and the [describe reference](../api/describe.md) list every code. The [record tutorial](store-a-record.md) goes on with the package's own work.

@@ -1,12 +1,51 @@
 {
-  "capabilities": [],
+  "capabilities": [
+    {
+      "capability_id": "record-identity",
+      "evidence": {
+        "coverage_scope": "src/probantia_admission",
+        "test_modules": [
+          "tests/test_canonical_vectors.py",
+          "tests/test_command.py",
+          "tests/test_record.py",
+          "tests/test_record_edges.py",
+          "tests/test_record_files.py",
+          "tests/test_record_properties.py",
+          "tests/test_record_schema.py",
+          "tests/test_strict_json.py"
+        ],
+        "validation_anchor": "record-identity"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia_admission.record",
+      "public_entry_points": [
+        "ArtifactIdentity",
+        "Edge",
+        "Node",
+        "Projection",
+        "load_record",
+        "main",
+        "parse_record",
+        "project_record",
+        "record_bytes",
+        "record_sha256",
+        "store_record",
+        "verify_edge"
+      ],
+      "schema_ids_qualified": [
+        "probantia_admission.record_identity.v1"
+      ]
+    }
+  ],
   "claims": [],
-  "evidence_maturity": "architecture_only",
+  "evidence_maturity": "computational_prototype",
   "lifecycle": "release_or_deployment",
-  "qualified_owned_schema_ids": [],
+  "qualified_owned_schema_ids": [
+    "probantia_admission.record_identity.v1"
+  ],
   "repository_name": "PROBANTIA-ADMISSION",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "d467df89267c9767ea855157f27f423b5c7a6029030cca413c0ea4824f7897ef"
+    "sha256": "0d05d397d4b3653b86afadeaccef93d247699fb286dece94ae844ab164ecacf8"
   }
 }

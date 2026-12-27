@@ -13,7 +13,7 @@ build-backend = "poetry.core.masonry.api"
 [project]
 name = "probantia-admission"
 version = "0.0.2"
-description = "The declared design of a deterministic evidence-admission engine; architecture only, with a describe command."
+description = "The record model of a deterministic evidence-admission engine: canonical records, their identity and the edges between them."
 readme = "docs/package.md"
 requires-python = ">=3.13.16,<3.16"
 license = "AGPL-3.0-or-later"
@@ -126,13 +126,15 @@ known_first_party = ["probantia_admission"]
 root_package = "probantia_admission"
 
 [[tool.importlinter.contracts]]
-name = "Probantia Admission: the command above the capability above the strict JSON reader"
+name = "Probantia Admission: the command above the capabilities above their readers above the strict JSON reader"
 type = "layers"
 containers = ["probantia_admission"]
 exhaustive = true
 layers = [
     "command",
-    "describe",
+    "describe | record",
+    "_edge_rules | _record_files | _record_form",
+    "payload",
     "_strict_json",
 ]
 

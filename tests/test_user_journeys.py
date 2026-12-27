@@ -4,8 +4,8 @@
 # © Code 2020–2026 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
-# PROBANTIA-ADMISSION — journeys of a user, a peer system, a visitor and a contributor
-"""Follow four people from their first step to their last, with real commands, files, processes and HTTP.
+# PROBANTIA-ADMISSION — journeys of a reader, a peer system, an author, a visitor and a contributor
+"""Follow five people from their first step to their last, with real commands, files, processes and HTTP.
 
 A journey takes its commands from the page the person reads, so the page and the behaviour cannot drift apart. Every step
 uses what the step before it left behind. Nothing comes from the network: files that the locked environment and the
@@ -14,6 +14,7 @@ checkout already hold take the place of the package index and of the tool downlo
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -31,6 +32,7 @@ from urllib.request import urlopen
 import pytest
 
 from project_environment import environment_executable
+from record_documents import edge, node
 
 ROOT = Path(__file__).resolve().parents[1]
 ENVIRONMENT = ROOT / environment_executable("python").parents[1]
@@ -47,8 +49,10 @@ IDENTITY = {
 PEER = """
 import json, sys
 report, design = (json.load(open(name, encoding="utf-8")) for name in sys.argv[1:])
+design["capabilities"] = [entry["capability_id"] for entry in design["capabilities"]]
 pairs = {"repository": "repository_name", "public_remote": "public_remote", "lifecycle": "lifecycle",
          "evidence_maturity": "evidence_maturity", "capabilities": "capabilities", "claims": "claims",
+         "qualified_owned_schema_ids": "qualified_owned_schema_ids",
          "planned_owned_schema_ids": "planned_owned_schema_ids"}
 differing = sorted(name for name, source in pairs.items() if report[name] != design[source])
 print(json.dumps(differing))
@@ -162,6 +166,38 @@ def test_a_peer_system_checks_the_report_it_is_handed(
     assert json.loads(_run(peer, receiver, {}, expected=1).stdout) == ["planned_owned_schema_ids"]
 
 
+def test_an_author_stores_a_record_that_a_peer_checks_by_its_digest(
+    installed: tuple[Path, dict[str, str], str], tmp_path: Path
+) -> None:
+    """Write a hypothesis by hand, store its one form, join it to a frame, and notice a change on the way."""
+    _, variables, _ = installed
+
+    def record(*arguments: str, expected: int = 0) -> dict[str, Any]:
+        line = [str(shutil.which(PROJECT["name"], path=variables["PATH"])), "record", *arguments]
+        report: dict[str, Any] = json.loads(
+            _run(line, tmp_path, variables, expected=expected).stdout
+        )
+        return report
+
+    drafts = {"hypothesis": node("hypothesis"), "frame": node("protocol_frame")}
+    identities = {}
+    for name, draft in drafts.items():
+        (tmp_path / f"{name}.draft").write_text(json.dumps(draft, indent=2), encoding="utf-8")
+        assert record("verify", f"{name}.draft", expected=2)["code"] == "record_not_canonical"
+        identities[name] = record("project", f"{name}.draft", f"{name}.json")["record_sha256"]
+        stored = (tmp_path / f"{name}.json").read_bytes()
+        assert identities[name] == hashlib.sha256(stored).hexdigest()
+    joined = edge("frames", identities["hypothesis"], identities["frame"])
+    (tmp_path / "edge.draft").write_text(json.dumps(joined), encoding="utf-8")
+    record("project", "edge.draft", "edge.json")
+    files = ("edge.json", "hypothesis.json", "frame.json")
+    assert record("verify-edge", *files)["status"] == "verified"
+    path = tmp_path / "hypothesis.json"
+    path.write_bytes(path.read_bytes().replace(b"damped", b"driven"))
+    assert record("verify", "hypothesis.json")["record_sha256"] != identities["hypothesis"]
+    assert record("verify-edge", *files, expected=2)["code"] == "endpoint_digest_mismatch"
+
+
 class _Page(HTMLParser):
     """The links of one page by the text a visitor reads, and where the page sends them on its own."""
 
@@ -259,6 +295,9 @@ def test_a_visitor_reaches_every_page_from_the_public_address(public_address: st
     for label in ("Tutorial", "describe reference"):
         address, page = visit(urljoin(address, page.links[label]))
     assert "DescriptorError" in " ".join(page.words)
+    assert "store_record" in " ".join(
+        visit(urljoin(newest, navigation["Record reference"]))[1].words
+    )
     assert {"Architecture", "Contributing", "Reporting a concern"} <= set(navigation)
     for label, target in navigation.items():
         if "://" not in target:

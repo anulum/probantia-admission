@@ -22,6 +22,7 @@ import pytest
 
 from probantia_admission import command
 from probantia_admission.command import main, run
+from record_documents import encode, node, sha256
 
 INVALID = {"code": "invalid_arguments", "status": "invalid_invocation"}
 
@@ -40,7 +41,8 @@ def test_help_lists_the_groups() -> None:
         assert main([flag], output=stream) == 0
         usage = stream.getvalue()
         assert usage.startswith("usage: probantia-admission GROUP ARGUMENTS\n")
-        assert "  describe  print the declared design (architecture only)\n" in usage
+        assert "  describe  print the declared state of the project\n" in usage
+        assert "  record    verify, join and store records\n" in usage
 
 
 def test_a_missing_or_unknown_group_is_an_invalid_invocation() -> None:
@@ -48,6 +50,8 @@ def test_a_missing_or_unknown_group_is_an_invalid_invocation() -> None:
     for arguments in (
         [],
         ["admit"],
+        ["verify", "record.json"],
+        ["records", "verify", "record.json"],
         ["Describe"],
         ["describes"],
         ["--version"],
@@ -63,6 +67,16 @@ def test_the_describe_group_receives_the_remaining_arguments() -> None:
     assert _run(["describe", "now"]) == (4, INVALID)
 
 
+def test_the_record_group_receives_the_remaining_arguments(tmp_path: Path) -> None:
+    """Pass everything after ``record`` to the record command unchanged."""
+    document = node("hypothesis")
+    path = tmp_path / "record.json"
+    path.write_bytes(encode(document))
+    code, report = _run(["record", "verify", str(path)])
+    assert (code, report["status"], report["record_sha256"]) == (0, "verified", sha256(document))
+    assert _run(["record", "verify"]) == (4, INVALID)
+
+
 def test_a_failing_destination_is_unavailable() -> None:
     """Return 3 or higher when the usage or report cannot be written."""
     closed = io.StringIO()
@@ -72,7 +86,13 @@ def test_a_failing_destination_is_unavailable() -> None:
 
 
 PROCESS = "import sys; from probantia_admission.command import run; sys.exit(run())"
-REFUSED_OUTPUT = [(["--help"], 3), (["describe", "--help"], 3), (["unknown"], 4)]
+REFUSED_OUTPUT = [
+    (["--help"], 3),
+    (["describe", "--help"], 3),
+    (["record", "--help"], 3),
+    (["record", "verify"], 4),
+    (["unknown"], 4),
+]
 
 
 def _process(

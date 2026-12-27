@@ -6,7 +6,7 @@
       "orcid": "0009-0009-3560-0851"
     }
   ],
-  "description": "Architecture-only repository validation tooling and design for deterministic admission of scientific evidence: record identity, ordered admission gates, computed claim ceilings, receipts and golden vectors. No admission command, record schema or receipt is released.",
+  "description": "A prototype of the record model, with repository validation tooling and the design of a deterministic admission of scientific evidence: ordered admission gates, computed claim ceilings, receipts and golden vectors. No admission command, gate or receipt writer is released.",
   "keywords": [
     "evidence admission",
     "claim strength",

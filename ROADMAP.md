@@ -19,11 +19,11 @@ PROBANTIA-ADMISSION — repository foundation
 - native documentation;
 - dedicated validation tools.
 
-**Domain capabilities and claims:** empty.
+**Implemented:** the kinds, the identity and the edges of records, the first part of milestone 1. **Claims:** none.
 
 ## Capability milestones
 
-1. **The record model and canonical form,** with golden vectors for every kind and the observation basis.
+1. **The record model and canonical form,** with golden vectors for every kind and the observation basis. The golden vectors, the checks of a domain's references and those of the observation basis are still open.
 2. **The ordered gates and receipts,** with one positive and one refusal fixture for every gate.
 3. **The claim-ceiling calculus,** checked exhaustively over its input table.
 4. **The experiment adapter protocol,** with its first adapter in Probantia Experiments.

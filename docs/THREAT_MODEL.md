@@ -20,6 +20,16 @@ PROBANTIA-ADMISSION — repository foundation
 
 Foundation qualification is in progress.
 
+## Received records
+
+**A record is data.** The record commands read the files they are given and carry nothing of their content into a refusal, which names the rule and the place of a field.
+
+**Bounded reading.** A record has at most 16 MiB and 64 levels. The path must be a regular file with one name; a symbolic link, a pipe, a device or a file with a second name is refused, because its content could change behind the name.
+
+**No replacement.** A stored record never overwrites a file. A process that may write to the folder can still remove or replace files there; keeping records is the work of the registry.
+
+**Form, not truth.** A digest shows that the bytes are the cited ones. It does not show who wrote them: the producer, the role and the basis of a statement are what the record says, and nothing here verifies a signature.
+
 ## Future domain inputs
 
 **Supplied data, with no authority.** The following inputs are treated strictly as supplied data:

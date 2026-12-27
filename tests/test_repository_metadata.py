@@ -18,11 +18,13 @@ import subprocess
 import sys
 import tomllib
 from pathlib import Path
+from typing import Any, get_args
 
 import pytest
 from jsonschema import Draft202012Validator
 
 from check_repository_metadata import (
+    CAPABILITIES,
     PLANNED_OWNED_SCHEMA_IDS,
     SCOPE,
     capability_invariant_issues,
@@ -33,6 +35,8 @@ from check_repository_metadata import (
 from documentation_policy import CONCEPT_DOI as DOCUMENTED_DOI
 from probantia_admission import __version__, describe
 from probantia_admission.describe import CONCEPT_DOI, DISTRIBUTION, REPOSITORY
+from probantia_admission.payload import Basis, Ground, RefusalCode
+from probantia_admission.record import SCHEMA_ID
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "tools" / "check_repository_metadata.py"
@@ -46,7 +50,7 @@ INPUTS = (
 )
 
 
-#: A capability entry of the selected shape. This repository declares none, so the maturity cases add this one.
+#: A capability entry of the selected shape that this repository does not declare.
 SAMPLE_CAPABILITY = {
     "capability_id": "example-capability",
     "evidence": {
@@ -150,8 +154,16 @@ def test_schema_generation_is_valid_and_has_no_persistent_mutable_selection() ->
         ("lifecycle", "local_scaffold", []),
         ("public_remote", "https://github.com/anulum/another-project", []),
         ("public_remote", "https://github.com/anulum/PROBANTIA-ADMISSION", []),
-        ("evidence_maturity", "qualified", ["maturity_capability_mismatch"]),
-        ("capabilities", ["run"], []),
+        (
+            "evidence_maturity",
+            "qualified",
+            ["maturity_capability_mismatch", "capability_maturity_exceeds_repository"],
+        ),
+        (
+            "capabilities",
+            ["run"],
+            ["maturity_capability_mismatch", "qualified_schema_ids_not_union"],
+        ),
         ("claims", ["equivalent"], []),
         (
             "qualified_owned_schema_ids",
@@ -175,12 +187,16 @@ def test_schema_generation_is_valid_and_has_no_persistent_mutable_selection() ->
         ("tooling_python.development_lock_sha256", "0" * 64, []),
         ("schema_id", "unselected-evidence-format", []),
         ("claims", None, []),
-        ("capabilities", False, []),
-        ("evidence_maturity", "computational_prototype", ["maturity_capability_mismatch"]),
+        ("capabilities", False, ["maturity_capability_mismatch", "qualified_schema_ids_not_union"]),
+        (
+            "evidence_maturity",
+            "architecture_only",
+            ["maturity_capability_mismatch", "capability_maturity_exceeds_repository"],
+        ),
         (
             "capabilities",
-            [SAMPLE_CAPABILITY],
-            ["maturity_capability_mismatch", "capability_maturity_exceeds_repository"],
+            [{**CAPABILITIES[0], "maturity": "qualified"}],
+            ["capability_maturity_exceeds_repository"],
         ),
     ],
 )
@@ -459,6 +475,9 @@ def test_a_capability_within_the_repository_maturity_is_admitted() -> None:
         "qualified_owned_schema_ids": [],
     }
     assert capability_invariant_issues(value) == ()
+    value["qualified_owned_schema_ids"] = [SCHEMA_ID]
+    [issue] = capability_invariant_issues(value)
+    assert issue.code == "qualified_schema_ids_not_union"
 
 
 def test_codemeta_must_be_the_selection_from_its_inputs(candidate: Path) -> None:
@@ -484,6 +503,33 @@ def test_the_packaged_descriptor_is_the_repository_descriptor() -> None:
     assert (DISTRIBUTION, __version__) == (project["name"], project["version"])
     assert REPOSITORY == json.loads(packaged.read_text(encoding="utf-8"))["repository_name"]
     assert CONCEPT_DOI == DOCUMENTED_DOI
+
+
+def test_the_record_reference_names_every_basis_edge_kind_ground_and_code() -> None:
+    """Keep the four tables of the record reference equal to the words of the package, in order."""
+    page = (ROOT / "docs" / "api" / "record.md").read_text(encoding="utf-8")
+    codes = [code for part in get_args(RefusalCode.__value__) for code in _words(part)]
+    schema = json.loads((ROOT / "schemas" / f"{SCHEMA_ID}.schema.json").read_bytes())
+    kinds = schema["$defs"]["edge"]["properties"]["edge_kind"]["enum"]
+    assert _first_column(page, "Basis") == list(_words(Basis))
+    assert _first_column(page, "Edge") == sorted(kinds)
+    assert _first_column(page, "Ground") == list(_words(Ground))
+    assert _first_column(page, "Code of a refusal") == sorted(codes)
+
+
+def _first_column(page: str, title: str) -> list[str]:
+    """Return the words in the first column of the one table whose header starts with the title."""
+    [rows] = re.findall(
+        rf"^\| {title} \|.*\n\|[ :|-]+\|\n((?:\| `\w+` \|.*\n)+)", page, re.MULTILINE
+    )
+    words: list[str] = re.findall(r"^\| `(\w+)` \|", rows, re.MULTILINE)
+    return words
+
+
+def _words(part: Any) -> tuple[str, ...]:
+    """Return the words of one literal type, also through its name."""
+    words: tuple[str, ...] = get_args(getattr(part, "__value__", part))
+    return words
 
 
 def test_the_reference_names_every_code_of_the_command(tmp_path: Path) -> None:

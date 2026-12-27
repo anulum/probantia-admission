@@ -4,12 +4,13 @@
 # © Code 2020–2026 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
-# PROBANTIA-ADMISSION — time the strict JSON reader and writer beside the standard library
-"""Time the package's strict JSON reader and canonical writer beside the standard library.
+# PROBANTIA-ADMISSION — time the strict JSON and record functions beside the standard library
+"""Time the package's strict JSON reader, canonical writer and record identity beside the standard library.
 
 Every row is one operation with one implementation on one fixed document. The two implementations are not equivalent:
 the strict reader also refuses duplicate names, fractions, unpaired surrogates and deep nesting, and the canonical writer orders
-names by UTF-16 code unit. The pair shows what those checks cost; it is no comparison of products.
+names by UTF-16 code unit. The record functions also hold every field to the rules of its kind, where the standard library
+only sorts the members and takes the digest. The pair shows what those checks cost; it is no comparison of products.
 
 The report records the command, the processors the process may use, the load, the frequency governor, the hardware and the
 versions. It states ``isolated: false``: neither a hosted runner nor a shared workstation keeps other work away. A
@@ -19,6 +20,7 @@ figure from one report is valid for that report only.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import platform
@@ -33,10 +35,11 @@ from pathlib import Path
 from command_runner import ChildUnavailableError, run_child
 from probantia_admission import __version__
 from probantia_admission._strict_json import JsonValue, canonical_bytes, parse_strict
+from probantia_admission.record import SCHEMA_ID, project_record
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "json-timing-report.v1"
-#: The number of records in each document.
+#: The number of records in each document, and of members in each replication bundle.
 RECORDS = (1, 16, 256)
 MAX_BYTES = 1 << 20
 CPU_INFORMATION = Path("/proc/cpuinfo")
@@ -50,7 +53,7 @@ class Operation:
     Parameters
     ----------
     name : str
-        What the call does: ``read`` or ``write``.
+        What the call does: ``read``, ``write`` or ``identify``.
     implementation : str
         ``package`` or ``standard library``.
     document_bytes : int
@@ -92,8 +95,41 @@ def document(records: int) -> JsonValue:
     }
 
 
+def bundle(members: int) -> bytes:
+    """Return the canonical bytes of a replication bundle, the same on every machine.
+
+    Parameters
+    ----------
+    members : int
+        The number of member digests.
+
+    Returns
+    -------
+    bytes
+        One valid record whose size grows with its set of members.
+    """
+    digests = (hashlib.sha256(b"member %d" % index).hexdigest() for index in range(members))
+    return canonical_bytes(
+        {
+            "artifact_identity": {
+                "schema_id": SCHEMA_ID,
+                "producer_distribution": "example-producer",
+                "producer_version": "1.0.0",
+                "producer_commit_sha": "0" * 40,
+                "author_role_id": "role-au1",
+            },
+            "node_kind": "replication_bundle",
+            "payload": {
+                "member_sha256s": [*sorted(digests)],
+                "environment_sha256": hashlib.sha256(b"environment").hexdigest(),
+                "release_decision_sha256": None,
+            },
+        }
+    )
+
+
 def operations() -> list[Operation]:
-    """Return every timed call: both implementations of reading and writing for each document.
+    """Return every timed call: both implementations of each operation for each document.
 
     Returns
     -------
@@ -104,6 +140,7 @@ def operations() -> list[Operation]:
     for records in RECORDS:
         value = document(records)
         data = canonical_bytes(value)
+        record = bundle(records)
 
         def read(data: bytes = data) -> object:
             return parse_strict(data, max_bytes=MAX_BYTES)
@@ -118,11 +155,22 @@ def operations() -> list[Operation]:
             text = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
             return text.encode("utf-8")
 
+        def identify(record: bytes = record) -> object:
+            return project_record(record).record_sha256
+
+        def identify_standard(record: bytes = record) -> object:
+            text = json.dumps(
+                json.loads(record), sort_keys=True, separators=(",", ":"), ensure_ascii=False
+            )
+            return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
         rows += [
             Operation("read", "package", len(data), read),
             Operation("read", "standard library", len(data), read_standard),
             Operation("write", "package", len(data), write),
             Operation("write", "standard library", len(data), write_standard),
+            Operation("identify", "package", len(record), identify),
+            Operation("identify", "standard library", len(record), identify_standard),
         ]
     return rows
 
@@ -314,7 +362,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         Zero once the report is written. The process ends with 2 for arguments that are refused and
         with 3 for a report that cannot be written.
     """
-    parser = argparse.ArgumentParser(description="Time the strict JSON reader and writer.")
+    parser = argparse.ArgumentParser(description="Time the strict JSON and record functions.")
     parser.add_argument("--output", type=Path, required=True, help="the report to write")
     parser.add_argument("--warm-up", type=int, default=50, help="calls not kept per round")
     parser.add_argument("--samples", type=int, default=400, help="calls kept per round")

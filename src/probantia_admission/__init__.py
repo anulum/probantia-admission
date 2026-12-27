@@ -5,10 +5,11 @@
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA-ADMISSION — package identity
-"""Probantia Admission: the repository's declared design, described by its package.
+"""Probantia Admission: the record model of a deterministic evidence-admission engine.
 
-The package is architecture only. Its one command, :mod:`probantia_admission.describe`, prints the
-declared design and claims nothing more.
+:mod:`probantia_admission.record` reads, identifies and stores records, and
+:mod:`probantia_admission.describe` prints the repository's declared state. The package admits
+nothing and computes no claim ceiling.
 """
 
 __all__ = ["__version__"]

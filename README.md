@@ -36,16 +36,15 @@ Probantia Admission is being built to decide, deterministically, whether a piece
 
 Probantia Admission is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-**What this checkout holds:** the package `probantia-admission`, which prints the declared design and implements none of it, with the repository's validation tooling and documentation. Full foundation qualification is in progress.
+**What this checkout holds:** the record model, in the package `probantia-admission`, with the repository's validation tooling and documentation. Full foundation qualification is in progress.
 
-There is no admit, verify or replay command, no registered record format, and no admission receipt or computed claim ceiling.
+There is no admit or replay command, no gate that writes an admission receipt, and no computed claim ceiling.
 
 **What does not exist yet:**
 
-- a record model or canonical-form implementation;
-- an admission gate, ceiling computation or receipt writer;
+- an admission gate, a ceiling computation or a receipt writer;
 - an adapter protocol;
-- a registered record schema;
+- the other five planned record schemas;
 - any admitted record.
 
 ## Boundary
@@ -76,7 +75,7 @@ There is no admit, verify or replay command, no registered record format, and no
 **Explicit non-claims and operating boundaries:**
 
 - Admission computes no scientific value and no domain verdict; it carries the domain's verdict verbatim.
-- A ceiling is computed, never asserted, and only at admission.
+- A ceiling is to be computed at admission and never asserted. Until that part exists, a receipt record only carries the ceiling that its author wrote.
 - A refusal is a first-class record, never an error to be retried away.
 - A source digest that was only registered is an attestation; it does not promote a value.
 
@@ -89,7 +88,13 @@ Repository controls inspect:
 - native documentation and repository inventory;
 - preflight orchestration.
 
-Metadata declares architecture-only maturity with empty implemented domain capability and claim inventories.
+Metadata declares computational-prototype maturity with one implemented capability, the record model, and an empty claim inventory.
+
+## Records
+
+`probantia_admission.record` reads, identifies and stores the nodes and edges of the record graph. A record has one form, its RFC 8785 serialisation, so the SHA-256 of its bytes is its identity. There are 21 node kinds and 25 edge kinds, and the edge table says which kinds an edge may join and what the two nodes must say.
+
+The command `probantia-admission record` verifies a stored record, checks an edge against its two nodes, and turns a document in any JSON layout into the one form. A verified record is well formed; whether it may support a claim is not decided here. See the [record tutorial](docs/tutorials/store-a-record.md), the [record reference](docs/api/record.md) and [Validation](VALIDATION.md#record-identity).
 
 - Use the exact environment in [Contributing](CONTRIBUTING.md).
 - Full CI and preflight belong in CI or in an explicitly admitted pre-push environment.
@@ -99,11 +104,11 @@ Metadata declares architecture-only maturity with empty implemented domain capab
 
 Every receipt will be canonical JSON with a digest sidecar, will name its trust policy and gate order, and will keep the domain verdict, the refusal and any repair as separate records. A repaired submission links to the refusal it repairs.
 
-None of the planned record schemas is registered or qualified by this foundation.
+The schema `probantia_admission.record_identity.v1` is implemented as a prototype. None of the other five planned record schemas is registered or qualified here.
 
 ## Documentation and support
 
-The [documentation](https://anulum.github.io/probantia-admission/) has a tutorial, the command reference and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
+The [documentation](https://anulum.github.io/probantia-admission/) has two tutorials, the command and record references and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
 
 **Not claimed:**
 

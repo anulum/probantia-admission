@@ -7,15 +7,18 @@
 # PROBANTIA-ADMISSION — command line
 """Run the ``probantia-admission`` command: one entry point, one subcommand group per part.
 
-The command carries the project's name. Its one group is ``describe``:
+The command carries the project's name. Its groups are ``describe`` and ``record``:
 
 .. code-block:: text
 
     probantia-admission describe
+    probantia-admission record verify RECORD
+    probantia-admission record verify-edge EDGE FROM TO
+    probantia-admission record project INPUT OUTPUT
 
-Everything after the group name goes unchanged to the group's own entry point, here
-:func:`probantia_admission.describe.main`. That entry point writes the report and chooses the
-exit code.
+Everything after the group name goes unchanged to the group's own entry point,
+:func:`probantia_admission.describe.main` or :func:`probantia_admission.record.main`. That entry
+point writes the report and chooses the exit code.
 """
 
 from __future__ import annotations
@@ -27,7 +30,7 @@ import sys
 from collections.abc import Sequence
 from typing import Protocol, TextIO
 
-from probantia_admission import describe
+from probantia_admission import describe, record
 
 __all__ = ["main", "run"]
 
@@ -40,7 +43,7 @@ class _Group(Protocol):
         ...
 
 
-_GROUPS: dict[str, _Group] = {"describe": describe.main}
+_GROUPS: dict[str, _Group] = {"describe": describe.main, "record": record.main}
 
 
 def _emit(output: TextIO, text: str, code: int) -> int:
@@ -56,9 +59,10 @@ def _emit(output: TextIO, text: str, code: int) -> int:
 _USAGE = (
     "usage: probantia-admission GROUP ARGUMENTS\n"
     "groups:\n"
-    "  describe  print the declared design (architecture only)\n"
+    "  describe  print the declared state of the project\n"
+    "  record    verify, join and store records\n"
     "Run 'probantia-admission GROUP --help' for a group's usage.\n"
-    "Exit 0 described, 2 refused, 3 unavailable input, 4 invalid invocation.\n"
+    "Exit 0 done, 2 refused, 3 unavailable file, 4 invalid invocation.\n"
 )
 
 
@@ -68,7 +72,7 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
     Parameters
     ----------
     argv : Sequence[str] | None
-        The group name followed by that group's arguments, for example ``describe``.
+        The group name followed by that group's arguments, for example ``record verify RECORD``.
         Defaults to the process arguments. ``--help`` prints the groups.
     output : TextIO | None
         Report destination, defaulting to standard output. It is passed on to the group.

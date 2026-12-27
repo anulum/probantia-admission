@@ -4,9 +4,10 @@
   exit 0
   usage: probantia-admission GROUP ARGUMENTS
   groups:
-    describe  print the declared design (architecture only)
+    describe  print the declared state of the project
+    record    verify, join and store records
   Run 'probantia-admission GROUP --help' for a group's usage.
-  Exit 0 described, 2 refused, 3 unavailable input, 4 invalid invocation.
+  Exit 0 done, 2 refused, 3 unavailable file, 4 invalid invocation.
   
   '''
 # ---
@@ -14,7 +15,7 @@
   '''
   exit 0
   usage: probantia-admission describe
-  Print the declared design as one JSON report; it takes no arguments.
+  Print the declared state as one JSON report; it takes no arguments.
   Exit 0 described, 2 refused, 3 unavailable input, 4 invalid invocation.
   
   '''
@@ -29,7 +30,31 @@
 # name: test_the_report_is_the_recorded_one[describe]
   '''
   exit 0
-  {"capabilities": [], "claims": [], "concept_doi": "10.5281/zenodo.24905848", "distribution": "probantia-admission", "evidence_maturity": "architecture_only", "lifecycle": "release_or_deployment", "planned_owned_schema_ids": ["probantia_admission.record_identity.v1", "probantia_admission.submission.v1", "probantia_admission.admission_receipt.v1", "probantia_admission.claim_ceiling.v1", "probantia_admission.adapter_protocol.v1", "probantia_admission.golden_vector_package.v1"], "public_remote": "https://github.com/anulum/probantia-admission", "repository": "PROBANTIA-ADMISSION", "statement": "Architecture only: this package describes the repository's declared design. It implements no capability and makes no claim.", "status": "described", "version": "VERSION"}
+  {"capabilities": ["record-identity"], "claims": [], "concept_doi": "10.5281/zenodo.24905848", "distribution": "probantia-admission", "evidence_maturity": "computational_prototype", "lifecycle": "release_or_deployment", "planned_owned_schema_ids": ["probantia_admission.record_identity.v1", "probantia_admission.submission.v1", "probantia_admission.admission_receipt.v1", "probantia_admission.claim_ceiling.v1", "probantia_admission.adapter_protocol.v1", "probantia_admission.golden_vector_package.v1"], "public_remote": "https://github.com/anulum/probantia-admission", "qualified_owned_schema_ids": ["probantia_admission.record_identity.v1"], "repository": "PROBANTIA-ADMISSION", "statement": "Prototype: this package reads, identifies and stores records. It admits nothing, computes no claim ceiling and makes no claim.", "status": "described", "version": "VERSION"}
+  
+  '''
+# ---
+# name: test_the_report_is_the_recorded_one[record --help]
+  '''
+  exit 0
+  usage: probantia-admission record verify RECORD
+         probantia-admission record verify-edge EDGE FROM TO
+         probantia-admission record project INPUT OUTPUT
+  Exit 0 verified or stored, 2 refused, 3 unavailable file, 4 invalid invocation.
+  
+  '''
+# ---
+# name: test_the_report_is_the_recorded_one[record verify no-such-record.json]
+  '''
+  exit 3
+  {"code": "file_unavailable", "file": "RECORD", "status": "unavailable"}
+  
+  '''
+# ---
+# name: test_the_report_is_the_recorded_one[record verify]
+  '''
+  exit 4
+  {"code": "invalid_arguments", "status": "invalid_invocation"}
   
   '''
 # ---

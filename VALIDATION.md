@@ -14,7 +14,7 @@ This checkout's repository foundation is under qualification. Another repository
 
 **Not qualified here:**
 
-- any record schema;
+- any schema of a submission, receipt, ceiling, adapter or golden-vector package;
 - any gate, ceiling or receipt;
 - any admitted record.
 
@@ -30,6 +30,23 @@ The Python repository controls and their dedicated tests are enrolled in:
 **Coverage target:** full meaningful coverage of every maintained source file.
 
 **Test surface:** each repository control exposes a public entry point tested on both success and refusal paths.
+
+## Record identity
+
+The first implemented capability is the record model, `probantia_admission.record`, run as `probantia-admission record verify|verify-edge|project` through the command module `probantia_admission.command`.
+
+**What its tests establish** (`tests/test_record.py`, `tests/test_record_edges.py`, `tests/test_record_files.py`, `tests/test_record_properties.py`, `tests/test_record_schema.py`, `tests/test_canonical_vectors.py`):
+
+- each of the 21 node kinds, stated by hand in every shape it has, keeps its bytes, and its identity is the digest that the standard library computes from the same document;
+- every field is required, no other field is taken, and each listed breach of a rule is refused for its own reason;
+- at every place of every shape, the reader and the hosted JSON Schema give one answer to a value of each form and to every word of a closed list, except for the rules that the schema's description leaves to the reader;
+- every layout of a document, with its members and sets in any order, gives one identity, and only the one form is accepted as the record;
+- the edge table equals an independent statement of it for all pairs of node kinds under each of the 25 edge kinds;
+- no derived statement passes that is stronger than one it cites, for every pair of bases;
+- a record file appears whole or not at all, never replaces a file, and is read only as a regular file with one name;
+- each number sample of RFC 8785 is given back as the RFC writes it or refused by name.
+
+**Limits.** That file and folder are synchronised with the disk is not shown by a test, because only a crash of the system would show it. The records of the tests are invented. A verified record is well formed and has the identity it is cited by; nothing here checks what it says, follows a history of records or decides an admission.
 
 ## Local and CI entry points
 

@@ -135,7 +135,9 @@
       "const": "https://github.com/anulum/probantia-admission"
     },
     "qualified_owned_schema_ids": {
-      "const": []
+      "const": [
+        "probantia_admission.record_identity.v1"
+      ]
     },
     "repository_name": {
       "const": "PROBANTIA-ADMISSION"

@@ -10,13 +10,16 @@ PROBANTIA-ADMISSION — command reference
 
 # The probantia-admission command
 
-The package installs one command, named after the project. Its one subcommand group is `describe`:
+The package installs one command, named after the project. Its two subcommand groups are `describe` and `record`:
 
 ```text
 probantia-admission describe
+probantia-admission record verify RECORD
+probantia-admission record verify-edge EDGE FROM TO
+probantia-admission record project INPUT OUTPUT
 probantia-admission --help
 ```
 
-Everything after the group name goes unchanged to that group, which prints one JSON report, or its usage for `--help`, and chooses the exit code: 0 when described, 2 when refused, 3 when an input is unavailable or the report cannot be written and 4 for an invalid invocation, also when its report cannot be written. A missing or unknown group is an invalid invocation. See the [describe reference](describe.md) for the `describe` group.
+Everything after the group name goes unchanged to that group, which prints one JSON report, or its usage for `--help`, and chooses the exit code: 0 when done, 2 when refused, 3 when a file is unavailable or the report cannot be written and 4 for an invalid invocation, also when its report cannot be written. A missing or unknown group is an invalid invocation. See the [describe reference](describe.md) and the [record reference](record.md) for the two groups.
 
 ::: probantia_admission.command

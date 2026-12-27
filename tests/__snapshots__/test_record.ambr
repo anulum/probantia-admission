@@ -1,0 +1,107 @@
+# serializer version: 1
+# name: test_a_refusal_names_the_place
+  '''
+  wrong_schema: record.artifact_identity.schema_id is not probantia_admission.record_identity.v1
+  invalid_value: record.artifact_identity.producer_distribution has an invalid form
+  invalid_value: record.artifact_identity.producer_distribution has an invalid form
+  invalid_value: record.artifact_identity.producer_distribution has an invalid form
+  invalid_value: record.artifact_identity.producer_version has an invalid form
+  invalid_value: record.artifact_identity.producer_commit_sha has an invalid form
+  invalid_value: record.artifact_identity.producer_commit_sha has an invalid form
+  invalid_value: record.artifact_identity.producer_commit_sha has an invalid form
+  invalid_value: record.artifact_identity.author_role_id has an invalid form
+  invalid_value: record.artifact_identity.author_role_id has an invalid form
+  invalid_value: record.artifact_identity.author_role_id has an invalid form
+  invalid_value: record.artifact_identity.author_role_id has an invalid form
+  invalid_value: record.artifact_identity.producer_commit_sha has an invalid form
+  wrong_type: record.artifact_identity must be an object
+  unknown_kind: record.node_kind is none of: admission_receipt, attempt_ref, cost_record, decision, disposition, domain_decision, evaluation_ref, forecast, frame_review, freeze_record, freeze_ref, hypothesis, hypothesis_ref, model_update_proposal, opening_record, outcome_ref, protocol_frame, replication_bundle, request, rights_grant, verdict_ref
+  unknown_kind: record.node_kind is none of: admission_receipt, attempt_ref, cost_record, decision, disposition, domain_decision, evaluation_ref, forecast, frame_review, freeze_record, freeze_ref, hypothesis, hypothesis_ref, model_update_proposal, opening_record, outcome_ref, protocol_frame, replication_bundle, request, rights_grant, verdict_ref
+  wrong_type: record.payload must be an object
+  unexpected_field: record has an unexpected field
+  unknown_kind: record.edge_kind is none of: admits, attempts, bundles, chains, costs, decides, derives, disposes, evaluates, forecasts, frames, freezes, grants, holds, judges, opened_in, opens, produces, proposes, references, refuses, repairs, requests, reviews, supersedes
+  unknown_kind: record.edge_kind is none of: admits, attempts, bundles, chains, costs, decides, derives, disposes, evaluates, forecasts, frames, freezes, grants, holds, judges, opened_in, opens, produces, proposes, references, refuses, repairs, requests, reviews, supersedes
+  edge_to_itself: record joins a node to itself
+  invalid_value: record.from_sha256 has an invalid form
+  missing_field: record.anchor_reference lacks tier
+  wrong_type: record.anchor_reference must be an object
+  missing_field: record lacks anchor_reference
+  missing_field: record lacks to_sha256
+  unexpected_field: record has an unexpected field
+  unexpected_field: record has an unexpected field
+  invalid_value: record.payload.admission_status is none of: admitted, refused, pending, not_submitted
+  invalid_value: record.payload.ceiling.strength is none of: feasibility, internal_development, development_comparison, prospective_single_vendor, prospective_confirmed
+  duplicate_member: record.payload.verified_digests repeats a member
+  duplicate_occurrence: record.payload.attested_digests names one thing twice
+  duplicate_occurrence: record.payload.attested_digests names one thing twice
+  wrong_type: record.payload.outward_verifiable must be a boolean
+  field_state_mismatch: record.payload.ground does not agree with the state
+  field_state_mismatch: record.payload.affected_sha256s does not agree with the state
+  field_state_mismatch: record.payload.affected_sha256s does not agree with the state
+  empty_set: record.payload.affected_sha256s has no member
+  invalid_value: record.payload.affected_sha256s[0] has an invalid form
+  duplicate_member: record.payload.affected_sha256s repeats a member
+  field_state_mismatch: record.payload.pending_reason does not agree with the state
+  field_state_mismatch: record.payload.submission_sha256 does not agree with the state
+  invalid_value: record.payload.submission_sha256 has an invalid form
+  wrong_type: record.payload.decided_utc must be a string
+  invalid_value: record.payload.decided_utc has an invalid form
+  field_state_mismatch: record.payload.ceiling does not agree with the state
+  cross_role_lineage_overlap: record.payload.ancestry uses one parent in two roles
+  duplicate_occurrence: record.payload.ancestry names one thing twice
+  duplicate_occurrence: record.payload.ancestry names the attempt itself
+  duplicate_occurrence: record.payload.ancestry names the attempt itself
+  not_exactly_one: record.payload needs one of two fields and null in the other
+  not_exactly_one: record.payload needs one of two fields and null in the other
+  invalid_value: record.payload.independence_state is none of: independence_unavailable
+  invalid_value: record.payload.record.owner has an invalid form
+  invalid_value: record.payload.record.schema_id has an invalid form
+  not_exactly_one: record.payload needs one of two fields and null in the other
+  not_exactly_one: record.payload needs one of two fields and null in the other
+  empty_set: record.payload.own_costs has no member
+  duplicate_occurrence: record.payload.own_costs names one thing twice
+  invalid_value: record.payload.decision is none of: accepted, rejected, deferred
+  field_state_mismatch: record.payload.replacement_artifact_sha256 does not agree with the state
+  field_state_mismatch: record.payload.replacement_artifact_sha256 does not agree with the state
+  duplicate_occurrence: record.payload names one thing twice
+  invalid_value: record.payload.effective_utc is not a time of the calendar
+  invalid_value: record.payload.effective_utc has an invalid form
+  invalid_value: record.payload.effective_utc has an invalid form
+  invalid_value: record.payload.effective_utc has an invalid form
+  invalid_value: record.payload.reason_code has an invalid form
+  invalid_value: record.payload.decision is none of: accepted, declined, deferred
+  empty_text: record.payload.reason is blank
+  invalid_value: record.payload.forecast_count is below 1
+  wrong_type: record.payload.forecast_count must be an integer
+  invalid_value: record.payload.verdict is none of: CLEAR, CHANGES_REQUESTED
+  empty_text: record.payload.points[0] is blank
+  wrong_type: record.payload.points[0] must be a string
+  empty_set: record.payload.frozen_items has no member
+  duplicate_occurrence: record.payload.frozen_items names one thing twice
+  duplicate_occurrence: record.payload.frozen_items names one thing twice
+  empty_set: record.payload.admitted_receipt_sha256s has no member
+  empty_set: record.payload.outcome_sha256s has no member
+  invalid_value: record.payload.anchor.tier is none of: author_clock, same_host_hub_sequence, isolated_internal_anchor, external_independent
+  empty_set: record.payload.observation_basis has no member
+  duplicate_occurrence: record.payload.observation_basis names one thing twice
+  empty_set: record.payload.observation_basis[0].source_coordinate has no member
+  invalid_value: record.payload.observation_basis[0].source_coordinate has a name of an invalid form
+  wrong_type: a part of record.payload.observation_basis[0].source_coordinate must be a string
+  wrong_type: a part of record.payload.observation_basis[0].source_coordinate must be a string
+  invalid_value: record.payload.observation_basis[0].basis is none of: blocked_missing_source, conditional_recomputation, historical_as_reported, independently_verified
+  empty_text: record.payload.observation_basis[0].reason is blank
+  field_state_mismatch: record.payload.observation_basis[0].verification_sha256 does not agree with the state
+  field_state_mismatch: record.payload.observation_basis[0].verification_sha256 does not agree with the state
+  duplicate_member: record.payload.observation_basis[0].derived_from repeats a member
+  field_state_mismatch: record.payload.interval_custody does not agree with the state
+  duplicate_occurrence: record.payload.interval_custody names one thing twice
+  invalid_value: record.payload.unavailability.reason_code has an invalid form
+  invalid_value: record.payload.replay_capsule.source_date_epoch is below 0
+  invalid_value: record.payload.replay_capsule.environment_kind is none of: wheelhouse, container
+  empty_set: record.payload.member_sha256s has no member
+  invalid_value: record.payload.pointer has an invalid form
+  invalid_value: record.payload.pointer has an invalid form
+  invalid_value: record.payload.pointer has an invalid form
+  invalid_value: record.payload.observation_basis[0].source_coordinate has a name of an invalid form
+  '''
+# ---
