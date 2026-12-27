@@ -478,6 +478,29 @@
       "tests": [
         "tests/test_submission.py"
       ]
+    },
+    {
+      "guards": [
+        {
+          "count": 2,
+          "function": "_hold",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_hold_companion",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "main",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_admission/receipts.py",
+      "tests": [
+        "tests/test_receipts.py"
+      ]
     }
   ]
 }

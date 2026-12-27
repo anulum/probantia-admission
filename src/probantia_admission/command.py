@@ -8,12 +8,14 @@
 """Run the ``probantia-admission`` command: one entry point, one subcommand group per part.
 
 The command carries the project's name. Its groups are ``describe``, ``outcome``,
-``record`` and ``submission``:
+``receipt``, ``record`` and ``submission``:
 
 .. code-block:: text
 
     probantia-admission describe
     probantia-admission outcome check OUTCOME VERDICT
+    probantia-admission receipt write SUBMISSION AT TRUST_POLICY STORE ROLE COMMIT
+    probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY
     probantia-admission record verify RECORD
     probantia-admission record verify-edge EDGE FROM TO
     probantia-admission record project INPUT OUTPUT
@@ -21,8 +23,9 @@ The command carries the project's name. Its groups are ``describe``, ``outcome``
 
 Everything after the group name goes unchanged to the group's own entry point,
 :func:`probantia_admission.describe.main`, :func:`probantia_admission.outcome.main`,
-:func:`probantia_admission.record.main` or :func:`probantia_admission.submission.main`. That entry
-point writes the report and chooses the exit code.
+:func:`probantia_admission.receipts.main`, :func:`probantia_admission.record.main` or
+:func:`probantia_admission.submission.main`. That entry point writes the report and chooses the
+exit code.
 """
 
 from __future__ import annotations
@@ -33,7 +36,7 @@ import sys
 from collections.abc import Sequence
 from typing import Protocol, TextIO
 
-from probantia_admission import describe, outcome, record, submission
+from probantia_admission import describe, outcome, receipts, record, submission
 from probantia_admission._command_report import emit, invalid_invocation
 
 __all__ = ["main", "run"]
@@ -50,6 +53,7 @@ class _Group(Protocol):
 _GROUPS: dict[str, _Group] = {
     "describe": describe.main,
     "outcome": outcome.main,
+    "receipt": receipts.main,
     "record": record.main,
     "submission": submission.main,
 }
@@ -60,6 +64,7 @@ _USAGE = (
     "groups:\n"
     "  describe    print the declared state of the project\n"
     "  outcome     check what a loop reports to a domain\n"
+    "  receipt     decide on a submission and keep the receipt\n"
     "  record      verify, join and store records\n"
     "  submission  decide on a submission\n"
     "Run 'probantia-admission GROUP --help' for a group's usage.\n"

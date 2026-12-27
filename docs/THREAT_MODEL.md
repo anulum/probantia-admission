@@ -40,6 +40,12 @@ Foundation qualification is in progress.
 
 **What is left out stays unknown.** A withdrawal that the submission does not list is not seen. The report names every disposition and every grant that was read, and the comparison with the archive is the work of the registry.
 
+## Kept receipts
+
+**A store is a folder like any other.** A receipt or a companion that was altered is found when the same submission is delivered again or `receipt verify` compares it. A receipt that was removed leaves no trace in the store; noticing that is the work of the registry.
+
+**The role and the commit are stated.** Whoever runs the command names the role that decides and the commit of the program. The receipt carries both and proves neither.
+
 ## Inputs of others
 
 **Supplied data, with no authority.** Submissions, grants, approvals, dispositions and verdicts are supplied data, and so are the replay receipts, projections and custody results that planned parts will read. None of them can:

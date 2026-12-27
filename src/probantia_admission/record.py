@@ -164,6 +164,11 @@ def _identity(value: JsonValue, where: str) -> ArtifactIdentity:
     return identity
 
 
+def checked_identity(identity: ArtifactIdentity) -> ArtifactIdentity:
+    """Return an identity that was made by hand, after holding it to the form of a received one."""
+    return _identity(document(identity), "artifact_identity")
+
+
 def _edge_kind(value: JsonValue, where: str) -> str:
     if not isinstance(value, str) or value not in EDGE_KINDS:
         raise RecordError("unknown_kind", f"{where} is none of: {', '.join(EDGE_KINDS)}")

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 from copy import deepcopy
+from pathlib import Path
 from typing import Any
 
 from record_documents import digest, domain_record, encode, identity, node
@@ -221,6 +222,15 @@ RESCORED: dict[str, Any] = {
     "scorer_sha256": digest("another scorer"),
     "artifacts": artefacts(("scorer", "another scorer")),
 }
+
+
+def write(folder: Path, document: object, **files: bytes) -> Path:
+    """Store a submission with the usual files and the named ones; return its path."""
+    for name, data in {**FILES, **files}.items():
+        (folder / name.replace("__", ".")).write_bytes(data)
+    path = folder / "submission.json"
+    path.write_bytes(encode(document))
+    return path
 
 
 #: The files of a repair, by what each shows.

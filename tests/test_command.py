@@ -13,6 +13,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -45,6 +46,18 @@ def test_help_lists_the_groups() -> None:
         assert "  outcome     check what a loop reports to a domain\n" in usage
         assert "  record      verify, join and store records\n" in usage
         assert "  submission  decide on a submission\n" in usage
+
+
+def test_every_group_that_the_usage_names_answers_for_itself() -> None:
+    """Ask each group of the usage for help, and find no other group in it."""
+    stream = io.StringIO()
+    assert main(["--help"], output=stream) == 0
+    groups = re.findall(r"^  ([a-z]+)  ", stream.getvalue(), re.MULTILINE)
+    assert groups == ["describe", "outcome", "receipt", "record", "submission"]
+    for group in groups:
+        stream = io.StringIO()
+        assert main([group, "--help"], output=stream) == 0
+        assert stream.getvalue().startswith(f"usage: probantia-admission {group}")
 
 
 def test_a_missing_or_unknown_group_is_an_invalid_invocation() -> None:

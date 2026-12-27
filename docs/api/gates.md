@@ -103,7 +103,7 @@ probantia-admission submission decide SUBMISSION AT
 | `signed_statement` | What the check of a signed statement inside the artefact gave: `verified`, `unchecked` when nobody could check it, or `invalid`; `none` when there is no such statement. An invalid one is refused by the second gate. An unchecked one passes, and the report names the artefact. |
 | `subject` | The file of the judged record, an [`attempt_ref` or `evaluation_ref`](record.md). The bytes that the attempt or the result has in its domain must be listed evidence. An attempt with another `attempt_id` than the submission is refused by the seventh gate. |
 | `grants`, `dispositions` | The files of [records](record.md) of these kinds, each record once. |
-| `repairs` | Null, or the files of three records: the receipt of an earlier refusal, the attempt or evaluation that it refused, and the edge `refuses` between them. This package writes no receipt yet, so nothing links a submission to a refusal that only a report states. |
+| `repairs` | Null, or the files of three records: the receipt of an earlier refusal, the attempt or evaluation that it refused, and the edge `refuses` between them. [`receipt write`](receipts.md) stores the first and the third; a refusal that was only reported cannot be named. |
 | `envelope`, `requested_use`, `cohort`, `submitted_as`, `scorer_sha256`, `frozen_scorer_sha256`, `replay`, `attempt_id` | The facts that the gates compare. |
 | `procedure` | The facts of the [ceiling](ceiling.md). `openings` gives the number of scored targets with each opening, or of enrolled targets when none was scored, together at least one and at most 1,000,000. |
 

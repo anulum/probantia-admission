@@ -10,11 +10,13 @@ PROBANTIA-ADMISSION — command reference
 
 # The probantia-admission command
 
-The package installs one command, named after the project. Its four subcommand groups are `describe`, `outcome`, `record` and `submission`:
+The package installs one command, named after the project. Its five subcommand groups are `describe`, `outcome`, `receipt`, `record` and `submission`:
 
 ```text
 probantia-admission describe
 probantia-admission outcome check OUTCOME VERDICT
+probantia-admission receipt write SUBMISSION AT TRUST_POLICY STORE ROLE COMMIT
+probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY
 probantia-admission record verify RECORD
 probantia-admission record verify-edge EDGE FROM TO
 probantia-admission record project INPUT OUTPUT
@@ -22,6 +24,6 @@ probantia-admission submission decide SUBMISSION AT
 probantia-admission --help
 ```
 
-Everything after the group name goes unchanged to that group, which prints one JSON report, or its usage for `--help`, and chooses the exit code: 0 when done, 2 when a document does not have its form, 3 when a file is unavailable or the report cannot be written, 4 for an invalid invocation and 5 when the question was answered with no. The codes 4 and 5 stay when the report cannot be written. A missing or unknown group is an invalid invocation. See the [describe reference](describe.md), the [record reference](record.md) and the [gates](gates.md) for `submission` and `outcome`.
+Everything after the group name goes unchanged to that group, which prints one JSON report, or its usage for `--help`, and chooses the exit code: 0 when done, 2 when a document does not have its form, 3 when a file is unavailable or the report cannot be written, 4 for an invalid invocation and 5 when the question was answered with no. The codes 4 and 5 stay when the report cannot be written. A missing or unknown group is an invalid invocation. See the [describe reference](describe.md), the [receipts](receipts.md), the [record reference](record.md) and the [gates](gates.md) for `submission` and `outcome`.
 
 ::: probantia_admission.command

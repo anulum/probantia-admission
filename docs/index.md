@@ -10,9 +10,9 @@ PROBANTIA-ADMISSION — repository foundation
 
 # Probantia Admission
 
-Probantia Admission is being built to decide, deterministically, whether submitted scientific evidence may enter the record and how strong a claim it can carry: record identity, ordered gates, computed claim ceilings, receipts and golden vectors. Its current executable surface is the package `probantia-admission`, which holds the record model, the ten admission gates and the claim-ceiling calculus, and repository validation tooling. It writes no admission receipt and does not replay anything, and it takes the state of custody, the replay and the independence of people as a submission states them.
+Probantia Admission is being built to decide, deterministically, whether submitted scientific evidence may enter the record and how strong a claim it can carry: record identity, ordered gates, computed claim ceilings, receipts and golden vectors. Its current executable surface is the package `probantia-admission`, which holds the record model, the ten admission gates, the claim-ceiling calculus and the writer of receipts, and repository validation tooling. It does not replay anything and checks no signature, and it takes the state of custody, the replay and the independence of people as a submission states them.
 
-A ceiling is computed, never asserted. [`submission decide`](api/gates.md) computes it for a submission that passes all [gates](api/gates.md#the-gates-in-their-order); until a receipt writer exists, a receipt record still carries the ceiling that its author wrote. A refusal is a first-class record.
+A ceiling is computed, never asserted. [`submission decide`](api/gates.md) computes it for a submission that passes all [gates](api/gates.md#the-gates-in-their-order), and [`receipt write`](api/receipts.md) keeps the decision. A refusal is a first-class record and stays when its repair is admitted.
 
 Probantia Admission is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 

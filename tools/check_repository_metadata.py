@@ -79,6 +79,18 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
         "schema_ids_qualified": [],
     },
     {
+        "capability_id": "admission-receipt",
+        "evidence": {
+            "coverage_scope": "src/probantia_admission",
+            "test_modules": ["tests/test_receipt_schema.py", "tests/test_receipts.py"],
+            "validation_anchor": "admission-receipt",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia_admission.receipts",
+        "public_entry_points": ["StoredReceipt", "admit", "main", "verify_receipt"],
+        "schema_ids_qualified": ["probantia_admission.admission_receipt.v1"],
+    },
+    {
         "capability_id": "claim-ceiling",
         "evidence": {
             "coverage_scope": "src/probantia_admission",

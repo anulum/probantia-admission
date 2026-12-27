@@ -27,6 +27,28 @@
       "schema_ids_qualified": []
     },
     {
+      "capability_id": "admission-receipt",
+      "evidence": {
+        "coverage_scope": "src/probantia_admission",
+        "test_modules": [
+          "tests/test_receipt_schema.py",
+          "tests/test_receipts.py"
+        ],
+        "validation_anchor": "admission-receipt"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia_admission.receipts",
+      "public_entry_points": [
+        "StoredReceipt",
+        "admit",
+        "main",
+        "verify_receipt"
+      ],
+      "schema_ids_qualified": [
+        "probantia_admission.admission_receipt.v1"
+      ]
+    },
+    {
       "capability_id": "claim-ceiling",
       "evidence": {
         "coverage_scope": "src/probantia_admission",
@@ -134,6 +156,7 @@
   "evidence_maturity": "computational_prototype",
   "lifecycle": "release_or_deployment",
   "qualified_owned_schema_ids": [
+    "probantia_admission.admission_receipt.v1",
     "probantia_admission.loop_outcome.v1",
     "probantia_admission.record_identity.v1",
     "probantia_admission.submission.v1"
@@ -141,6 +164,6 @@
   "repository_name": "PROBANTIA-ADMISSION",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "49daea97480d626ddfd07896866809023794af1bd6116f346783aa6f2b37a3f7"
+    "sha256": "37bb9010d50746bc4a42672304ef783112ab764acc4bccc6c6f5be709b2ac993"
   }
 }

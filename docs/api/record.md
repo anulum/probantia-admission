@@ -64,7 +64,7 @@ An `admission_receipt` names the submission it decides on by the digest of its c
 | `cohort_accounting_mismatch` | The numbers of targets do not add up, or a target is missing, abstained or excluded without a reason. |
 | `replay_not_reproduced` | A replay did not give the recorded result, or the scorer is not the frozen one. |
 
-A record holds the decision of whoever made it. The package finds a ground itself with [`submission decide`](gates.md#deciding-on-files); it does not write a receipt yet.
+A record holds the decision of whoever made it. The package decides itself with [`submission decide`](gates.md#deciding-on-files) and keeps the decision with [`receipt write`](receipts.md).
 
 ## Edges
 
@@ -116,11 +116,12 @@ What an edge asks of its two nodes is checked by `verify-edge`.
 
 A refusal names its code and the rule that failed, for a field with its place in the record, and never repeats content of the record. A file that cannot be read or written is reported as `file_unavailable`, an invalid invocation as `invalid_arguments`.
 
-Storing ends in two steps: the record gets its name, then its hidden name `.record-…` in the same folder goes. If the system stops between them, or the second step fails, the record stands there whole under two names, and `verify` refuses it as `not_single_link`. Remove the hidden name, and verify again.
+A record is written into a file without a name, which gets its name in one step when all of it is on the disk. If the system stops before, nothing is left. The folder must lie on a Linux file system that can hold such a file, as ext4, XFS, Btrfs and tmpfs can; on another one storing ends with `file_unavailable`.
 
 | Code of a refusal | Meaning |
 | --- | --- |
 | `byte_order_mark` | The file starts with a byte order mark. |
+| `companion_mismatch` | A file beside a [receipt](receipts.md) does not follow from it. |
 | `cross_role_lineage_overlap` | One parent stands in the ancestry of an attempt in two roles. |
 | `document_too_large` | The file, or the record to be stored, is longer than 16 MiB. |
 | `duplicate_key` | An object holds a key twice. |
@@ -145,6 +146,7 @@ Storing ends in two steps: the record gets its name, then its hidden name `.reco
 | `not_regular_file` | The path is a symbolic link, a folder, a device, a pipe or a socket. |
 | `not_single_link` | The file has a second name. |
 | `not_utf8` | The file is not UTF-8. |
+| `receipt_mismatch` | A [receipt](receipts.md) says something else than its files give, or lies under another name. |
 | `record_exists` | The output path exists already. |
 | `record_not_canonical` | The bytes say a record, but not in its one form. |
 | `unexpected_field` | An object has a field that does not belong to it. |

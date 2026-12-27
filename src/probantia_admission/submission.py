@@ -310,7 +310,7 @@ def _dispositions(
     return dict(zip(identities, read, strict=True))
 
 
-def _load(path: Path, at_utc: str) -> LoadedSubmission:
+def read_submission(path: Path, at_utc: str) -> LoadedSubmission:
     """Read a submission and its files; a :class:`FileFault` names the file that stops it."""
     at = utc_second(at_utc, "at_utc")
     folder = path.parent
@@ -394,7 +394,7 @@ def load_submission(path: Path, at_utc: str) -> LoadedSubmission:
     opened or read raises ``OSError``.
     """
     try:
-        return _load(path, at_utc)
+        return read_submission(path, at_utc)
     except FileFault as stopped:
         stopped.reraise()
 
@@ -485,7 +485,7 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
     except RecordError:
         return invalid_invocation(stream)
     try:
-        content, code = _decision(_load(Path(arguments[1]), at), at)
+        content, code = _decision(read_submission(Path(arguments[1]), at), at)
     except FileFault as error:
         return fault(stream, error.cause, file=error.file)
     return report(stream, content, code)

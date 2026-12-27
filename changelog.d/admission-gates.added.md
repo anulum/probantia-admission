@@ -17,4 +17,4 @@ at a submission in a fixed order; `probantia_admission.gates` offers them to a p
 can be submitted too, so that such a result does not disappear, and targets that the frozen protocol leaves out of the
 scoring have a count of their own. `probantia-admission outcome check` compares what a loop reports to a domain with the
 domain's own verdict and the owner's decision. The package ships the schemas `probantia_admission.submission.v1` and
-`probantia_admission.loop_outcome.v1`. No admission receipt is written yet.
+`probantia_admission.loop_outcome.v1`.

@@ -132,7 +132,8 @@ containers = ["probantia_admission"]
 exhaustive = true
 layers = [
     "command",
-    "describe | outcome | submission",
+    "describe | outcome | receipts",
+    "submission",
     "_submission_form",
     "_named_files | gates",
     "ceiling | record",

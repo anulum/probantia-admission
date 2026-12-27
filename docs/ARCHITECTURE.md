@@ -32,9 +32,9 @@ Foundation qualification is in progress.
 
 **What a statement rests on.** Each statement about an outcome names its basis and the statements it is derived from. The edge `derives` refuses a derived statement that is stronger than one it cites, and an unavailable outcome supports no value.
 
-**Files.** A record is written under a hidden name, synchronised and then given its own name, which fails when the name exists. It is read only from a regular file that has one name.
+**Files.** A record is written into a file without a name, synchronised and then given its name, which fails when the name exists. It is read only from a regular file that has one name.
 
-**Layers.** The command stands above the groups `describe`, `outcome` and `submission`. Below them lies the reader of a submission document, then the gates and the reader of named files, then `record` and the ceiling, then the reader of the form, the edge table, the file access and the reports, then the payload types, then the strict JSON reader. The import check of the repository holds this order.
+**Layers.** The command stands above the groups `describe`, `outcome` and `receipt`. Below them lies `submission`, then the reader of a submission document, then the gates and the reader of named files, then `record` and the ceiling, then the reader of the form, the edge table, the file access and the reports, then the payload types, then the strict JSON reader. The import check of the repository holds this order.
 
 ## Submission and gates
 
@@ -45,6 +45,14 @@ Foundation qualification is in progress.
 **The same files give the same report.** The time of the decision is an argument. The report names every grant and disposition that was read, so that a reader who knows the archive finds what was left out.
 
 **A domain keeps its verdict.** The gates never read it. The check of a loop outcome compares the carried verdict with the record of the domain's verdict that the caller names.
+
+## Receipts
+
+**One decision, one receipt.** A receipt lies in its store under the digest of the decision context: the submission, the trust policy, the judged record, the digests computed from the files, the grants and dispositions with whether they were in effect, a repaired refusal and the edition of the rules. The time is stated in the receipt and is no part of the context.
+
+**A second delivery finds the first.** Creating a file under a name that exists fails, so of many programs one stores its receipt. The others read it, decide again as of its time and return it when both agree. No lock and no order of events is needed.
+
+**What follows from a receipt can be made again.** The digest file, the edges and the page for people are computed from the receipt and its submission. A missing one is added, and one that differs is reported.
 
 ## Intended domain boundaries
 
@@ -74,6 +82,6 @@ Foundation qualification is in progress.
 - `probantia_admission.adapter_protocol.v1`
 - `probantia_admission.golden_vector_package.v1`
 
-The first three of them are implemented here as prototypes, with their schemas in `schemas/`. The other four are planned identifiers, and none of them is registered or qualified here.
+The first four of them are implemented here as prototypes, with their schemas in `schemas/`. The other three are planned identifiers, and none of them is registered or qualified here.
 
 Read [validation tooling](validation-tooling.md) for the executable repository interfaces.

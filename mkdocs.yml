@@ -28,6 +28,7 @@ nav:
   - Command reference: api/command.md
   - Record reference: api/record.md
   - Gates reference: api/gates.md
+  - Receipts reference: api/receipts.md
   - Ceiling reference: api/ceiling.md
   - Describe reference: api/describe.md
   - Tutorial: tutorials/first-report.md

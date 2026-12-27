@@ -75,6 +75,7 @@ __all__ = [
 type RefusalCode = (
     StrictJsonCode
     | Literal[
+        "companion_mismatch",
         "cross_role_lineage_overlap",
         "duplicate_member",
         "duplicate_occurrence",
@@ -90,6 +91,7 @@ type RefusalCode = (
         "not_exactly_one",
         "not_regular_file",
         "not_single_link",
+        "receipt_mismatch",
         "record_exists",
         "record_not_canonical",
         "unexpected_field",

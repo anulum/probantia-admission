@@ -1,0 +1,331 @@
+{
+  "$defs": {
+    "admission_receipt": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "pending_reason": {
+                "type": "null"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "admission_status": {
+                "const": "pending"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "pending_reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "else": {
+            "properties": {
+              "affected_sha256s": {
+                "type": "null"
+              },
+              "ground": {
+                "type": "null"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "admission_status": {
+                "const": "refused"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "affected_sha256s": {
+                "type": "array"
+              },
+              "ground": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "else": {
+            "properties": {
+              "ceiling": {
+                "type": "null"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "admission_status": {
+                "const": "admitted"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "ceiling": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "else": {
+            "properties": {
+              "submission_sha256": {
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "admission_status": {
+                "const": "not_submitted"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "submission_sha256": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "admission_status": {
+          "enum": [
+            "admitted",
+            "refused",
+            "pending",
+            "not_submitted"
+          ]
+        },
+        "affected_sha256s": {
+          "oneOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/digest"
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attested_digests": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "attesting_role_id": {
+                "$ref": "#/$defs/role"
+              },
+              "sha256": {
+                "$ref": "#/$defs/digest"
+              },
+              "signed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "attesting_role_id",
+              "sha256",
+              "signed"
+            ],
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "ceiling": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reference": {
+                  "enum": [
+                    "simulator",
+                    "physical"
+                  ]
+                },
+                "strength": {
+                  "enum": [
+                    "feasibility",
+                    "internal_development",
+                    "development_comparison",
+                    "prospective_single_vendor",
+                    "prospective_confirmed"
+                  ]
+                }
+              },
+              "required": [
+                "reference",
+                "strength"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decided_utc": {
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3])(?::[0-5][0-9]){2}Z$",
+          "type": "string"
+        },
+        "ground": {
+          "enum": [
+            "target_data_present",
+            "custody_invalid",
+            "custody_stale_without_existence_anchor",
+            "custody_unavailable_at_admission",
+            "withdrawn_active",
+            "custody_digest_mismatch",
+            "attempt_identity_mismatch",
+            "use_not_covered_by_rights",
+            "cohort_accounting_mismatch",
+            "replay_not_reproduced",
+            null
+          ]
+        },
+        "outward_verifiable": {
+          "type": "boolean"
+        },
+        "pending_reason": {
+          "enum": [
+            "awaiting_opening",
+            "awaiting_review",
+            "awaiting_domain_verdict",
+            null
+          ]
+        },
+        "submission_sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "trust_policy_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "verified_digests": {
+          "items": {
+            "$ref": "#/$defs/digest"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "admission_status",
+        "affected_sha256s",
+        "attested_digests",
+        "ceiling",
+        "decided_utc",
+        "ground",
+        "outward_verifiable",
+        "pending_reason",
+        "submission_sha256",
+        "trust_policy_sha256",
+        "verified_digests"
+      ],
+      "type": "object"
+    },
+    "artifact_identity": {
+      "additionalProperties": false,
+      "properties": {
+        "author_role_id": {
+          "$ref": "#/$defs/role"
+        },
+        "producer_commit_sha": {
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^[0-9a-f]{40}(?:[0-9a-f]{24})?$",
+          "type": "string"
+        },
+        "producer_distribution": {
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$",
+          "type": "string"
+        },
+        "producer_version": {
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^[0-9][0-9a-z.!+-]{0,63}$",
+          "type": "string"
+        },
+        "schema_id": {
+          "const": "probantia_admission.record_identity.v1"
+        }
+      },
+      "required": [
+        "author_role_id",
+        "producer_commit_sha",
+        "producer_distribution",
+        "producer_version",
+        "schema_id"
+      ],
+      "type": "object"
+    },
+    "digest": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "role": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^role-[a-z0-9]{2,16}$",
+      "type": "string"
+    }
+  },
+  "$id": "probantia_admission.admission_receipt.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The record of one admission decision, as probantia_admission.receipts stores it. Every document that fits is a node of probantia_admission.record_identity.v1, and the rules beyond that schema hold here too. A stored receipt is admitted or refused; pending and not_submitted are states that a loop reports. Whether a receipt agrees with its submission is decided by probantia_admission.receipts alone.",
+  "properties": {
+    "artifact_identity": {
+      "$ref": "#/$defs/artifact_identity"
+    },
+    "node_kind": {
+      "const": "admission_receipt"
+    },
+    "payload": {
+      "$ref": "#/$defs/admission_receipt"
+    }
+  },
+  "required": [
+    "artifact_identity",
+    "node_kind",
+    "payload"
+  ],
+  "title": "Admission receipt",
+  "type": "object"
+}

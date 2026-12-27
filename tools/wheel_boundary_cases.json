@@ -11,6 +11,7 @@
       "report": {
         "capabilities": [
           "admission-gates",
+          "admission-receipt",
           "claim-ceiling",
           "loop-outcome",
           "record-identity",
@@ -59,6 +60,110 @@
       "report": {
         "code": "invalid_arguments",
         "status": "invalid_invocation"
+      }
+    },
+    {
+      "argv": [
+        "probantia-admission",
+        "receipt",
+        "write",
+        "submission.json",
+        "2026-12-27T09:00:00Z",
+        "policy.txt",
+        ".",
+        "role-ad1",
+        "0000000000000000000000000000000000000000"
+      ],
+      "exit": 0,
+      "files": {
+        "approval.txt": "Approved for the forecast review.\n",
+        "counts.csv": "enrolled,observed,paired\n13,12,9\n",
+        "envelope.txt": "A signed envelope.\n",
+        "grant-scores.json": "{\"artifact_identity\":{\"author_role_id\":\"role-au1\",\"producer_commit_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.2.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"rights_grant\",\"payload\":{\"approving_reference\":\"ef747594b8f32a388932557cde968f033c4d72010f357a5a9266339d32459aba\",\"artifact_sha256\":\"663d0b34cd57d8c692f790523a381a8ad4c99c6db07f5a05261c425d1b50f8b0\",\"audience\":\"internal\",\"derivative_scope\":\"summary\",\"permitted_use\":\"evaluation\",\"purpose\":\"forecast review\"}}",
+        "grant-trace.json": "{\"artifact_identity\":{\"author_role_id\":\"role-au1\",\"producer_commit_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.2.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"rights_grant\",\"payload\":{\"approving_reference\":\"ef747594b8f32a388932557cde968f033c4d72010f357a5a9266339d32459aba\",\"artifact_sha256\":\"eafe895eb8119e6e5d06463590b2ef81b3651c157d5c8e18f1889186c7fd0ac0\",\"audience\":\"internal\",\"derivative_scope\":\"summary\",\"permitted_use\":\"evaluation\",\"purpose\":\"forecast review\"}}",
+        "judged.json": "{\"artifact_identity\":{\"author_role_id\":\"role-au1\",\"producer_commit_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.2.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"attempt_ref\",\"payload\":{\"ancestry\":[{\"parent_owner\":\"alpha-domain\",\"parent_sha256\":\"212147b97a29186d5a7987603cbeb55e83c8b895828fa512aae786c9a41c9d33\",\"role\":\"calibration\"},{\"parent_owner\":\"beta-domain\",\"parent_sha256\":\"0604209f3e77679a0cf41bf35ce6371ef4d1e56f487d30e974a694de0803e9bb\",\"role\":\"test\"}],\"attempt_id\":\"run-7\",\"independence_key\":\"6e6bcedb747bff33352970321e2c3258c0a4bb5eeb504c4948ea2f9f20a7cc06\",\"independence_state\":null,\"record\":{\"canonical_sha256\":\"921796331afca745313c02e336c64dea6d7fdf6cbc51c9754fa0c8560c7defae\",\"full_byte_sha256\":\"eafe895eb8119e6e5d06463590b2ef81b3651c157d5c8e18f1889186c7fd0ac0\",\"owner\":\"alpha-domain\",\"schema_id\":\"alpha.outcome-record.v2\"},\"terminal_state\":\"completed\"}}",
+        "policy.txt": "The policy of the tests.\n",
+        "scores.csv": "target,score\n1,0.5\n",
+        "submission.json": "{\"artifacts\":[{\"attempt_id\":\"run-7\",\"attestation\":null,\"carries_target_data\":false,\"file\":\"scores.csv\",\"name\":\"scores\",\"role\":\"evidence\",\"sha256\":\"663d0b34cd57d8c692f790523a381a8ad4c99c6db07f5a05261c425d1b50f8b0\",\"signed_statement\":\"none\"},{\"attempt_id\":\"run-7\",\"attestation\":{\"attested_by\":\"other_person\",\"attesting_role_id\":\"role-beta\",\"signed\":true},\"carries_target_data\":false,\"file\":null,\"name\":\"trace\",\"role\":\"evidence\",\"sha256\":\"eafe895eb8119e6e5d06463590b2ef81b3651c157d5c8e18f1889186c7fd0ac0\",\"signed_statement\":\"verified\"},{\"attempt_id\":null,\"attestation\":null,\"carries_target_data\":false,\"file\":\"approval.txt\",\"name\":\"approval\",\"role\":\"approval\",\"sha256\":\"ef747594b8f32a388932557cde968f033c4d72010f357a5a9266339d32459aba\",\"signed_statement\":\"none\"},{\"attempt_id\":null,\"attestation\":null,\"carries_target_data\":false,\"file\":\"envelope.txt\",\"name\":\"envelope\",\"role\":\"envelope\",\"sha256\":\"7d0f36bfa3bceec1c957471a2e0eef97e2b1361211abd22c9a2bd041221dbe80\",\"signed_statement\":\"none\"},{\"attempt_id\":\"run-7\",\"attestation\":null,\"carries_target_data\":false,\"file\":\"counts.csv\",\"name\":\"counts\",\"role\":\"counts\",\"sha256\":\"c8a3fe8e7a619c17211bfeb2fece49cdee1dc2cbc9a81c5b5afeedb71272c667\",\"signed_statement\":\"none\"},{\"attempt_id\":null,\"attestation\":{\"attested_by\":\"other_person\",\"attesting_role_id\":\"role-gamma\",\"signed\":true},\"carries_target_data\":false,\"file\":null,\"name\":\"scorer\",\"role\":\"scorer\",\"sha256\":\"c528cab03ad47ed5fceb01fd4f4557f12d8f2bcb2aa9f6e78087380aab8fde5f\",\"signed_statement\":\"none\"}],\"attempt_id\":\"run-7\",\"cohort\":{\"candidate_abstained\":2,\"enrolled\":13,\"excluded_by_protocol\":1,\"missing_acquisition\":1,\"observed\":12,\"paired\":9,\"record_sha256\":\"c8a3fe8e7a619c17211bfeb2fece49cdee1dc2cbc9a81c5b5afeedb71272c667\",\"scored_zero\":3,\"without_reason\":0},\"dispositions\":[],\"envelope\":{\"older_anchor\":null,\"sha256\":\"7d0f36bfa3bceec1c957471a2e0eef97e2b1361211abd22c9a2bd041221dbe80\",\"state\":\"verified\"},\"frozen_scorer_sha256\":\"c528cab03ad47ed5fceb01fd4f4557f12d8f2bcb2aa9f6e78087380aab8fde5f\",\"grants\":[\"grant-scores.json\",\"grant-trace.json\"],\"procedure\":{\"anchor_tier\":\"external_independent\",\"chronology_order\":\"resolved\",\"custodian\":\"distinct_vendor\",\"evaluator\":\"distinct_vendor\",\"openings\":{\"missing\":0,\"opened_before_registration\":0,\"sealed_until_after_registration\":9},\"reference\":\"physical\"},\"repairs\":null,\"replay\":null,\"requested_use\":{\"audience\":\"internal\",\"derivative_scope\":\"summary\",\"permitted_use\":\"evaluation\",\"purpose\":\"forecast review\"},\"schema_id\":\"probantia_admission.submission.v1\",\"scorer_sha256\":\"c528cab03ad47ed5fceb01fd4f4557f12d8f2bcb2aa9f6e78087380aab8fde5f\",\"subject\":\"judged.json\",\"submitted_as\":\"original\"}"
+      },
+      "name": "receipt-admitted",
+      "report": {
+        "admission_status": "admitted",
+        "decided_utc": "2026-12-27T09:00:00Z",
+        "ground": null,
+        "status": "stored"
+      }
+    },
+    {
+      "argv": [
+        "probantia-admission",
+        "receipt",
+        "write",
+        "submission.json",
+        "2026-12-27T09:00:00Z",
+        "policy.txt",
+        ".",
+        "role-ad1",
+        "0000000000000000000000000000000000000000"
+      ],
+      "exit": 5,
+      "files": {
+        "approval.txt": "Approved for the forecast review.\n",
+        "counts.csv": "enrolled,observed,paired\n13,12,9\n",
+        "envelope.txt": "A signed envelope.\n",
+        "grant-scores.json": "{\"artifact_identity\":{\"author_role_id\":\"role-au1\",\"producer_commit_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.2.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"rights_grant\",\"payload\":{\"approving_reference\":\"ef747594b8f32a388932557cde968f033c4d72010f357a5a9266339d32459aba\",\"artifact_sha256\":\"663d0b34cd57d8c692f790523a381a8ad4c99c6db07f5a05261c425d1b50f8b0\",\"audience\":\"internal\",\"derivative_scope\":\"summary\",\"permitted_use\":\"evaluation\",\"purpose\":\"forecast review\"}}",
+        "grant-trace.json": "{\"artifact_identity\":{\"author_role_id\":\"role-au1\",\"producer_commit_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.2.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"rights_grant\",\"payload\":{\"approving_reference\":\"ef747594b8f32a388932557cde968f033c4d72010f357a5a9266339d32459aba\",\"artifact_sha256\":\"eafe895eb8119e6e5d06463590b2ef81b3651c157d5c8e18f1889186c7fd0ac0\",\"audience\":\"internal\",\"derivative_scope\":\"summary\",\"permitted_use\":\"evaluation\",\"purpose\":\"forecast review\"}}",
+        "judged.json": "{\"artifact_identity\":{\"author_role_id\":\"role-au1\",\"producer_commit_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.2.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"attempt_ref\",\"payload\":{\"ancestry\":[{\"parent_owner\":\"alpha-domain\",\"parent_sha256\":\"212147b97a29186d5a7987603cbeb55e83c8b895828fa512aae786c9a41c9d33\",\"role\":\"calibration\"},{\"parent_owner\":\"beta-domain\",\"parent_sha256\":\"0604209f3e77679a0cf41bf35ce6371ef4d1e56f487d30e974a694de0803e9bb\",\"role\":\"test\"}],\"attempt_id\":\"run-7\",\"independence_key\":\"6e6bcedb747bff33352970321e2c3258c0a4bb5eeb504c4948ea2f9f20a7cc06\",\"independence_state\":null,\"record\":{\"canonical_sha256\":\"921796331afca745313c02e336c64dea6d7fdf6cbc51c9754fa0c8560c7defae\",\"full_byte_sha256\":\"eafe895eb8119e6e5d06463590b2ef81b3651c157d5c8e18f1889186c7fd0ac0\",\"owner\":\"alpha-domain\",\"schema_id\":\"alpha.outcome-record.v2\"},\"terminal_state\":\"completed\"}}",
+        "policy.txt": "The policy of the tests.\n",
+        "scores.csv": "target,score\n1,0.5\n",
+        "submission.json": "{\"artifacts\":[{\"attempt_id\":\"run-7\",\"attestation\":null,\"carries_target_data\":false,\"file\":\"scores.csv\",\"name\":\"scores\",\"role\":\"evidence\",\"sha256\":\"663d0b34cd57d8c692f790523a381a8ad4c99c6db07f5a05261c425d1b50f8b0\",\"signed_statement\":\"none\"},{\"attempt_id\":\"run-7\",\"attestation\":{\"attested_by\":\"other_person\",\"attesting_role_id\":\"role-beta\",\"signed\":true},\"carries_target_data\":false,\"file\":null,\"name\":\"trace\",\"role\":\"evidence\",\"sha256\":\"eafe895eb8119e6e5d06463590b2ef81b3651c157d5c8e18f1889186c7fd0ac0\",\"signed_statement\":\"verified\"},{\"attempt_id\":null,\"attestation\":null,\"carries_target_data\":false,\"file\":\"approval.txt\",\"name\":\"approval\",\"role\":\"approval\",\"sha256\":\"ef747594b8f32a388932557cde968f033c4d72010f357a5a9266339d32459aba\",\"signed_statement\":\"none\"},{\"attempt_id\":null,\"attestation\":null,\"carries_target_data\":false,\"file\":\"envelope.txt\",\"name\":\"envelope\",\"role\":\"envelope\",\"sha256\":\"7d0f36bfa3bceec1c957471a2e0eef97e2b1361211abd22c9a2bd041221dbe80\",\"signed_statement\":\"none\"},{\"attempt_id\":\"run-7\",\"attestation\":null,\"carries_target_data\":false,\"file\":\"counts.csv\",\"name\":\"counts\",\"role\":\"counts\",\"sha256\":\"c8a3fe8e7a619c17211bfeb2fece49cdee1dc2cbc9a81c5b5afeedb71272c667\",\"signed_statement\":\"none\"},{\"attempt_id\":null,\"attestation\":{\"attested_by\":\"other_person\",\"attesting_role_id\":\"role-gamma\",\"signed\":true},\"carries_target_data\":false,\"file\":null,\"name\":\"scorer\",\"role\":\"scorer\",\"sha256\":\"c528cab03ad47ed5fceb01fd4f4557f12d8f2bcb2aa9f6e78087380aab8fde5f\",\"signed_statement\":\"none\"}],\"attempt_id\":\"run-7\",\"cohort\":{\"candidate_abstained\":2,\"enrolled\":13,\"excluded_by_protocol\":1,\"missing_acquisition\":1,\"observed\":12,\"paired\":9,\"record_sha256\":\"c8a3fe8e7a619c17211bfeb2fece49cdee1dc2cbc9a81c5b5afeedb71272c667\",\"scored_zero\":3,\"without_reason\":0},\"dispositions\":[],\"envelope\":{\"older_anchor\":null,\"sha256\":\"7d0f36bfa3bceec1c957471a2e0eef97e2b1361211abd22c9a2bd041221dbe80\",\"state\":\"verified\"},\"frozen_scorer_sha256\":\"c528cab03ad47ed5fceb01fd4f4557f12d8f2bcb2aa9f6e78087380aab8fde5f\",\"grants\":[\"grant-scores.json\"],\"procedure\":{\"anchor_tier\":\"external_independent\",\"chronology_order\":\"resolved\",\"custodian\":\"distinct_vendor\",\"evaluator\":\"distinct_vendor\",\"openings\":{\"missing\":0,\"opened_before_registration\":0,\"sealed_until_after_registration\":9},\"reference\":\"physical\"},\"repairs\":null,\"replay\":null,\"requested_use\":{\"audience\":\"internal\",\"derivative_scope\":\"summary\",\"permitted_use\":\"evaluation\",\"purpose\":\"forecast review\"},\"schema_id\":\"probantia_admission.submission.v1\",\"scorer_sha256\":\"c528cab03ad47ed5fceb01fd4f4557f12d8f2bcb2aa9f6e78087380aab8fde5f\",\"subject\":\"judged.json\",\"submitted_as\":\"original\"}"
+      },
+      "name": "receipt-refused",
+      "report": {
+        "admission_status": "refused",
+        "decided_utc": "2026-12-27T09:00:00Z",
+        "ground": "use_not_covered_by_rights",
+        "status": "stored"
+      }
+    },
+    {
+      "argv": [
+        "probantia-admission",
+        "receipt",
+        "write",
+        "submission.json",
+        "2026-12-27T09:00:00Z",
+        "policy.txt",
+        ".",
+        "role-ad1",
+        "main"
+      ],
+      "exit": 4,
+      "files": {},
+      "name": "receipt-of-no-commit",
+      "report": {
+        "code": "invalid_arguments",
+        "status": "invalid_invocation"
+      }
+    },
+    {
+      "argv": [
+        "probantia-admission",
+        "receipt",
+        "verify",
+        "receipt.json",
+        "submission.json",
+        "policy.txt"
+      ],
+      "exit": 3,
+      "files": {
+        "policy.txt": "x\n"
+      },
+      "name": "receipt-missing",
+      "report": {
+        "code": "file_unavailable",
+        "file": "RECEIPT",
+        "status": "unavailable"
       }
     },
     {

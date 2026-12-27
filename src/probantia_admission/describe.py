@@ -38,12 +38,14 @@ CONCEPT_DOI = "10.5281/zenodo.24905848"
 #: The implemented capabilities and the schemas they own; a descriptor that names others is refused.
 CAPABILITIES = (
     "admission-gates",
+    "admission-receipt",
     "claim-ceiling",
     "loop-outcome",
     "record-identity",
     "submission",
 )
 QUALIFIED_SCHEMA_IDS = (
+    "probantia_admission.admission_receipt.v1",
     "probantia_admission.loop_outcome.v1",
     "probantia_admission.record_identity.v1",
     "probantia_admission.submission.v1",
@@ -52,7 +54,8 @@ MATURITY = "computational_prototype"
 MAX_DESCRIPTOR_BYTES = 65_536
 STATEMENT = (
     "Prototype: this package reads, identifies and stores records, decides on a submission by ten "
-    "gates and computes its claim ceiling. It writes no admission receipt and makes no claim."
+    "gates, computes its claim ceiling and keeps the decision as a receipt. It checks no signature "
+    "and makes no claim."
 )
 _USAGE = (
     "usage: probantia-admission describe\n"
@@ -113,7 +116,7 @@ def describe(data: bytes) -> dict[str, object]:
     >>> from importlib import resources
     >>> packaged = resources.files("probantia_admission").joinpath("descriptor.json").read_bytes()
     >>> describe(packaged)["capabilities"]
-    ['admission-gates', 'claim-ceiling', 'loop-outcome', 'record-identity', 'submission']
+    ['admission-gates', 'admission-receipt', 'claim-ceiling', 'loop-outcome', 'record-identity', 'submission']
     >>> describe(b"[]")
     Traceback (most recent call last):
     ...

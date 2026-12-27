@@ -10,7 +10,7 @@ PROBANTIA-ADMISSION — submission tutorial
 
 # Decide on a submission
 
-This page takes a few minutes. It puts a result, its approval, its grant and the record of its evaluation into one folder, states a submission, is refused, repairs the submission and gets a claim ceiling. The checks run every example on this page and compare its output.
+This page takes a few minutes. It puts a result, its approval, its grant and the record of its evaluation into one folder, states a submission, is refused, keeps the refusal, repairs the submission and gets a receipt with a claim ceiling. The checks run every example on this page and compare its output.
 
 ## Put the evidence into a folder
 
@@ -174,6 +174,33 @@ use_not_covered_by_rights ['scores', 'approval']
 
 The grant exists, but the submission does not list it. Nothing permits the use of the scores, and the approval belongs to nothing.
 
+## Keep the refusal
+
+`submission decide` only prints. `receipt write` decides in the same way and keeps the decision in a folder of receipts. It also takes the trust policy, the role that decides and the commit of the program.
+
+```pycon
+>>> _ = put("policy.txt", b"The project owner approves each use.\n")
+>>> store = place / "receipts"
+>>> store.mkdir()
+>>> def keep(document):
+...     path = place / "submission.json"
+...     _ = path.write_text(json.dumps(document), encoding="utf-8")
+...     printed = io.StringIO()
+...     policy, role, commit = str(place / "policy.txt"), "role-ad1", "0" * 40
+...     what = [str(path), "2026-12-27T09:00:00Z", policy, str(store), role, commit]
+...     code = main(["receipt", "write", *what], output=printed)
+...     return code, json.loads(printed.getvalue())
+>>> code, refused = keep(submission)
+>>> code, refused["status"], refused["ground"]
+(5, 'stored', 'use_not_covered_by_rights')
+>>> code, again = keep(submission)
+>>> again["status"], again["receipt_sha256"] == refused["receipt_sha256"]
+('found', True)
+
+```
+
+The second delivery found the first receipt and changed nothing.
+
 ## State it completely
 
 ```pycon
@@ -185,7 +212,45 @@ The grant exists, but the submission does not list it. Nothing permits the use o
 
 ```
 
-The ceiling is the strongest claim that this procedure can support. It says nothing about the scores. `repairs` stays null: it is for a refusal that has a receipt, and the command only prints a report.
+The ceiling is the strongest claim that this procedure can support. It says nothing about the scores.
+
+## Keep the repair beside the refusal
+
+The refusal has a receipt, so the complete submission can name it, with what was refused and the edge between the two. They lie in the folder of the submission like every other file.
+
+```pycon
+>>> import shutil
+>>> before = store / refused["context_sha256"]
+>>> _ = shutil.copy(f"{before}.receipt.json", place / "refusal.json")
+>>> _ = shutil.copy(f"{before}.judges.json", place / "refuses.json")
+>>> files = {"refusal": "refusal.json", "refused": "evaluation.json", "refuses": "refuses.json"}
+>>> code, admitted = keep({**submission, "grants": ["grant.json"], "repairs": files})
+>>> code, admitted["status"], admitted["admission_status"]
+(0, 'stored', 'admitted')
+>>> for name in sorted(path.name for path in store.glob(admitted["context_sha256"] + "*")):
+...     print(name.partition(".")[2])
+judges.json
+receipt.json
+receipt.json.sha256
+receipt.md
+repairs.json
+
+```
+
+Both receipts stay. Whoever has the files can decide again and compare the receipt with the result:
+
+```pycon
+>>> def verify():
+...     receipt = store / (admitted["context_sha256"] + ".receipt.json")
+...     printed = io.StringIO()
+...     what = [str(receipt), str(place / "submission.json"), str(place / "policy.txt")]
+...     code = main(["receipt", "verify", *what], output=printed)
+...     return code, json.loads(printed.getvalue())
+>>> code, report = verify()
+>>> code, report["status"]
+(0, 'verified')
+
+```
 
 ## See a changed result
 
@@ -196,8 +261,18 @@ The digest is computed from the file in every decision. A result that was change
 >>> code, report = decide({**submission, "grants": ["grant.json"]})
 >>> code, report["refusals"][0]["ground"]
 (5, 'custody_digest_mismatch')
+
+```
+
+The receipt of the admission no longer fits the files either:
+
+```pycon
+>>> _ = keep({**submission, "grants": ["grant.json"], "repairs": files})
+>>> code, report = verify()
+>>> code, report["code"]
+(2, 'receipt_mismatch')
 >>> folder.cleanup()
 
 ```
 
-The [gates reference](../api/gates.md) lists every ground, every member of the document and the facts that are taken as stated.
+The [receipts reference](../api/receipts.md) says what a receipt holds and what stands beside it. The [gates reference](../api/gates.md) lists every ground, every member of the document and the facts that are taken as stated.

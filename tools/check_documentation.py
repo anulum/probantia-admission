@@ -541,8 +541,8 @@ def validate_documentation(root: Path) -> DocumentationReport:
             )
         )
     required_text = {
-        "README.md": "It writes no admission receipt and does not replay anything, and it takes the state of custody, the replay and the independence of people as a submission states them.",
-        "docs/index.md": "It writes no admission receipt and does not replay anything, and it takes the state of custody, the replay and the independence of people as a submission states them.",
+        "README.md": "It does not replay anything and checks no signature, and it takes the state of custody, the replay and the independence of people as a submission states them.",
+        "docs/index.md": "It does not replay anything and checks no signature, and it takes the state of custody, the replay and the independence of people as a submission states them.",
     }
     for name, text in required_text.items():
         if name in documents and text not in documents[name].visible_text:

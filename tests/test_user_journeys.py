@@ -32,8 +32,8 @@ from urllib.request import urlopen
 import pytest
 
 from project_environment import environment_executable
-from record_documents import edge, node
-from submission_documents import FILES, SOUND
+from record_documents import edge, encode, node
+from submission_documents import FILES, REPAIRS, SOUND, grant, of_bytes, stated, write
 
 ROOT = Path(__file__).resolve().parents[1]
 ENVIRONMENT = ROOT / environment_executable("python").parents[1]
@@ -225,6 +225,58 @@ def test_a_submitter_is_refused_repairs_the_submission_and_is_admitted(
     scores.write_bytes(scores.read_bytes().replace(b"0.5", b"0.9"))
     assert decided(5)["refusals"][0]["ground"] == "custody_digest_mismatch"
     assert decided(5)["submission_sha256"] == admitted["submission_sha256"]
+
+
+def test_a_submitter_keeps_the_refusal_and_its_repair(
+    installed: tuple[Path, dict[str, str], str], tmp_path: Path
+) -> None:
+    """Refuse, repair, admit and deliver the refused submission again, each in a program of its own."""
+    _, variables, _ = installed
+    variables = {**variables, "COMMIT": "a" * 40}
+    [line] = _printed_commands("README.md", "Receipts")
+    verdict = b'{"verdict":"supported"}'
+    artefact = {**SOUND["artifacts"][0], "name": "verdict", "sha256": of_bytes(verdict)}
+    whole: dict[str, Any] = {
+        "artifacts": [*SOUND["artifacts"], {**artefact, "file": "verdict.json"}],
+        "grants": [*SOUND["grants"], "grant-verdict.json"],
+    }
+    files = {
+        "verdict__json": verdict,
+        "grant-verdict__json": encode(grant(of_bytes(verdict))),
+        "policy__txt": b"The project owner approves each use.\n",
+    }
+    store = tmp_path / "store"
+    store.mkdir()
+
+    def delivered(expected: int, **changes: Any) -> tuple[dict[str, Any], dict[str, Any]]:
+        write(tmp_path, stated(**{**whole, **changes}), **files)
+        report = json.loads(
+            _run(["/bin/bash", "-c", line], tmp_path, variables, expected=expected).stdout
+        )
+        receipt = store / f"{report['context_sha256']}.receipt.json"
+        assert of_bytes(receipt.read_bytes()) == report["receipt_sha256"]
+        return report, json.loads(receipt.read_bytes())["payload"]
+
+    refused, refusal = delivered(5, grants=SOUND["grants"])
+    before = store / refused["context_sha256"]
+    shutil.copy(f"{before}.receipt.json", tmp_path / REPAIRS["refusal"])
+    shutil.copy(f"{before}.judges.json", tmp_path / REPAIRS["refuses"])
+    shutil.copy(tmp_path / "judged.json", tmp_path / REPAIRS["refused"])
+    admitted, admission = delivered(0, repairs=REPAIRS)
+    assert admitted["receipt_sha256"] != refused["receipt_sha256"]
+    for receipt in (refusal, admission):
+        assert of_bytes(verdict) in receipt["verified_digests"]
+    kept = {path.name: path.read_bytes() for path in store.iterdir()}
+    again, _ = delivered(5, grants=SOUND["grants"])
+    assert again == {**refused, "status": "found"}
+    assert {path.name: path.read_bytes() for path in store.iterdir()} == kept
+    assert len([*store.glob("*.receipt.json")]) == 2
+    [edge] = store.glob("*.repairs.json")
+    ends = [f"store/{one['context_sha256']}.receipt.json" for one in (admitted, refused)]
+    command = ["probantia-admission", "record", "verify-edge", f"store/{edge.name}", *ends]
+    _run(["/usr/bin/env", *command], tmp_path, variables)
+    for sidecar in store.glob("*.sha256"):
+        _run(["/usr/bin/sha256sum", "--check", sidecar.name], store, variables)
 
 
 def test_a_reviewer_gets_the_ceiling_that_the_readme_prints(

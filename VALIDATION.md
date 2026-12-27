@@ -14,8 +14,8 @@ This checkout's repository foundation is under qualification. Another repository
 
 **Not qualified here:**
 
-- any schema of a receipt, ceiling, adapter or golden-vector package;
-- any receipt, or the decision on an actual study.
+- any schema of a ceiling, adapter or golden-vector package;
+- the decision on an actual study.
 
 ## Maintained scope
 
@@ -91,6 +91,23 @@ The fourth implemented capability reads a submission from files, `probantia-admi
 - evidence of any length is read piece by piece, and a report that cannot be written never looks like an admission.
 
 **Limits.** A withdrawal that a submission does not list is not seen. The records of the tests are invented.
+
+## Admission receipt
+
+The sixth implemented capability keeps a decision, `probantia-admission receipt write` and `probantia-admission receipt verify`.
+
+**What its tests establish** (`tests/test_receipts.py`, `tests/test_receipt_schema.py`):
+
+- the same submission in the same circumstances finds the first receipt, for another role, another commit and a later time; a withdrawal in effect, another policy, a grant less and other bytes of any file each give a receipt of their own;
+- every digest that a sound submission cites, in any role, stands in the receipt as computed here or as attested;
+- a judged record of another attempt and a signed statement that does not hold are refused with a receipt;
+- eight programs that deliver at the same moment share one receipt;
+- a program that is killed, at thirty moments, leaves only whole files, and the next delivery ends with all four;
+- a receipt or companion that was altered is reported, by a second delivery and by `receipt verify`, and nothing in the store changes;
+- a refusal stays when its repair is admitted, and the edge between them holds;
+- a stored receipt fits the shipped JSON Schema, whose receipt part is that of the record schema.
+
+**Limits.** That a file survives a crash of the system is not shown by a test. The role, the commit and what an attestation says are taken as stated, and no signature is checked.
 
 ## Loop outcome
 

@@ -12,7 +12,6 @@ from __future__ import annotations
 import errno
 import hashlib
 import os
-import secrets
 import stat
 from io import BufferedReader
 from pathlib import Path
@@ -74,15 +73,15 @@ def file_sha256(path: Path) -> str:
 def write_record_file(path: Path, data: bytes) -> None:
     """Store the bytes under a new name, whole or not at all.
 
-    The bytes are written and synchronised under a hidden name in the same folder. A hard link
-    then gives them the asked name, which fails when that name exists, and the hidden name goes.
-    The folder is synchronised last. A crash between the two last steps leaves the hidden name
-    beside the record, and the reader refuses the record until the hidden name is removed.
+    The bytes are written and synchronised in a file that has no name yet. A link then gives it the
+    asked name, which fails when that name exists. The file has one name from its first moment, and
+    whatever stops the program before leaves nothing. The folder is synchronised last, also when
+    the name is taken, so that the file under it outlives a crash.
 
     Parameters
     ----------
     path : Path
-        The new file. Its folder must exist and its file system must know hard links.
+        The new file. Its folder must exist, on a file system that can hold a file without a name.
     data : bytes
         The bytes to store.
 
@@ -93,20 +92,18 @@ def write_record_file(path: Path, data: bytes) -> None:
     """
     folder = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
     try:
-        hidden = f".record-{secrets.token_hex(16)}"
-        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC
-        descriptor = os.open(hidden, flags, 0o666, dir_fd=folder)
-        try:
-            with os.fdopen(descriptor, "wb") as handle:
-                handle.write(data)
-                handle.flush()
-                os.fsync(handle.fileno())
-            os.link(hidden, path.name, src_dir_fd=folder, dst_dir_fd=folder)
-        except FileExistsError:
-            raise RecordError("record_exists", "the path exists already") from None
-        finally:
-            os.unlink(hidden, dir_fd=folder)
-        os.fsync(folder)
+        unnamed = os.O_WRONLY | os.O_TMPFILE | os.O_CLOEXEC
+        with os.fdopen(os.open(".", unnamed, 0o666, dir_fd=folder), "wb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+            source = f"/proc/self/fd/{handle.fileno()}"
+            try:
+                os.link(source, path.name, dst_dir_fd=folder, follow_symlinks=True)
+            except FileExistsError:
+                raise RecordError("record_exists", "the path exists already") from None
+            finally:
+                os.fsync(folder)
     finally:
         os.close(folder)
 

@@ -11,8 +11,10 @@ Every row is one operation with one implementation on one fixed document. The tw
 the strict reader also refuses duplicate names, fractions, unpaired surrogates and deep nesting, and the canonical writer orders
 names by UTF-16 code unit. The record functions also hold every field to the rules of its kind, where the standard library
 only sorts the members and takes the digest. A decision reads a submission with every file it names and asks the ten
-gates, where the standard library only reads the same files and takes their digests. The pair shows what those checks
-cost; it is no comparison of products.
+gates, where the standard library only reads the same files and takes their digests. A repeated delivery finds the receipt
+of the first one, decides twice and compares every file of the store, where the standard library only reads the files of
+both folders. The pair shows what those checks cost; it is no comparison of products. The first delivery is not timed,
+because it waits for the disk.
 
 The report records the command, the processors the process may use, the load, the frequency governor, the hardware and the
 versions. It states ``isolated: false``: neither a hosted runner nor a shared workstation keeps other work away. A
@@ -39,7 +41,8 @@ from command_runner import ChildUnavailableError, run_child
 from probantia_admission import __version__
 from probantia_admission._strict_json import JsonValue, canonical_bytes, parse_strict
 from probantia_admission.gates import decide
-from probantia_admission.record import SCHEMA_ID, project_record
+from probantia_admission.receipts import admit
+from probantia_admission.record import SCHEMA_ID, ArtifactIdentity, project_record
 from probantia_admission.submission import load_submission
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +54,8 @@ EVIDENCE = (1, 4, 16)
 MAX_BYTES = 1 << 20
 #: The time of every decision.
 DECIDED_AT = "2026-12-27T09:00:00Z"
+#: Who decides in a timed delivery.
+ADMITTER = ArtifactIdentity("json-timing", "1.0.0", "0" * 40, "role-ad1")
 CPU_INFORMATION = Path("/proc/cpuinfo")
 GOVERNOR = Path("/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor")
 
@@ -62,11 +67,12 @@ class Operation:
     Parameters
     ----------
     name : str
-        What the call does: ``read``, ``write``, ``identify`` or ``decide``.
+        What the call does: ``read``, ``write``, ``identify``, ``decide`` or ``find``.
     implementation : str
         ``package`` or ``standard library``.
     document_bytes : int
-        The size of the document in its canonical form; for ``decide`` with every file it names.
+        The size of the document in its canonical form; for ``decide`` with every file it names, and
+        for ``find`` also with the policy and every file of the store.
     call : collections.abc.Callable
         The call without arguments; its result is discarded.
     """
@@ -326,7 +332,28 @@ def operations(folder: Path) -> list[Operation]:
             files = (path.parent / one["file"] for one in stated["artifacts"])
             return {hashlib.sha256(file.read_bytes()).hexdigest() for file in files}
 
+        store, policy = folder / f"store-{evidence}", folder / "policy.txt"
+        store.mkdir()
+        policy.write_bytes(b"The policy of the timing.\n")
+        first = admit(path, DECIDED_AT, policy, store, ADMITTER)
+
+        def find(path: Path = path, store: Path = store, policy: Path = policy) -> object:
+            return admit(path, DECIDED_AT, policy, store, ADMITTER).receipt_sha256
+
+        def find_standard(
+            path: Path = path,
+            store: Path = store,
+            policy: Path = policy,
+            name: str = f"{first.context_sha256}.receipt.json",
+        ) -> object:
+            digests = {
+                file.name: hashlib.sha256(file.read_bytes()).hexdigest()
+                for file in (policy, *path.parent.iterdir(), *store.iterdir())
+            }
+            return digests[name]
+
         read_bytes = sum(file.stat().st_size for file in place.iterdir())
+        kept_bytes = read_bytes + sum(file.stat().st_size for file in (policy, *store.iterdir()))
         rows += [
             Operation("read", "package", len(data), read),
             Operation("read", "standard library", len(data), read_standard),
@@ -336,6 +363,8 @@ def operations(folder: Path) -> list[Operation]:
             Operation("identify", "standard library", len(member_bytes), identify_standard),
             Operation("decide", "package", read_bytes, judge),
             Operation("decide", "standard library", read_bytes, digest_standard),
+            Operation("find", "package", kept_bytes, find),
+            Operation("find", "standard library", kept_bytes, find_standard),
         ]
     return rows
 
@@ -532,7 +561,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         with 3 for a report that cannot be written.
     """
     parser = argparse.ArgumentParser(
-        description="Time the strict JSON, record and submission functions."
+        description="Time the strict JSON, record, submission and receipt functions."
     )
     parser.add_argument("--output", type=Path, required=True, help="the report to write")
     parser.add_argument("--warm-up", type=int, default=50, help="calls not kept per round")

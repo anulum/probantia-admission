@@ -36,15 +36,14 @@ Probantia Admission is being built to decide, deterministically, whether a piece
 
 Probantia Admission is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-**What this checkout holds:** the record model, the ten admission gates and the claim-ceiling calculus, in the package `probantia-admission`, with the repository's validation tooling and documentation. Full foundation qualification is in progress.
+**What this checkout holds:** the record model, the ten admission gates, the claim-ceiling calculus and the writer of receipts, in the package `probantia-admission`, with the repository's validation tooling and documentation. Full foundation qualification is in progress.
 
-The command `probantia-admission submission decide` decides on a submission. It writes no admission receipt and does not replay anything, and it takes the state of custody, the replay and the independence of people as a submission states them.
+The command `probantia-admission submission decide` decides on a submission, and `probantia-admission receipt write` also keeps the decision as a receipt. It does not replay anything and checks no signature, and it takes the state of custody, the replay and the independence of people as a submission states them.
 
 **What does not exist yet:**
 
-- a receipt writer;
 - an adapter protocol;
-- the schemas of the admission receipt, the claim ceiling, the adapter protocol and the golden vector package;
+- the schemas of the claim ceiling, the adapter protocol and the golden vector package;
 - a decision on the evidence of any actual study.
 
 ## Boundary
@@ -76,7 +75,7 @@ The command `probantia-admission submission decide` decides on a submission. It 
 **Explicit non-claims and operating boundaries:**
 
 - Admission computes no scientific value and no domain verdict, and it returns the domain's verdict unchanged.
-- A ceiling is computed at admission and never asserted. Until a receipt writer exists, a receipt record only carries the ceiling that its author wrote.
+- A ceiling is computed at admission and never asserted. A receipt record that another program made carries the ceiling that its author wrote, until `receipt verify` has computed it again.
 - A refusal is a first-class record, never an error to be retried away.
 - A source digest that was only registered is an attestation; it does not promote a value.
 
@@ -89,7 +88,7 @@ Repository controls inspect:
 - native documentation and repository inventory;
 - preflight orchestration.
 
-Metadata declares computational-prototype maturity with five implemented capabilities, the record model, the submission, the admission gates, the claim ceiling and the loop outcome, and an empty claim inventory.
+Metadata declares computational-prototype maturity with six implemented capabilities, the record model, the submission, the admission gates, the claim ceiling, the receipts and the loop outcome, and an empty claim inventory.
 
 ## Records
 
@@ -112,6 +111,18 @@ probantia-admission submission decide submission.json 2026-12-27T09:00:00Z
 The report states the ground of every gate that refuses with the artefacts it is about, or the ceiling of the admitted submission. The digests that were computed and agree stand apart from those that somebody only attests. The command exits with 0 when the submission is admitted and with 5 when a gate refuses.
 
 `probantia-admission outcome check` looks at what a loop reports back to a domain: the domain's verdict must be unchanged, only the owner of a model accepts or rejects an update of it, and a refusal states one of the ten grounds. See the [submission tutorial](docs/tutorials/decide-on-a-submission.md), the [gates reference](docs/api/gates.md) and [Validation](VALIDATION.md#admission-gates).
+
+## Receipts
+
+`receipt write` decides like `submission decide` and keeps the decision in a folder, here `store`:
+
+```text
+probantia-admission receipt write submission.json 2026-12-27T09:00:00Z policy.txt store role-ad1 "$COMMIT"
+```
+
+`role-ad1` is the role that decides, and `COMMIT` holds the commit of the installed program.
+
+The receipt is a record in the one form, with a digest file for `sha256sum`, an edge to what was judged and a page for people. The same submission in the same circumstances has one receipt: a second delivery, also one at the same moment, finds the first and changes nothing. A refusal stays when its repair is admitted, and an edge joins the two. `receipt verify` decides again from the files and compares everything. See the [submission tutorial](docs/tutorials/decide-on-a-submission.md#keep-the-refusal), the [receipts reference](docs/api/receipts.md) and [Validation](VALIDATION.md#admission-receipt).
 
 ## Claim ceilings
 
@@ -140,9 +151,9 @@ A ceiling is a bound on procedure and never a result. See the [ceiling reference
 
 ## Intended evidence
 
-Every receipt will be canonical JSON with a digest sidecar, will name its trust policy and gate order, and will keep the domain verdict, the refusal and any repair as separate records. A submission after a refusal can name the receipt of that refusal, so that the two stay linked.
+A receipt is canonical JSON with a digest file beside it and names its trust policy by digest. The domain's verdict, the refusal and any repair are separate records.
 
-The schemas `probantia_admission.record_identity.v1`, `probantia_admission.submission.v1` and `probantia_admission.loop_outcome.v1` are implemented as prototypes. None of the other four planned record schemas is registered or qualified here.
+The schemas `probantia_admission.record_identity.v1`, `probantia_admission.submission.v1`, `probantia_admission.loop_outcome.v1` and `probantia_admission.admission_receipt.v1` are implemented as prototypes. None of the other three planned record schemas is registered or qualified here.
 
 ## Documentation and support
 

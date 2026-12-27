@@ -63,18 +63,10 @@ from submission_documents import (
     grant,
     of_bytes,
     stated,
+    write,
 )
 
 AT = "2026-12-27T09:00:00Z"
-
-
-def write(folder: Path, document: object, **files: bytes) -> Path:
-    """Store a submission with the usual files and the named ones; return its path."""
-    for name, data in {**FILES, **files}.items():
-        (folder / name.replace("__", ".")).write_bytes(data)
-    path = folder / "submission.json"
-    path.write_bytes(encode(document))
-    return path
 
 
 def run(path: Path, at: str = AT) -> tuple[int, dict[str, Any]]:

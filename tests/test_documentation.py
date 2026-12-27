@@ -490,7 +490,7 @@ def test_a_changelog_of_another_form_is_refused(candidate: Path, change: str) ->
 def test_required_initial_nonclaim_cannot_silently_disappear(candidate: Path) -> None:
     """Refuse removal of the current explicit unsupported runtime boundary."""
     path = candidate / "README.md"
-    path.write_text(path.read_text().replace("It writes no admission receipt", "Changed boundary"))
+    path.write_text(path.read_text().replace("It does not replay anything", "Changed boundary"))
     assert "initial_nonclaim_missing" in _codes(candidate)[1]
 
 

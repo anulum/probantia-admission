@@ -37,6 +37,7 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
     assert report["evidence_maturity"] == "computational_prototype"
     assert report["capabilities"] == [
         "admission-gates",
+        "admission-receipt",
         "claim-ceiling",
         "loop-outcome",
         "record-identity",
@@ -44,6 +45,7 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
     ]
     assert report["claims"] == []
     assert report["qualified_owned_schema_ids"] == [
+        "probantia_admission.admission_receipt.v1",
         "probantia_admission.loop_outcome.v1",
         "probantia_admission.record_identity.v1",
         "probantia_admission.submission.v1",
@@ -58,7 +60,7 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
         "probantia_admission.golden_vector_package.v1",
     ]
     assert report["concept_doi"] == CONCEPT_DOI
-    assert "writes no admission receipt and makes no claim" in str(report["statement"])
+    assert "checks no signature and makes no claim" in str(report["statement"])
 
 
 @pytest.mark.parametrize(
