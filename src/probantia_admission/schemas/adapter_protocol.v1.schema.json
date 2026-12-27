@@ -1,0 +1,325 @@
+{
+  "$defs": {
+    "comparison": {
+      "additionalProperties": false,
+      "else": {
+        "properties": {
+          "deciding": {
+            "minItems": 1
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "result": {
+            "const": "agrees"
+          }
+        }
+      },
+      "properties": {
+        "deciding": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "document_kind": {
+          "const": "comparison"
+        },
+        "reported": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "result": {
+          "enum": [
+            "agrees",
+            "differs",
+            "undecided"
+          ]
+        },
+        "schema_id": {
+          "const": "probantia_admission.adapter_protocol.v1"
+        }
+      },
+      "required": [
+        "deciding",
+        "document_kind",
+        "reported",
+        "result",
+        "schema_id"
+      ],
+      "then": {
+        "properties": {
+          "deciding": {
+            "maxItems": 0
+          }
+        }
+      },
+      "type": "object"
+    },
+    "declaration": {
+      "additionalProperties": false,
+      "properties": {
+        "decided_by": {
+          "enum": [
+            "experiment",
+            "domain"
+          ]
+        },
+        "document_kind": {
+          "const": "declaration"
+        },
+        "freeze_sha256s": {
+          "items": {
+            "$ref": "#/$defs/digest"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "outcome_words": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "refusal_grounds": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "schema_id": {
+          "const": "probantia_admission.adapter_protocol.v1"
+        },
+        "scorer_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "units": {
+          "items": {
+            "$ref": "#/$defs/planned_unit"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "decided_by",
+        "document_kind",
+        "freeze_sha256s",
+        "name",
+        "outcome_words",
+        "refusal_grounds",
+        "schema_id",
+        "scorer_sha256",
+        "units"
+      ],
+      "type": "object"
+    },
+    "digest": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "inspection": {
+      "additionalProperties": false,
+      "else": {
+        "properties": {
+          "units": {
+            "maxItems": 0
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "ground": {
+            "type": "null"
+          }
+        }
+      },
+      "properties": {
+        "document_kind": {
+          "const": "inspection"
+        },
+        "ground": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema_id": {
+          "const": "probantia_admission.adapter_protocol.v1"
+        },
+        "units": {
+          "items": {
+            "$ref": "#/$defs/unit_state"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "document_kind",
+        "ground",
+        "schema_id",
+        "units"
+      ],
+      "then": {
+        "properties": {
+          "units": {
+            "minItems": 1
+          }
+        }
+      },
+      "type": "object"
+    },
+    "outcome": {
+      "additionalProperties": false,
+      "properties": {
+        "decided_by": {
+          "enum": [
+            "experiment",
+            "domain"
+          ]
+        },
+        "document_kind": {
+          "const": "outcome"
+        },
+        "schema_id": {
+          "const": "probantia_admission.adapter_protocol.v1"
+        },
+        "scored_zero": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "word": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "decided_by",
+        "document_kind",
+        "schema_id",
+        "scored_zero",
+        "word"
+      ],
+      "type": "object"
+    },
+    "planned_unit": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "parent": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "parent"
+      ],
+      "type": "object"
+    },
+    "text": {
+      "pattern": "[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u001c\\u001d\\u001e\\u001f\\u0020\\u0085\\u00a0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]",
+      "type": "string"
+    },
+    "unit_state": {
+      "additionalProperties": false,
+      "else": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "state": {
+            "const": "scored"
+          }
+        }
+      },
+      "properties": {
+        "reason": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": [
+            "scored",
+            "abstained",
+            "excluded",
+            "missing"
+          ]
+        },
+        "unit": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "reason",
+        "state",
+        "unit"
+      ],
+      "then": {
+        "properties": {
+          "reason": {
+            "type": "null"
+          }
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$id": "probantia_admission.adapter_protocol.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What an experiment says about itself, and its answers about bundles of files. Rules beyond this schema, enforced by probantia_admission.adapter: the document has at most 16777216 bytes and is strict JSON, in which a number has one form and a member one occurrence; a unit has one name in a declaration and one state in an inspection. Whether an answer keeps to the declaration, and whether it stays the same, shows only when the adapter runs.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/declaration"
+    },
+    {
+      "$ref": "#/$defs/inspection"
+    },
+    {
+      "$ref": "#/$defs/outcome"
+    },
+    {
+      "$ref": "#/$defs/comparison"
+    }
+  ]
+}

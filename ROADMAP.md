@@ -19,14 +19,14 @@ PROBANTIA-ADMISSION — repository foundation
 - native documentation;
 - dedicated validation tools.
 
-**Implemented:** the kinds, the identity and the edges of records, the first part of milestone 1; the gates of milestone 2 with the submission and the loop outcome; and the calculus of milestone 3. **Claims:** none.
+**Implemented:** the kinds, the identity and the edges of records, the first part of milestone 1; the gates and receipts of milestone 2 with the submission and the loop outcome; the calculus of milestone 3; and the interface of milestone 4 with its check. **Claims:** none.
 
 ## Capability milestones
 
 1. **The record model and canonical form,** with golden vectors for every kind and the observation basis. The golden vectors, the checks of a domain's references and those of the observation basis are still open.
-2. **The ordered gates and receipts,** with one positive and one refusal fixture for every gate. The gates decide on a submission; the receipt writer is still open.
+2. **The ordered gates and receipts,** with one positive and one refusal fixture for every gate. The gates decide on a submission, and the receipt writer keeps the decision.
 3. **The claim-ceiling calculus,** checked exhaustively over its input table. It is implemented and is part of the decision on a submission; its record schema comes with the receipt of milestone 2.
-4. **The experiment adapter protocol,** with its first adapter in Probantia Experiments.
+4. **The experiment adapter protocol,** with its first adapter in Probantia Experiments. The declaration, the three questions, their documents and the check of an adapter are implemented. The first adapter of an actual experiment is still open, and a later edition will let an experiment name its planted challenges.
 
 **Enrolled with every implementation change:**
 

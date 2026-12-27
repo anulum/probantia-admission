@@ -11,8 +11,9 @@
 :mod:`probantia_admission.gates` decides on it, :mod:`probantia_admission.ceiling` computes the
 strongest claim that its procedure can support, and :mod:`probantia_admission.receipts` keeps the
 decision as a receipt. :mod:`probantia_admission.record` reads, identifies and stores records,
-:mod:`probantia_admission.outcome` checks what a loop reports to a domain, and
-:mod:`probantia_admission.describe` prints the repository's declared state.
+:mod:`probantia_admission.outcome` checks what a loop reports to a domain,
+:mod:`probantia_admission.adapter` asks an experiment about its files and checks how it answers,
+and :mod:`probantia_admission.describe` prints the repository's declared state.
 """
 
 __all__ = ["__version__"]

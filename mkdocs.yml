@@ -30,10 +30,12 @@ nav:
   - Gates reference: api/gates.md
   - Receipts reference: api/receipts.md
   - Ceiling reference: api/ceiling.md
+  - Adapter reference: api/adapter.md
   - Describe reference: api/describe.md
   - Tutorial: tutorials/first-report.md
   - Record tutorial: tutorials/store-a-record.md
   - Submission tutorial: tutorials/decide-on-a-submission.md
+  - Adapter tutorial: tutorials/connect-an-experiment.md
   - Package description: package.md
   - Data and authority boundaries: THREAT_MODEL.md
   - Repository boundary: adr/0001-repository-boundary.md

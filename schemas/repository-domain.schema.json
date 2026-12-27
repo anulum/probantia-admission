@@ -138,6 +138,7 @@
     },
     "qualified_owned_schema_ids": {
       "const": [
+        "probantia_admission.adapter_protocol.v1",
         "probantia_admission.admission_receipt.v1",
         "probantia_admission.loop_outcome.v1",
         "probantia_admission.record_identity.v1",

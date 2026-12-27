@@ -36,14 +36,14 @@ Probantia Admission is being built to decide, deterministically, whether a piece
 
 Probantia Admission is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-**What this checkout holds:** the record model, the ten admission gates, the claim-ceiling calculus and the writer of receipts, in the package `probantia-admission`, with the repository's validation tooling and documentation. Full foundation qualification is in progress.
+**What this checkout holds:** the record model, the ten admission gates, the claim-ceiling calculus, the writer of receipts and the interface to an experiment, in the package `probantia-admission`, with the repository's validation tooling and documentation. Full foundation qualification is in progress.
 
 The command `probantia-admission submission decide` decides on a submission, and `probantia-admission receipt write` also keeps the decision as a receipt. It does not replay anything and checks no signature, and it takes the state of custody, the replay and the independence of people as a submission states them.
 
 **What does not exist yet:**
 
-- an adapter protocol;
-- the schemas of the claim ceiling, the adapter protocol and the golden vector package;
+- an adapter of an actual experiment;
+- the schemas of the claim ceiling and the golden vector package;
 - a decision on the evidence of any actual study.
 
 ## Boundary
@@ -57,7 +57,7 @@ The command `probantia-admission submission decide` decides on a submission, and
 | Loop outcome | What a loop reports to a domain: the domain's verdict unchanged, the decision, and an update of a model only as its owner decided |
 | Admission receipt | Admitted, refused or pending, the first failing gate in fixed order, verified and attested digests with the attesting role, and the trust policy digest |
 | Claim ceiling | The computed reference and strength with every cap that applied; computed from the facts of the procedure, never stated by a submitter |
-| Adapter protocol | What the discovery cycle asks of an experiment: inspect inputs and arrays, check retention, name planted challenges, give the decision rule |
+| Adapter protocol | What a loop asks of an experiment: a declaration, the inspection of a bundle of files, its outcome and the comparison of two bundles. A later edition will also name planted challenges |
 | Golden vector package | Fixture families with hand-stated expectations, shipped as data with a manifest and digests |
 
 **Static imports:** none of the group's repositories; this is the lowest layer. A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
@@ -88,7 +88,7 @@ Repository controls inspect:
 - native documentation and repository inventory;
 - preflight orchestration.
 
-Metadata declares computational-prototype maturity with six implemented capabilities, the record model, the submission, the admission gates, the claim ceiling, the receipts and the loop outcome, and an empty claim inventory.
+Metadata declares computational-prototype maturity with seven implemented capabilities, the record model, the submission, the admission gates, the claim ceiling, the receipts, the loop outcome and the adapter protocol, and an empty claim inventory.
 
 ## Records
 
@@ -149,15 +149,28 @@ print(eligibility.ceiling.strength, "because of", eligibility.set_by)
 
 A ceiling is a bound on procedure and never a result. See the [ceiling reference](docs/api/ceiling.md) and [Validation](VALIDATION.md#claim-ceiling).
 
+## Adapters
+
+An adapter answers for one experiment, so that a loop can ask any experiment the same questions without importing its code. The experiment declares its frozen protocol, its planned units and its words. Then it says whether a bundle of files is accepted, what became of every planned unit, which declared word is the outcome, and whether two bundles agree. `check_adapter` runs an adapter twice over copies of bundles and returns its faults, and `examine_adapter` returns the answers when there are none:
+
+```python
+from probantia_admission.adapter import check_adapter
+
+for fault in check_adapter(MyAdapter, [accepted_bundle, refused_bundle]):
+    print(fault.code, fault.where, fault.detail)
+```
+
+`cohort` counts the units of an inspection for a submission, and each answer has a JSON document, so an experiment can run in a process of its own. See the [adapter tutorial](docs/tutorials/connect-an-experiment.md), the [adapter reference](docs/api/adapter.md) and [Validation](VALIDATION.md#adapter-protocol).
+
 ## Intended evidence
 
 A receipt is canonical JSON with a digest file beside it and names its trust policy by digest. The domain's verdict, the refusal and any repair are separate records.
 
-The schemas `probantia_admission.record_identity.v1`, `probantia_admission.submission.v1`, `probantia_admission.loop_outcome.v1` and `probantia_admission.admission_receipt.v1` are implemented as prototypes. None of the other three planned record schemas is registered or qualified here.
+The schemas `probantia_admission.record_identity.v1`, `probantia_admission.submission.v1`, `probantia_admission.loop_outcome.v1`, `probantia_admission.admission_receipt.v1` and `probantia_admission.adapter_protocol.v1` are implemented as prototypes. Neither of the other two planned record schemas is registered or qualified here.
 
 ## Documentation and support
 
-The [documentation](https://anulum.github.io/probantia-admission/) has three tutorials, the command, record, gates and ceiling references and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
+The [documentation](https://anulum.github.io/probantia-admission/) has four tutorials, the command, record, gates, receipts, ceiling and adapter references and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
 
 **Not claimed:**
 

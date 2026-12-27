@@ -37,6 +37,7 @@ DISTRIBUTION = "probantia-admission"
 CONCEPT_DOI = "10.5281/zenodo.24905848"
 #: The implemented capabilities and the schemas they own; a descriptor that names others is refused.
 CAPABILITIES = (
+    "adapter-protocol",
     "admission-gates",
     "admission-receipt",
     "claim-ceiling",
@@ -45,6 +46,7 @@ CAPABILITIES = (
     "submission",
 )
 QUALIFIED_SCHEMA_IDS = (
+    "probantia_admission.adapter_protocol.v1",
     "probantia_admission.admission_receipt.v1",
     "probantia_admission.loop_outcome.v1",
     "probantia_admission.record_identity.v1",
@@ -116,7 +118,7 @@ def describe(data: bytes) -> dict[str, object]:
     >>> from importlib import resources
     >>> packaged = resources.files("probantia_admission").joinpath("descriptor.json").read_bytes()
     >>> describe(packaged)["capabilities"]
-    ['admission-gates', 'admission-receipt', 'claim-ceiling', 'loop-outcome', 'record-identity', 'submission']
+    ['adapter-protocol', 'admission-gates', 'admission-receipt', 'claim-ceiling', 'loop-outcome', 'record-identity', 'submission']
     >>> describe(b"[]")
     Traceback (most recent call last):
     ...

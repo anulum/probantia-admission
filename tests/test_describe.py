@@ -40,6 +40,7 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
     assert report["repository"] == "PROBANTIA-ADMISSION"
     assert report["evidence_maturity"] == "computational_prototype"
     assert report["capabilities"] == [
+        "adapter-protocol",
         "admission-gates",
         "admission-receipt",
         "claim-ceiling",
@@ -49,6 +50,7 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
     ]
     assert report["claims"] == []
     assert report["qualified_owned_schema_ids"] == [
+        "probantia_admission.adapter_protocol.v1",
         "probantia_admission.admission_receipt.v1",
         "probantia_admission.loop_outcome.v1",
         "probantia_admission.record_identity.v1",

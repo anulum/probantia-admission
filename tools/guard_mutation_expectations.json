@@ -171,12 +171,12 @@
         },
         {
           "count": 1,
-          "function": "_array",
+          "function": "array",
           "kind": "raise"
         },
         {
           "count": 2,
-          "function": "_text",
+          "function": "text",
           "kind": "raise"
         },
         {
@@ -519,6 +519,59 @@
       "path": "src/probantia_admission/_edge_rules.py",
       "tests": [
         "tests/test_record_edges.py"
+      ]
+    },
+    {
+      "decisions": 0,
+      "guards": [
+        {
+          "count": 1,
+          "function": "opened",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "listed",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia_admission/_adapter_form.py",
+      "tests": [
+        "tests/test_adapter.py"
+      ]
+    },
+    {
+      "decisions": 42,
+      "guards": [
+        {
+          "count": 1,
+          "function": "cohort",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "bundle_at",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_contradictions",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "examine_adapter",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "examine_adapter",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_admission/adapter.py",
+      "tests": [
+        "tests/test_adapter.py"
       ]
     }
   ]

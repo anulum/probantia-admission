@@ -34,7 +34,7 @@ Foundation qualification is in progress.
 
 **Files.** A record is written into a file without a name, synchronised and then given its name, which fails when the name exists. It is read only from a regular file that has one name.
 
-**Layers.** The command stands above the groups `describe`, `outcome` and `receipt`. Below them lies `submission`, then the reader of a submission document, then the gates and the reader of named files, then `record` and the ceiling, then the reader of the form, the edge table, the file access and the reports, then the payload types, then the strict JSON reader. The import check of the repository holds this order.
+**Layers.** The command stands above the groups `describe`, `outcome` and `receipt`. Below them lies `submission`, then the reader of a submission document and `adapter`, then the gates, the reader of named files and the one of the adapter's documents, then `record` and the ceiling, then the reader of the form, the edge table, the file access and the reports, then the payload types, then the strict JSON reader. The import check of the repository holds this order.
 
 ## Submission and gates
 
@@ -54,6 +54,14 @@ Foundation qualification is in progress.
 
 **What follows from a receipt can be made again.** The digest file, the edges and the page for people are computed from the receipt and its submission. A missing one is added, and one that differs is reported.
 
+## Adapters
+
+**The same questions for every experiment.** An adapter declares its protocol, its units and its words once. Then it is asked about whole bundles of files: whether a bundle is accepted and what became of each planned unit, which declared word is the outcome, and whether two bundles agree. The package imports no experiment, and no answer names the bytes that it is about.
+
+**A broken experiment refuses nothing.** The check asks an adapter everything twice, over copies in other folders and in the opposite order. An exception, a changed answer, a missing unit or an undeclared word is a fault of the adapter and never a finding about a bundle.
+
+**The counts follow from the inspection.** Every planned unit has one state, so the counts of a submission are counted and not written by hand.
+
 ## Intended domain boundaries
 
 | Record | Responsibility | Required evidence |
@@ -63,7 +71,7 @@ Foundation qualification is in progress.
 | Loop outcome | What a loop reports to a domain | The domain's verdict unchanged, the ground of a refusal, the owner's decision on an update |
 | Admission receipt | The admission decision | Status, first failing gate, verified and attested digests, policy digest |
 | Claim ceiling | The computed claim strength | Reference, strength and every applied cap |
-| Adapter protocol | The contract experiments implement | Declared operations and their refusal forms |
+| Adapter protocol | The contract experiments implement | The declaration, the answers to three questions and their refusal forms |
 | Golden vector package | Shared conformance data | Manifest, hand-stated expectations and digests |
 
 ## Isolation
@@ -82,6 +90,6 @@ Foundation qualification is in progress.
 - `probantia_admission.adapter_protocol.v1`
 - `probantia_admission.golden_vector_package.v1`
 
-The first four of them are implemented here as prototypes, with their schemas in `schemas/`. The other three are planned identifiers, and none of them is registered or qualified here.
+The first four of them and the adapter protocol are implemented here as prototypes, with their schemas in `schemas/`. The other two are planned identifiers, and neither of them is registered or qualified here.
 
 Read [validation tooling](validation-tooling.md) for the executable repository interfaces.

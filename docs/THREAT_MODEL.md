@@ -46,6 +46,12 @@ Foundation qualification is in progress.
 
 **The role and the commit are stated.** Whoever runs the command names the role that decides and the commit of the program. The receipt carries both and proves neither.
 
+## Asked experiments
+
+**An adapter is a program, not data.** `check_adapter` and `examine_adapter` run it in their own process and with its rights, so ask only an adapter whose code you would run yourself. The adapter gets copies of the bundles, which protects the originals from a mistake and not from an attack.
+
+**A document is data.** An experiment that runs elsewhere hands over JSON documents. They are read within the same bounds as a record, and nothing in them is run.
+
 ## Inputs of others
 
 **Supplied data, with no authority.** Submissions, grants, approvals, dispositions and verdicts are supplied data, and so are the replay receipts, projections and custody results that planned parts will read. None of them can:

@@ -1,6 +1,42 @@
 {
   "capabilities": [
     {
+      "capability_id": "adapter-protocol",
+      "evidence": {
+        "coverage_scope": "src/probantia_admission",
+        "test_modules": [
+          "tests/test_adapter.py",
+          "tests/test_adapter_schema.py"
+        ],
+        "validation_anchor": "adapter-protocol"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia_admission.adapter",
+      "public_entry_points": [
+        "Adapter",
+        "AdapterFault",
+        "Bundle",
+        "BundleFile",
+        "Comparison",
+        "Declaration",
+        "Examination",
+        "ExaminedBundle",
+        "Inspection",
+        "Outcome",
+        "PlannedUnit",
+        "UnitState",
+        "answer_bytes",
+        "bundle_at",
+        "check_adapter",
+        "cohort",
+        "examine_adapter",
+        "parse_answer"
+      ],
+      "schema_ids_qualified": [
+        "probantia_admission.adapter_protocol.v1"
+      ]
+    },
+    {
       "capability_id": "admission-gates",
       "evidence": {
         "coverage_scope": "src/probantia_admission",
@@ -168,6 +204,7 @@
   ],
   "public_remote": "https://github.com/anulum/probantia-admission",
   "qualified_owned_schema_ids": [
+    "probantia_admission.adapter_protocol.v1",
     "probantia_admission.admission_receipt.v1",
     "probantia_admission.loop_outcome.v1",
     "probantia_admission.record_identity.v1",

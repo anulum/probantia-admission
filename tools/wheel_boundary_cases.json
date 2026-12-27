@@ -10,6 +10,7 @@
       "name": "describe",
       "report": {
         "capabilities": [
+          "adapter-protocol",
           "admission-gates",
           "admission-receipt",
           "claim-ceiling",

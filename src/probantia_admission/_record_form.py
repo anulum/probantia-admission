@@ -165,7 +165,7 @@ class Members:
 
     def text(self, name: str) -> str:
         """Return a string that is not blank."""
-        return _text(*self.take(name))
+        return text(*self.take(name))
 
     def matching(self, name: str, pattern: re.Pattern[str]) -> str:
         """Return a string of the given form."""
@@ -212,14 +212,14 @@ class Members:
     def texts(self, name: str) -> tuple[str, ...]:
         """Return an array of texts in the order received."""
         value, where = self.take(name)
-        return tuple(_text(item, f"{where}[{at}]") for at, item in enumerate(_array(value, where)))
+        return tuple(text(item, f"{where}[{at}]") for at, item in enumerate(array(value, where)))
 
     def members[T](
         self, name: str, read: Callable[[JsonValue, str], T], *, minimum: int = 0
     ) -> tuple[T, ...]:
         """Return a set in the order of its canonical bytes and refuse a repeated member."""
         value, where = self.take(name)
-        items = _array(value, where)
+        items = array(value, where)
         if len(items) < minimum:
             raise RecordError("empty_set", f"{where} has no member")
         found = {
@@ -230,13 +230,15 @@ class Members:
         return tuple(found[key] for key in sorted(found))
 
 
-def _array(value: JsonValue, where: str) -> list[JsonValue]:
+def array(value: JsonValue, where: str) -> list[JsonValue]:
+    """Return the members of an array."""
     if not isinstance(value, list):
         raise RecordError("wrong_type", f"{where} must be an array")
     return value
 
 
-def _text(value: JsonValue, where: str) -> str:
+def text(value: JsonValue, where: str) -> str:
+    """Return a string that is not blank."""
     if not isinstance(value, str):
         raise RecordError("wrong_type", f"{where} must be a string")
     if _NOT_BLANK.search(value) is None:
@@ -370,7 +372,7 @@ def _word(name: str, where: str) -> str:
 def _coordinate(value: JsonValue, where: str) -> str | int:
     if type(value) is int:
         return value
-    return _text(value, f"a part of {where}")
+    return text(value, f"a part of {where}")
 
 
 def _statement_ref(value: JsonValue, where: str) -> StatementRef:

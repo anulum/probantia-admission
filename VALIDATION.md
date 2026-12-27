@@ -14,7 +14,7 @@ This checkout's repository foundation is under qualification. Another repository
 
 **Not qualified here:**
 
-- any schema of a ceiling, adapter or golden-vector package;
+- any schema of a ceiling or golden-vector package;
 - the decision on an actual study.
 
 ## Maintained scope
@@ -119,6 +119,21 @@ The fifth implemented capability checks what a loop reports to a domain, `proban
 - an answer counts only when it is written in the owner's role, is about this proposal and says what the outcome reports.
 
 **Limits.** Whether the role that a decision names as owner owns the model is not known here.
+
+## Adapter protocol
+
+The seventh implemented capability asks an experiment and checks how it answers, `probantia_admission.adapter`.
+
+**What its tests establish** (`tests/test_adapter.py`, `tests/test_adapter_schema.py`):
+
+- a small experiment that counts the lines of real files has no fault, in the process of the check and in processes of its own;
+- each of its variants with one fault is found with that fault and no other: an answer that names its folder, depends on the order of the questions or changes; a file, a folder or a byte that is written into a bundle; a unit that is left out, repeated or out of order; an undeclared word; an outcome for a refused bundle and none for an accepted one; an exception and an end of the program;
+- an examination holds the same answers as the adapter gives for each bundle and each pair, in their places, with the digest of every file, and holds nothing when a fault shows;
+- the counts of twelve planned units, a warm-up, eight excluded and three scored, pass the ninth gate, and the same units with an excluded one called scored do not;
+- a document is refused at its place for each rule that it breaks, also beyond 16 MiB, and an instance made by a program is held to the same rules when it is written;
+- the shipped JSON Schema and the reader give one answer at every member, except for the rules that the schema's description leaves to the reader.
+
+**Limits.** The experiment of the tests is invented, and no actual study has been connected. The check sees only what its bundles show, runs the adapter with its own rights, and does not stop one that never returns.
 
 ## Local and CI entry points
 

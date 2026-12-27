@@ -1,6 +1,42 @@
 {
   "capabilities": [
     {
+      "capability_id": "adapter-protocol",
+      "evidence": {
+        "coverage_scope": "src/probantia_admission",
+        "test_modules": [
+          "tests/test_adapter.py",
+          "tests/test_adapter_schema.py"
+        ],
+        "validation_anchor": "adapter-protocol"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia_admission.adapter",
+      "public_entry_points": [
+        "Adapter",
+        "AdapterFault",
+        "Bundle",
+        "BundleFile",
+        "Comparison",
+        "Declaration",
+        "Examination",
+        "ExaminedBundle",
+        "Inspection",
+        "Outcome",
+        "PlannedUnit",
+        "UnitState",
+        "answer_bytes",
+        "bundle_at",
+        "check_adapter",
+        "cohort",
+        "examine_adapter",
+        "parse_answer"
+      ],
+      "schema_ids_qualified": [
+        "probantia_admission.adapter_protocol.v1"
+      ]
+    },
+    {
       "capability_id": "admission-gates",
       "evidence": {
         "coverage_scope": "src/probantia_admission",
@@ -156,6 +192,7 @@
   "evidence_maturity": "computational_prototype",
   "lifecycle": "release_or_deployment",
   "qualified_owned_schema_ids": [
+    "probantia_admission.adapter_protocol.v1",
     "probantia_admission.admission_receipt.v1",
     "probantia_admission.loop_outcome.v1",
     "probantia_admission.record_identity.v1",
@@ -164,6 +201,6 @@
   "repository_name": "PROBANTIA-ADMISSION",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "cd113932cb9fd8498cdb50693fcd7abc80d2b614958a7c06d9de50d567e6b68c"
+    "sha256": "6908ec779ea2145f48d9d7d7b87818f31fef447009bf2d58686ee004b77660a9"
   }
 }

@@ -18,7 +18,7 @@ from pathlib import Path
 
 MAX_BYTES = 2_097_152
 SELECTED_INPUTS = {
-    "mkdocs.yml": "ad2e72f7759b66a1b846444aa986e356c0be257f8060c82ff253fba62e9647f4",
+    "mkdocs.yml": "076c943858a90c822cea6284bb8f88ba70102fd6f1f291539385abd0c66bd272",
     "tools/documentation_hooks.py": "780a39fc5bde3601ff430e49745fecda5a03062de9feecf68fbdd6ba5a70d070",
     "CITATION.cff": "873e739d13413147581a69898b862a400fb4b30e10f2a8b40cdc73bb4bbe27a2",
     ".zenodo.json": "e7e0cc547dd31e853336ccbdd056c339aa10376c9f430e1ea6313a3e0edd90f6",
@@ -106,6 +106,7 @@ API_MODULES = frozenset(
         "probantia_admission.gates",
         "probantia_admission.outcome",
         "probantia_admission.payload",
+        "probantia_admission.adapter",
         "probantia_admission.receipts",
         "probantia_admission.record",
         "probantia_admission.submission",

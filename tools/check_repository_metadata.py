@@ -60,6 +60,37 @@ RUNTIME_DEPENDENCIES: tuple[str, ...] = ()
 #: The implemented capabilities, selected in source like every other descriptor field.
 CAPABILITIES: tuple[dict[str, object], ...] = (
     {
+        "capability_id": "adapter-protocol",
+        "evidence": {
+            "coverage_scope": "src/probantia_admission",
+            "test_modules": ["tests/test_adapter.py", "tests/test_adapter_schema.py"],
+            "validation_anchor": "adapter-protocol",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia_admission.adapter",
+        "public_entry_points": [
+            "Adapter",
+            "AdapterFault",
+            "Bundle",
+            "BundleFile",
+            "Comparison",
+            "Declaration",
+            "Examination",
+            "ExaminedBundle",
+            "Inspection",
+            "Outcome",
+            "PlannedUnit",
+            "UnitState",
+            "answer_bytes",
+            "bundle_at",
+            "check_adapter",
+            "cohort",
+            "examine_adapter",
+            "parse_answer",
+        ],
+        "schema_ids_qualified": ["probantia_admission.adapter_protocol.v1"],
+    },
+    {
         "capability_id": "admission-gates",
         "evidence": {
             "coverage_scope": "src/probantia_admission",
