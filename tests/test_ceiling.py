@@ -13,6 +13,7 @@ import hashlib
 import re
 from collections.abc import Iterator
 from dataclasses import replace
+from functools import cache
 from itertools import permutations, product
 from typing import Any
 
@@ -87,17 +88,21 @@ TABLE_OPENINGS: tuple[tuple[Opening, dict[str, str]], ...] = (
 # The digest of the table's 216 lines in the calculus that the evidence-admission contract names.
 TABLE_SHA256 = "532593c4803f8d1130f429197b2d84275fbd098a3ef972129afc302058aeda3f"
 
-STUDY = Procedure(
-    reference="physical",
-    openings=("sealed_until_after_registration",),
-    anchor_tier="external_independent",
-    chronology_order="resolved",
-    evaluator="distinct_vendor",
-    custodian="distinct_vendor",
-    envelope_issued=True,
-    scores_attested_by_author_only=False,
-    reanalysis_with_changed_scorer=False,
-)
+
+@cache
+def sound_study() -> Procedure:
+    """Return the procedure with the highest ceiling."""
+    return Procedure(
+        reference="physical",
+        openings=("sealed_until_after_registration",),
+        anchor_tier="external_independent",
+        chronology_order="resolved",
+        evaluator="distinct_vendor",
+        custodian="distinct_vendor",
+        envelope_issued=True,
+        scores_attested_by_author_only=False,
+        reanalysis_with_changed_scorer=False,
+    )
 
 
 def table_rows() -> Iterator[tuple[Procedure, Strength]]:
@@ -106,7 +111,7 @@ def table_rows() -> Iterator[tuple[Procedure, Strength]]:
         for evaluator, group in zip(EVALUATORS, blocks[tier].split(), strict=True):
             for custodian, letter in zip(CUSTODIANS, group, strict=True):
                 row = replace(
-                    STUDY,
+                    sound_study(),
                     reference=reference,
                     openings=(opening,),
                     anchor_tier=tier,
@@ -170,7 +175,7 @@ def test_every_row_of_the_ratified_table_is_reproduced() -> None:
 def test_clocks_that_cannot_be_compared_prove_no_order(tier: AnchorTier) -> None:
     """Expect every anchor to fall to the tier of a shared host, and the author's clock no lower."""
     for evaluator, custodian in product(EVALUATORS, CUSTODIANS):
-        study = replace(STUDY, anchor_tier=tier, evaluator=evaluator, custodian=custodian)
+        study = replace(sound_study(), anchor_tier=tier, evaluator=evaluator, custodian=custodian)
         shared = (
             study
             if tier == "author_clock"
@@ -182,15 +187,15 @@ def test_clocks_that_cannot_be_compared_prove_no_order(tier: AnchorTier) -> None
 
 
 @pytest.mark.parametrize(
-    ("study", "limits", "set_by"),
+    ("changes", "limits", "set_by"),
     [
         (
-            replace(STUDY, envelope_issued=False),
+            dict(envelope_issued=False),
             [("base", "prospective_confirmed"), ("transitional_pre_key", "development_comparison")],
             "transitional_pre_key",
         ),
         (
-            replace(STUDY, scores_attested_by_author_only=True),
+            dict(scores_attested_by_author_only=True),
             [
                 ("base", "prospective_confirmed"),
                 ("author_only_attestation", "internal_development"),
@@ -198,13 +203,12 @@ def test_clocks_that_cannot_be_compared_prove_no_order(tier: AnchorTier) -> None
             "author_only_attestation",
         ),
         (
-            replace(STUDY, anchor_tier="author_clock", scores_attested_by_author_only=True),
+            dict(anchor_tier="author_clock", scores_attested_by_author_only=True),
             [("base", "internal_development"), ("author_only_attestation", "feasibility")],
             "author_only_attestation",
         ),
         (
-            replace(
-                STUDY,
+            dict(
                 openings=(
                     "sealed_until_after_registration",
                     "opened_before_registration",
@@ -218,7 +222,7 @@ def test_clocks_that_cannot_be_compared_prove_no_order(tier: AnchorTier) -> None
             "partial_cohort_minimum",
         ),
         (
-            replace(STUDY, openings=("missing", "sealed_until_after_registration")),
+            dict(openings=("missing", "sealed_until_after_registration")),
             [
                 ("base", "prospective_confirmed"),
                 ("partial_cohort_minimum", "development_comparison"),
@@ -226,7 +230,7 @@ def test_clocks_that_cannot_be_compared_prove_no_order(tier: AnchorTier) -> None
             "partial_cohort_minimum",
         ),
         (
-            replace(STUDY, reanalysis_with_changed_scorer=True),
+            dict(reanalysis_with_changed_scorer=True),
             [
                 ("base", "prospective_confirmed"),
                 ("mutated_scorer_reanalysis", "internal_development"),
@@ -234,8 +238,7 @@ def test_clocks_that_cannot_be_compared_prove_no_order(tier: AnchorTier) -> None
             "mutated_scorer_reanalysis",
         ),
         (
-            replace(
-                STUDY,
+            dict(
                 openings=("opened_before_registration", "missing"),
                 envelope_issued=False,
                 scores_attested_by_author_only=True,
@@ -253,10 +256,10 @@ def test_clocks_that_cannot_be_compared_prove_no_order(tier: AnchorTier) -> None
     ],
 )
 def test_each_rule_states_its_own_limit(
-    study: Procedure, limits: list[tuple[str, Strength]], set_by: str
+    changes: dict[str, Any], limits: list[tuple[str, Strength]], set_by: str
 ) -> None:
     """Expect every rule that applied, in its order, and the first that reaches the ceiling."""
-    found = claim_ceiling(study)
+    found = claim_ceiling(replace(sound_study(), **changes))
     assert [(limit.rule, limit.strength) for limit in found.limits] == limits
     assert found.set_by == set_by
     assert found.ceiling == Ceiling("physical", dict(limits)[set_by])
@@ -265,8 +268,8 @@ def test_each_rule_states_its_own_limit(
 @pytest.mark.parametrize("opening", OPENINGS)
 def test_a_cohort_opened_alike_is_no_partial_cohort(opening: Opening) -> None:
     """Expect of three targets with one opening what one target gives, and no further rule."""
-    cohort = replace(STUDY, openings=(opening,) * 3)
-    assert claim_ceiling(cohort) == claim_ceiling(replace(STUDY, openings=(opening,)))
+    cohort = replace(sound_study(), openings=(opening,) * 3)
+    assert claim_ceiling(cohort) == claim_ceiling(replace(sound_study(), openings=(opening,)))
     assert [limit.rule for limit in claim_ceiling(cohort).limits] == ["base"]
 
 
@@ -358,10 +361,10 @@ def test_an_unknown_word_never_counts_as_independent(field: str, value: object) 
     with pytest.raises(
         RecordError, match=rf"^invalid_value: procedure\.{re.escape(field)} has an unknown value$"
     ):
-        replace(STUDY, **values)
+        replace(sound_study(), **values)
 
 
 def test_a_procedure_names_at_least_one_target() -> None:
     """Refuse a procedure that states no opening."""
     with pytest.raises(RecordError, match=r"^empty_set: procedure\.openings has no member$"):
-        replace(STUDY, openings=())
+        replace(sound_study(), openings=())

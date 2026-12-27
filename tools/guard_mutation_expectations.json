@@ -1,7 +1,8 @@
 {
-  "description": "Hand-written decision guards per module, from reading the source; independent of the tool's own enumeration.",
+  "description": "Hand-written decisions per module, from reading the source; independent of the tool's own enumeration. A guard is an if whose body leaves; decisions counts everything else that the tool weakens.",
   "modules": [
     {
+      "decisions": 14,
       "guards": [
         {
           "count": 1,
@@ -51,6 +52,7 @@
       ]
     },
     {
+      "decisions": 19,
       "guards": [
         {
           "count": 2,
@@ -69,6 +71,7 @@
       ]
     },
     {
+      "decisions": 5,
       "guards": [
         {
           "count": 2,
@@ -87,6 +90,7 @@
       ]
     },
     {
+      "decisions": 15,
       "guards": [
         {
           "count": 2,
@@ -118,6 +122,7 @@
       ]
     },
     {
+      "decisions": 13,
       "guards": [
         {
           "count": 1,
@@ -231,6 +236,7 @@
       ]
     },
     {
+      "decisions": 12,
       "guards": [
         {
           "count": 1,
@@ -322,6 +328,7 @@
       ]
     },
     {
+      "decisions": 10,
       "guards": [
         {
           "count": 2,
@@ -345,6 +352,7 @@
       ]
     },
     {
+      "decisions": 79,
       "guards": [
         {
           "count": 1,
@@ -398,6 +406,7 @@
       ]
     },
     {
+      "decisions": 30,
       "guards": [
         {
           "count": 1,
@@ -427,6 +436,7 @@
       ]
     },
     {
+      "decisions": 32,
       "guards": [
         {
           "count": 2,
@@ -480,6 +490,7 @@
       ]
     },
     {
+      "decisions": 43,
       "guards": [
         {
           "count": 2,
@@ -500,6 +511,14 @@
       "path": "src/probantia_admission/receipts.py",
       "tests": [
         "tests/test_receipts.py"
+      ]
+    },
+    {
+      "decisions": 29,
+      "guards": [],
+      "path": "src/probantia_admission/_edge_rules.py",
+      "tests": [
+        "tests/test_record_edges.py"
       ]
     }
   ]

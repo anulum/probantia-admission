@@ -26,6 +26,7 @@ from typing import Any, cast
 
 import pytest
 
+import probantia_admission
 from probantia_admission import submission
 from probantia_admission.payload import Disposition, DispositionKind, RecordError
 from probantia_admission.submission import (
@@ -1249,3 +1250,21 @@ def test_the_installed_command_decides(tmp_path: Path) -> None:
     assert grounds(json.loads(refused.stdout)) == [
         ("use_not_covered_by_rights", ["scores", "trace"])
     ]
+
+
+def test_the_main_function_takes_the_arguments_and_the_output_of_its_process() -> None:
+    """Call it in a real process without an argument, as the entry point of a console script does."""
+    called = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import probantia_admission.submission as m; raise SystemExit(m.main())",
+            "-h",
+        ],
+        env={**os.environ, "PYTHONPATH": str(Path(probantia_admission.__file__).parents[1])},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert (called.returncode, called.stderr) == (0, "")
+    assert called.stdout.startswith("usage: ")

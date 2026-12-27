@@ -1,4 +1,10 @@
 {
   "description": "Reviewed equivalent mutants; each entry needs a justification and a reviewer. Empty at the start.",
-  "equivalents": []
+  "equivalents": [
+    {
+      "justification": "A receipt that was just written is read back and decided again as of the same time. The record, the decision and every file are the same; only the work is done twice, so no test of the results can notice it.",
+      "mutant_id": "src/probantia_admission/receipts.py::_admit#decision0::test:True",
+      "reviewer": "the author of this change, as a self-review"
+    }
+  ]
 }

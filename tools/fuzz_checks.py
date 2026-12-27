@@ -5,21 +5,33 @@
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA-ADMISSION — properties a fuzzer holds the package to
-"""Hold the strict JSON reader to its promises for one arbitrary document.
+"""Hold the readers of documents to their promises for one arbitrary document.
 
-The fuzzing engine calls the check with bytes of its own making; the tests call it with the documents worth keeping.
+The fuzzing engine calls the checks with bytes of its own making; the tests call them with the documents worth keeping.
+The engine starts from the files of the wheel check, which hold sound records and submissions.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
+import zipfile
+from pathlib import Path
 
+from probantia_admission._record_files import parse_document
 from probantia_admission._strict_json import (
     JsonValue,
     StrictJsonError,
     canonical_bytes,
     parse_strict,
 )
+from probantia_admission._submission_form import (
+    SubmissionDocument,
+    document_sha256,
+    submission_document,
+)
+from probantia_admission.payload import RecordError
+from probantia_admission.record import Projection, parse_record, project_record, record_bytes
 
 #: The largest document the reader is given; the engine stays far below it.
 MAX_DOCUMENT_BYTES = 1 << 16
@@ -63,3 +75,96 @@ def check_strict_json(data: bytes) -> None:
     except StrictJsonError:
         return
     require_canonical_form(value, canonical_bytes(value))
+
+
+def require_same_record(projection: Projection, received: bytes) -> None:
+    """Require the one form of a record to read back as the record, under the digest that was given.
+
+    Parameters
+    ----------
+    projection : Projection
+        What the reader made of a document.
+    received : bytes
+        The bytes said to be the record's one form.
+
+    Raises
+    ------
+    AssertionError
+        When the bytes are another record or have another digest.
+    """
+    if parse_record(received) != projection.record:
+        raise AssertionError("the one form of a record is another record")
+    if hashlib.sha256(received).hexdigest() != projection.record_sha256:
+        raise AssertionError("the digest of a record is not that of its one form")
+
+
+def require_same_submission(stated: SubmissionDocument, value: JsonValue, again: JsonValue) -> None:
+    """Require a submission to say the same when it is read from its canonical form.
+
+    Parameters
+    ----------
+    stated : SubmissionDocument
+        What the reader made of a document.
+    value : JsonValue
+        The parsed document.
+    again : JsonValue
+        The document as parsed from its canonical form.
+
+    Raises
+    ------
+    AssertionError
+        When the reader finds another submission or gives it another digest.
+    """
+    if submission_document(again) != stated or document_sha256(again) != document_sha256(value):
+        raise AssertionError("the canonical form of a submission is another submission")
+
+
+def check_document(data: bytes) -> None:
+    """Require a document to be refused by name as a record and as a submission, or to read back as itself.
+
+    Any other exception passes through, so the engine reports it as a finding. That includes a
+    refusal of the form that the package itself wrote.
+
+    Parameters
+    ----------
+    data : bytes
+        One document, of any content.
+    """
+    try:
+        projection = project_record(data)
+    except RecordError:
+        pass
+    else:
+        require_same_record(projection, record_bytes(projection.record))
+        return
+    try:
+        value = parse_document(data)
+        stated = submission_document(value)
+    except RecordError:
+        return
+    require_same_submission(stated, value, parse_document(canonical_bytes(value)))
+
+
+def write_seeds(cases: Path, archive: Path) -> int:
+    """Write the JSON files of the wheel check into the archive that the engine starts from.
+
+    Parameters
+    ----------
+    cases : Path
+        The cases of the wheel check, each with the files of its folder.
+    archive : Path
+        The archive, which must not exist.
+
+    Returns
+    -------
+    int
+        The number of different documents.
+    """
+    listed = json.loads(cases.read_bytes())["cases"]
+    texts = {
+        text for case in listed for name, text in case["files"].items() if name.endswith(".json")
+    }
+    with zipfile.ZipFile(archive, "x") as target:
+        for number, text in enumerate(sorted(texts)):
+            target.writestr(f"{number}.json", text)
+    return len(texts)

@@ -12,6 +12,7 @@ from __future__ import annotations
 import hashlib
 from collections.abc import Callable
 from dataclasses import replace
+from functools import cache
 from itertools import combinations, product
 from typing import Any, get_args
 
@@ -52,89 +53,123 @@ def artefact(name: str, attempt: str | None = "run-7", role: Any = "evidence") -
     )
 
 
-ARTEFACTS = (
-    artefact("forecast"),
-    artefact("outcome"),
-    artefact("scores"),
-    artefact("protocol", attempt=None),
-    artefact("frame"),
-    artefact("approval", attempt=None, role="approval"),
-    artefact("envelope", attempt=None, role="envelope"),
-    artefact("counts", role="counts"),
-    artefact("scorer", attempt=None, role="scorer"),
-    artefact("replay", role="replay"),
-)
-EVIDENCE = ARTEFACTS[:5]
-USE = RequestedUse(
-    derivative_scope="summary",
-    permitted_use="evaluation",
-    audience="internal",
-    purpose="forecast review",
-)
-GRANTS = tuple(
-    RightsGrant(
-        one.cited_sha256,
-        "summary",
-        "evaluation",
-        "internal",
-        "forecast review",
-        digest("approval"),
+@cache
+def artefacts() -> tuple[CitedArtifact, ...]:
+    """Return five pieces of evidence without fault, the approval and every cited record."""
+    return (
+        artefact("forecast"),
+        artefact("outcome"),
+        artefact("scores"),
+        artefact("protocol", attempt=None),
+        artefact("frame"),
+        artefact("approval", attempt=None, role="approval"),
+        artefact("envelope", attempt=None, role="envelope"),
+        artefact("counts", role="counts"),
+        artefact("scorer", attempt=None, role="scorer"),
+        artefact("replay", role="replay"),
     )
-    for one in EVIDENCE
-)
-PROCEDURE = Procedure(
-    reference="physical",
-    openings=("sealed_until_after_registration",) * 10,
-    anchor_tier="external_independent",
-    chronology_order="resolved",
-    evaluator="distinct_vendor",
-    custodian="distinct_vendor",
-    envelope_issued=True,
-    scores_attested_by_author_only=False,
-    reanalysis_with_changed_scorer=False,
-)
-COHORT = Cohort(
-    record_sha256=digest("counts"),
-    enrolled=12,
-    observed=11,
-    missing_acquisition=1,
-    candidate_abstained=1,
-    excluded_by_protocol=0,
-    scored_zero=0,
-    paired=10,
-    without_reason=0,
-)
-SOUND = Submission(
-    attempt_id="run-7",
-    judged=JudgedRecord(
-        sha256=digest("judged"), disposition="active", attempt_id="run-7", scorer_sha256=None
-    ),
-    artifacts=ARTEFACTS,
-    envelope=Envelope(state="verified", sha256=digest("envelope"), older_anchor=None),
-    requested_use=USE,
-    grants=GRANTS,
-    cohort=COHORT,
-    submitted_as="original",
-    scorer_sha256=digest("scorer"),
-    frozen_scorer_sha256=digest("scorer"),
-    replay=Replay(record_sha256=digest("replay"), agreed=True),
-    procedure=PROCEDURE,
-)
 
 
 def without(*names: str) -> tuple[CitedArtifact, ...]:
     """Return the artefacts except for the named ones."""
     left_out = {digest(name) for name in names}
-    return tuple(one for one in ARTEFACTS if one.cited_sha256 not in left_out)
+    return tuple(one for one in artefacts() if one.cited_sha256 not in left_out)
 
 
-def with_artefact(name: str, submission: Submission = SOUND, **changes: Any) -> Submission:
+@cache
+def evidence() -> tuple[CitedArtifact, ...]:
+    """Return the pieces of evidence alone."""
+    return artefacts()[:5]
+
+
+@cache
+def use() -> RequestedUse:
+    """Return the use that the grants cover."""
+    return RequestedUse(
+        derivative_scope="summary",
+        permitted_use="evaluation",
+        audience="internal",
+        purpose="forecast review",
+    )
+
+
+@cache
+def rights() -> tuple[RightsGrant, ...]:
+    """Return one grant for each piece of evidence."""
+    return tuple(
+        RightsGrant(
+            one.cited_sha256,
+            "summary",
+            "evaluation",
+            "internal",
+            "forecast review",
+            digest("approval"),
+        )
+        for one in evidence()
+    )
+
+
+@cache
+def full_procedure() -> Procedure:
+    """Return the procedure with the highest ceiling."""
+    return Procedure(
+        reference="physical",
+        openings=("sealed_until_after_registration",) * 10,
+        anchor_tier="external_independent",
+        chronology_order="resolved",
+        evaluator="distinct_vendor",
+        custodian="distinct_vendor",
+        envelope_issued=True,
+        scores_attested_by_author_only=False,
+        reanalysis_with_changed_scorer=False,
+    )
+
+
+@cache
+def full_cohort() -> Cohort:
+    """Return a cohort in which every target is accounted for."""
+    return Cohort(
+        record_sha256=digest("counts"),
+        enrolled=12,
+        observed=11,
+        missing_acquisition=1,
+        candidate_abstained=1,
+        excluded_by_protocol=0,
+        scored_zero=0,
+        paired=10,
+        without_reason=0,
+    )
+
+
+@cache
+def sound() -> Submission:
+    """Return a submission without fault."""
+    return Submission(
+        attempt_id="run-7",
+        judged=JudgedRecord(
+            sha256=digest("judged"), disposition="active", attempt_id="run-7", scorer_sha256=None
+        ),
+        artifacts=artefacts(),
+        envelope=Envelope(state="verified", sha256=digest("envelope"), older_anchor=None),
+        requested_use=use(),
+        grants=rights(),
+        cohort=full_cohort(),
+        submitted_as="original",
+        scorer_sha256=digest("scorer"),
+        frozen_scorer_sha256=digest("scorer"),
+        replay=Replay(record_sha256=digest("replay"), agreed=True),
+        procedure=full_procedure(),
+    )
+
+
+def with_artefact(name: str, submission: Submission | None = None, **changes: Any) -> Submission:
     """Return a submission in which one artefact differs."""
+    before = sound() if submission is None else submission
     return replace(
-        submission,
+        before,
         artifacts=tuple(
             replace(one, **changes) if one.cited_sha256 == digest(name) else one
-            for one in submission.artifacts
+            for one in before.artifacts
         ),
     )
 
@@ -197,11 +232,12 @@ ORDER = tuple(FAULTS)
 OF_THE_ENVELOPE = ORDER[2:4]
 
 
-def faulty(grounds: tuple[str, ...], submission: Submission = SOUND) -> Submission:
+def faulty(grounds: tuple[str, ...], submission: Submission | None = None) -> Submission:
     """Return a submission with the fault of each ground."""
+    changed = sound() if submission is None else submission
     for ground in grounds:
-        submission = FAULTS[ground][0](submission)
-    return submission
+        changed = FAULTS[ground][0](changed)
+    return changed
 
 
 def expected(ground: str) -> tuple[str, tuple[str, ...]]:
@@ -223,9 +259,9 @@ def ceiling_of(submission: Submission) -> tuple[str, str]:
 
 def test_a_sound_submission_gets_the_ceiling_of_its_procedure() -> None:
     """Expect no refusal, the highest ceiling and exactly what the calculus says."""
-    assert refusals(SOUND) == ()
-    assert ceiling_of(SOUND) == ("prospective_confirmed", "base")
-    assert decide(SOUND) == claim_ceiling(PROCEDURE)
+    assert refusals(sound()) == ()
+    assert ceiling_of(sound()) == ("prospective_confirmed", "base")
+    assert decide(sound()) == claim_ceiling(full_procedure())
 
 
 def test_the_gates_have_the_grounds_of_the_record_form() -> None:
@@ -270,14 +306,14 @@ def test_every_set_of_faults_is_reported_in_order() -> None:
             assert isinstance(decision, Refusal)
             assert decision.ground == in_order[0]
         else:
-            assert decision == claim_ceiling(PROCEDURE)
+            assert decision == claim_ceiling(full_procedure())
         count += 1
     assert count == 3 * 2**8
 
 
 def test_a_ground_names_every_artefact_that_it_is_about() -> None:
     """Expect all affected digests in ascending order and none of the others."""
-    submission = SOUND
+    submission = sound()
     for name in ("forecast", "scores", "protocol"):
         submission = with_artefact(name, submission, disposition="withdrawn")
     names = sorted(digest(name) for name in ("forecast", "scores", "protocol"))
@@ -287,12 +323,12 @@ def test_a_ground_names_every_artefact_that_it_is_about() -> None:
 def test_an_envelope_that_does_not_verify_is_refused() -> None:
     """Name the envelope, and nothing else when every statement in the artefacts holds."""
     refused = [("custody_invalid", (digest("envelope"),))]
-    assert found(with_envelope(SOUND, "invalid")) == refused
+    assert found(with_envelope(sound(), "invalid")) == refused
 
 
 def test_a_stale_envelope_passes_when_something_else_shows_its_age() -> None:
     """Expect the full ceiling with an older anchor."""
-    older = with_envelope(SOUND, "stale", older_anchor=True)
+    older = with_envelope(sound(), "stale", older_anchor=True)
     assert ceiling_of(older) == ("prospective_confirmed", "base")
 
 
@@ -309,7 +345,7 @@ def without_envelope(submission: Submission) -> Submission:
 def test_without_an_envelope_somebody_beside_the_author_must_vouch() -> None:
     """Admit with the transitional cap, and refuse what only the author attests."""
     other = with_artefact("outcome", computed_sha256=None, attested_by="other_person")
-    for submission in (SOUND, other):
+    for submission in (sound(), other):
         assert ceiling_of(without_envelope(submission)) == (
             "development_comparison",
             "transitional_pre_key",
@@ -322,14 +358,14 @@ def test_without_an_envelope_somebody_beside_the_author_must_vouch() -> None:
 
 def attested_by_author(name: str, capped: bool = True) -> Submission:
     """Return a submission with one artefact that only the author attests, and the cap for it."""
-    procedure = replace(PROCEDURE, scores_attested_by_author_only=capped)
+    procedure = replace(full_procedure(), scores_attested_by_author_only=capped)
     artifacts = tuple(
         replace(one, computed_sha256=None, attested_by="author")
         if one.cited_sha256 == digest(name)
         else one
-        for one in ARTEFACTS
+        for one in artefacts()
     )
-    return replace(SOUND, artifacts=artifacts, procedure=procedure)
+    return replace(sound(), artifacts=artifacts, procedure=procedure)
 
 
 @pytest.mark.parametrize("name", ["outcome", "counts", "scorer", "replay"])
@@ -350,7 +386,7 @@ def test_no_score_rests_on_an_approval_or_an_envelope() -> None:
     """Leave the ceiling where it is, and refuse a procedure that states the cap for them."""
     envelope = attested_by_author("envelope", capped=False)
     assert ceiling_of(envelope) == ("prospective_confirmed", "base")
-    everything = tuple(sorted(one.cited_sha256 for one in EVIDENCE))
+    everything = tuple(sorted(one.cited_sha256 for one in evidence()))
     approval = attested_by_author("approval", capped=False)
     assert found(approval) == [("use_not_covered_by_rights", everything)]
     for name in ("envelope", "approval"):
@@ -363,7 +399,7 @@ def test_a_restored_artefact_is_judged_afresh(disposition: Any) -> None:
     """Expect of a restored artefact what an active one gets, with a grant and without one."""
     with_grant = with_artefact("scores", disposition=disposition)
     assert found(with_grant) == []
-    grants = tuple(one for one in GRANTS if one.artifact_sha256 != digest("scores"))
+    grants = tuple(one for one in rights() if one.artifact_sha256 != digest("scores"))
     assert found(replace(with_grant, grants=grants)) == [
         ("use_not_covered_by_rights", (digest("scores"),))
     ]
@@ -375,25 +411,25 @@ def test_a_restored_artefact_is_judged_afresh(disposition: Any) -> None:
 )
 def test_the_judged_record_is_held_to_its_owner(disposition: Any, ground: str) -> None:
     """Name the record beside a withdrawn or replaced artefact, and pass a restored one."""
-    judged = replace(SOUND.judged, disposition=disposition)
-    alone = replace(SOUND, judged=judged)
+    judged = replace(sound().judged, disposition=disposition)
+    alone = replace(sound(), judged=judged)
     assert found(alone) == [(ground, (digest("judged"),))]
     names = tuple(sorted((digest("judged"), digest("scores"))))
     assert found(with_artefact("scores", alone, disposition=disposition)) == [(ground, names)]
-    assert found(replace(SOUND, judged=replace(judged, disposition="restored"))) == []
+    assert found(replace(sound(), judged=replace(judged, disposition="restored"))) == []
 
 
 def test_a_judged_record_of_another_attempt_is_refused() -> None:
     """Name the record once, beside an artefact of another attempt, and pass an evaluation."""
     ground = "attempt_identity_mismatch"
-    judged = replace(SOUND.judged, attempt_id="run-8")
-    other = replace(SOUND, judged=judged)
+    judged = replace(sound().judged, attempt_id="run-8")
+    other = replace(sound(), judged=judged)
     assert found(other) == [(ground, (digest("judged"),))]
     replaced = replace(other, judged=replace(judged, disposition="superseded"))
     assert found(replaced) == [(ground, (digest("judged"),))]
     names = tuple(sorted((digest("judged"), digest("frame"))))
     assert found(with_artefact("frame", other, attempt_id="run-9")) == [(ground, names)]
-    assert found(replace(SOUND, judged=evaluated("scorer"))) == []
+    assert found(replace(sound(), judged=evaluated("scorer"))) == []
 
 
 @pytest.mark.parametrize("name", ["outcome", "approval", "envelope", "counts", "scorer", "replay"])
@@ -439,26 +475,26 @@ def test_an_artefact_belongs_to_the_attempt_or_to_none() -> None:
 def test_a_grant_covers_exactly_the_use_it_names(field: str) -> None:
     """Refuse every artefact when the request differs in one field, and one when its grant does."""
     changed: dict[str, Any] = {field: "public"}
-    everything = tuple(sorted(one.cited_sha256 for one in EVIDENCE))
-    asked = replace(SOUND, requested_use=replace(USE, **changed))
+    everything = tuple(sorted(one.cited_sha256 for one in evidence()))
+    asked = replace(sound(), requested_use=replace(use(), **changed))
     assert found(asked) == [("use_not_covered_by_rights", everything)]
-    narrowed = (replace(GRANTS[0], **changed), *GRANTS[1:])
-    assert found(replace(SOUND, grants=narrowed)) == [
+    narrowed = (replace(rights()[0], **changed), *rights()[1:])
+    assert found(replace(sound(), grants=narrowed)) == [
         ("use_not_covered_by_rights", (digest("forecast"),))
     ]
-    assert found(replace(SOUND, grants=(*narrowed, GRANTS[0]))) == []
+    assert found(replace(sound(), grants=(*narrowed, rights()[0]))) == []
 
 
 def test_the_rights_of_earlier_bytes_do_not_cover_revised_ones() -> None:
     """Refuse a repaired forecast that comes with the grant of the forecast before it."""
-    revised = replace(SOUND, artifacts=(artefact("revised forecast"), *without("forecast")))
+    revised = replace(sound(), artifacts=(artefact("revised forecast"), *without("forecast")))
     assert found(revised) == [("use_not_covered_by_rights", (digest("revised forecast"),))]
 
 
 def test_a_grant_counts_only_with_its_approval() -> None:
     """Refuse all evidence without the approval, and with one whose bytes nobody here has read."""
-    refused = [("use_not_covered_by_rights", tuple(sorted(one.cited_sha256 for one in EVIDENCE)))]
-    assert found(replace(SOUND, artifacts=without("approval"))) == refused
+    refused = [("use_not_covered_by_rights", tuple(sorted(one.cited_sha256 for one in evidence())))]
+    assert found(replace(sound(), artifacts=without("approval"))) == refused
     unread = with_artefact("approval", computed_sha256=None, attested_by="other_person")
     assert found(unread) == refused
 
@@ -466,25 +502,25 @@ def test_a_grant_counts_only_with_its_approval() -> None:
 def test_an_approval_that_no_grant_refers_to_is_an_artefact_without_rights() -> None:
     """Name it, because a piece of evidence could otherwise be listed as one."""
     other = artefact("another approval", attempt=None, role="approval")
-    assert found(replace(SOUND, artifacts=(*ARTEFACTS, other))) == [
+    assert found(replace(sound(), artifacts=(*artefacts(), other))) == [
         ("use_not_covered_by_rights", (digest("another approval"),))
     ]
 
 
 def test_evidence_does_not_approve_itself() -> None:
     """Refuse grants that refer to a piece of evidence as their approval."""
-    grants = tuple(replace(one, approving_reference=digest("scores")) for one in GRANTS)
-    everything = tuple(sorted(one.cited_sha256 for one in EVIDENCE))
-    without_approval = replace(SOUND, artifacts=without("approval"), grants=grants)
+    grants = tuple(replace(one, approving_reference=digest("scores")) for one in rights())
+    everything = tuple(sorted(one.cited_sha256 for one in evidence()))
+    without_approval = replace(sound(), artifacts=without("approval"), grants=grants)
     assert found(without_approval) == [("use_not_covered_by_rights", everything)]
 
 
 @pytest.mark.parametrize("name", ["counts", "scorer"])
 def test_only_evidence_needs_a_grant(name: str) -> None:
     """Pass a cited record that no grant names, and no grant that refers to it as an approval."""
-    grants = tuple(replace(one, approving_reference=digest(name)) for one in GRANTS)
-    everything = (*(one.cited_sha256 for one in EVIDENCE), digest("approval"))
-    assert found(replace(SOUND, grants=grants)) == [
+    grants = tuple(replace(one, approving_reference=digest(name)) for one in rights())
+    everything = (*(one.cited_sha256 for one in evidence()), digest("approval"))
+    assert found(replace(sound(), grants=grants)) == [
         ("use_not_covered_by_rights", tuple(sorted(everything)))
     ]
 
@@ -522,7 +558,7 @@ def test_every_record_is_held_to_its_bytes_its_owner_and_its_attempt(name: str) 
 )
 def test_counts_that_do_not_add_up_are_refused(counts: dict[str, Any]) -> None:
     """Refuse one target too many or too few in every sum, and a target without a reason."""
-    submission = replace(SOUND, cohort=replace(COHORT, **counts))
+    submission = replace(sound(), cohort=replace(full_cohort(), **counts))
     assert found(submission) == [("cohort_accounting_mismatch", (digest("counts"),))]
 
 
@@ -539,33 +575,36 @@ def test_counts_that_do_not_add_up_are_refused(counts: dict[str, Any]) -> None:
 )
 def test_counts_that_add_up_pass(counts: dict[str, Any]) -> None:
     """Pass a cohort in which every score is zero, none is missing, or some are excluded."""
-    assert found(replace(SOUND, cohort=replace(COHORT, **counts))) == []
+    assert found(replace(sound(), cohort=replace(full_cohort(), **counts))) == []
 
 
 @pytest.mark.parametrize("openings", [9, 11])
 def test_every_scored_target_has_an_opening(openings: int) -> None:
     """Refuse a procedure that says nothing of a scored target, or speaks of one too many."""
-    procedure = replace(PROCEDURE, openings=PROCEDURE.openings[:1] * openings)
-    assert found(replace(SOUND, procedure=procedure)) == [
+    procedure = replace(full_procedure(), openings=full_procedure().openings[:1] * openings)
+    assert found(replace(sound(), procedure=procedure)) == [
         ("cohort_accounting_mismatch", (digest("counts"),))
     ]
 
 
 @pytest.mark.parametrize(
-    "cohort",
+    "counts",
     [
-        replace(COHORT, candidate_abstained=11, paired=0),
-        replace(COHORT, candidate_abstained=0, excluded_by_protocol=11, paired=0),
-        replace(COHORT, observed=0, missing_acquisition=12, candidate_abstained=0, paired=0),
+        {"candidate_abstained": 11, "paired": 0},
+        {"candidate_abstained": 0, "excluded_by_protocol": 11, "paired": 0},
+        {"observed": 0, "missing_acquisition": 12, "candidate_abstained": 0, "paired": 0},
     ],
     ids=["every forecast withheld", "every target excluded", "no outcome acquired"],
 )
-def test_a_study_that_scored_no_target_is_judged_by_the_enrolled_ones(cohort: Cohort) -> None:
+def test_a_study_that_scored_no_target_is_judged_by_the_enrolled_ones(
+    counts: dict[str, Any],
+) -> None:
     """Admit it with the opening of every enrolled target, and refuse any other number of them."""
+    cohort = replace(full_cohort(), **counts)
     refused = [("cohort_accounting_mismatch", (digest("counts"),))]
     for openings in range(1, 14):
-        procedure = replace(PROCEDURE, openings=PROCEDURE.openings[:1] * openings)
-        submission = replace(SOUND, cohort=cohort, procedure=procedure)
+        procedure = replace(full_procedure(), openings=full_procedure().openings[:1] * openings)
+        submission = replace(sound(), cohort=cohort, procedure=procedure)
         assert found(submission) == ([] if openings == cohort.enrolled else refused)
         assert found(replace(submission, cohort=replace(cohort, scored_zero=1))) == refused
 
@@ -573,8 +612,8 @@ def test_a_study_that_scored_no_target_is_judged_by_the_enrolled_ones(cohort: Co
 def test_a_study_without_any_target_is_refused() -> None:
     """Refuse counts that are all zero, although they add up."""
     nobody = Cohort(digest("counts"), 0, 0, 0, 0, 0, 0, 0, 0)
-    procedure = replace(PROCEDURE, openings=PROCEDURE.openings[:1])
-    assert found(replace(SOUND, cohort=nobody, procedure=procedure)) == [
+    procedure = replace(full_procedure(), openings=full_procedure().openings[:1])
+    assert found(replace(sound(), cohort=nobody, procedure=procedure)) == [
         ("cohort_accounting_mismatch", (digest("counts"),))
     ]
 
@@ -586,8 +625,8 @@ def evaluated(scorer: str) -> JudgedRecord:
 
 def rescored(name: str) -> Submission:
     """Return a submission that was scored by another scorer than the frozen one."""
-    listed = (*ARTEFACTS, artefact(name, attempt=None, role="scorer"))
-    return replace(SOUND, scorer_sha256=digest(name), artifacts=listed)
+    listed = (*artefacts(), artefact(name, attempt=None, role="scorer"))
+    return replace(sound(), scorer_sha256=digest(name), artifacts=listed)
 
 
 def test_only_a_reanalysis_may_change_the_scorer() -> None:
@@ -599,7 +638,7 @@ def test_only_a_reanalysis_may_change_the_scorer() -> None:
     reanalysis = replace(
         changed,
         submitted_as="reanalysis",
-        procedure=replace(PROCEDURE, reanalysis_with_changed_scorer=True),
+        procedure=replace(full_procedure(), reanalysis_with_changed_scorer=True),
     )
     assert ceiling_of(reanalysis) == ("internal_development", "mutated_scorer_reanalysis")
 
@@ -608,36 +647,36 @@ def test_the_scorer_that_a_judged_evaluation_names_counts_too() -> None:
     """Refuse it beside the stated one, listed or not, and cap a reanalysis that lists it."""
     ground = "replay_not_reproduced"
     judged = evaluated("other scorer")
-    recorded = replace(SOUND, judged=judged)
+    recorded = replace(sound(), judged=judged)
     for form in ("original", "replay"):
         assert found(replace(recorded, submitted_as=form)) == [(ground, (digest("other scorer"),))]
     both = replace(rescored("third scorer"), judged=judged)
     names = tuple(sorted((digest("other scorer"), digest("third scorer"))))
     assert found(both) == [(ground, names)]
-    procedure = replace(PROCEDURE, reanalysis_with_changed_scorer=True)
-    listed = (*ARTEFACTS, artefact("other scorer", attempt=None, role="scorer"))
+    procedure = replace(full_procedure(), reanalysis_with_changed_scorer=True)
+    listed = (*artefacts(), artefact("other scorer", attempt=None, role="scorer"))
     assert found(replace(recorded, artifacts=listed)) == [(ground, (digest("other scorer"),))]
     reanalysis = replace(recorded, submitted_as="reanalysis", procedure=procedure, artifacts=listed)
     assert ceiling_of(reanalysis) == ("internal_development", "mutated_scorer_reanalysis")
     with pytest.raises(RecordError, match="does not list scorer"):
-        replace(reanalysis, artifacts=ARTEFACTS)
+        replace(reanalysis, artifacts=artefacts())
 
 
 def test_a_replay_that_disagrees_is_refused_in_every_form() -> None:
     """Name the replay beside a changed scorer, and refuse a reanalysis that does not repeat."""
-    disagreeing = replace(SOUND, replay=Replay(digest("replay"), agreed=False))
+    disagreeing = replace(sound(), replay=Replay(digest("replay"), agreed=False))
     both = replace(rescored("other scorer"), replay=disagreeing.replay)
     names = tuple(sorted((digest("replay"), digest("other scorer"))))
     assert found(both) == [("replay_not_reproduced", names)]
     assert found(replace(disagreeing, submitted_as="reanalysis")) == [
         ("replay_not_reproduced", (digest("replay"),))
     ]
-    assert found(replace(SOUND, replay=None, artifacts=without("replay"))) == []
+    assert found(replace(sound(), replay=None, artifacts=without("replay"))) == []
 
 
 def listing(*others: CitedArtifact, left_out: str = "") -> Submission:
     """Return a submission that lists further artefacts or one less."""
-    return replace(SOUND, artifacts=(*without(left_out), *others))
+    return replace(sound(), artifacts=(*without(left_out), *others))
 
 
 UNLISTED: list[tuple[Callable[[], object], str]] = [
@@ -646,7 +685,7 @@ UNLISTED: list[tuple[Callable[[], object], str]] = [
         for name in ("envelope", "counts", "scorer", "replay")
     ),
     (
-        lambda: replace(SOUND, frozen_scorer_sha256=digest("frozen scorer")),
+        lambda: replace(sound(), frozen_scorer_sha256=digest("frozen scorer")),
         f"does not list scorer {digest('frozen scorer')}",
     ),
     (
@@ -661,7 +700,7 @@ UNLISTED: list[tuple[Callable[[], object], str]] = [
         for role in ("envelope", "counts", "scorer", "replay")
     ),
     (
-        lambda: replace(SOUND, replay=None),
+        lambda: replace(sound(), replay=None),
         f"lists replay {digest('replay')}, which nothing cites",
     ),
     (
@@ -684,42 +723,44 @@ def test_the_artefacts_are_exactly_what_the_submission_cites(
 @pytest.mark.parametrize(
     ("change", "message"),
     [
-        (lambda: replace(SOUND, artifacts=()), "empty_set: submission.artifacts has no evidence"),
+        (lambda: replace(sound(), artifacts=()), "empty_set: submission.artifacts has no evidence"),
         (
-            lambda: replace(SOUND, artifacts=ARTEFACTS[5:]),
+            lambda: replace(sound(), artifacts=artefacts()[5:]),
             "empty_set: submission.artifacts has no evidence",
         ),
         (
-            lambda: replace(SOUND, artifacts=(*ARTEFACTS, ARTEFACTS[0])),
+            lambda: replace(sound(), artifacts=(*artefacts(), artefacts()[0])),
             "duplicate_occurrence: submission.artifacts names one twice",
         ),
         (
-            lambda: replace(SOUND, submitted_as="replay", replay=None),
+            lambda: replace(sound(), submitted_as="replay", replay=None),
             "field_state_mismatch: submission.replay contradicts another fact",
         ),
         (
-            lambda: replace(SOUND, procedure=replace(PROCEDURE, envelope_issued=False)),
+            lambda: replace(sound(), procedure=replace(full_procedure(), envelope_issued=False)),
             "field_state_mismatch: procedure.envelope_issued contradicts another fact",
         ),
         (
-            lambda: replace(SOUND, envelope=Envelope("no_envelope", None, None)),
+            lambda: replace(sound(), envelope=Envelope("no_envelope", None, None)),
             "field_state_mismatch: procedure.envelope_issued contradicts another fact",
         ),
         (
             lambda: replace(
-                SOUND, procedure=replace(PROCEDURE, reanalysis_with_changed_scorer=True)
+                sound(), procedure=replace(full_procedure(), reanalysis_with_changed_scorer=True)
             ),
             "field_state_mismatch: procedure.reanalysis_with_changed_scorer contradicts "
             "another fact",
         ),
         (
-            lambda: replace(SOUND, submitted_as="reanalysis", scorer_sha256=digest("other scorer")),
+            lambda: replace(
+                sound(), submitted_as="reanalysis", scorer_sha256=digest("other scorer")
+            ),
             "field_state_mismatch: procedure.reanalysis_with_changed_scorer contradicts "
             "another fact",
         ),
         (
             lambda: replace(
-                SOUND, procedure=replace(PROCEDURE, scores_attested_by_author_only=True)
+                sound(), procedure=replace(full_procedure(), scores_attested_by_author_only=True)
             ),
             "field_state_mismatch: procedure.scores_attested_by_author_only contradicts "
             "another fact",
@@ -733,11 +774,11 @@ def test_the_artefacts_are_exactly_what_the_submission_cites(
             "field_state_mismatch: artifact.attested_by contradicts another fact",
         ),
         (
-            lambda: replace(SOUND.judged, scorer_sha256=digest("scorer")),
+            lambda: replace(sound().judged, scorer_sha256=digest("scorer")),
             "field_state_mismatch: judged.scorer_sha256 contradicts another fact",
         ),
         (
-            lambda: replace(SOUND.judged, attempt_id=None),
+            lambda: replace(sound().judged, attempt_id=None),
             "field_state_mismatch: judged.scorer_sha256 contradicts another fact",
         ),
         (
@@ -767,31 +808,32 @@ def test_a_submission_does_not_contradict_itself(
     assert str(refused.value) == message
 
 
-UNKNOWN: list[tuple[object, str, object]] = [
-    (ARTEFACTS[0], "role", "scores"),
-    (ARTEFACTS[0], "attested_by", "nobody"),
-    (ARTEFACTS[0], "disposition", "Withdrawn"),
-    (ARTEFACTS[0], "disposition", None),
-    (SOUND.judged, "disposition", "Withdrawn"),
-    (ARTEFACTS[0], "carries_target_data", None),
-    (ARTEFACTS[0], "carries_target_data", 0),
-    (ARTEFACTS[0], "signed_statement", "valid"),
-    (ARTEFACTS[0], "signed_statement", None),
-    (SOUND.envelope, "state", "valid"),
-    (SOUND.envelope, "older_anchor", 1),
-    (SOUND.replay, "agreed", 1),
-    (SOUND, "submitted_as", "copy"),
+UNKNOWN: list[tuple[Callable[[], object], str, object]] = [
+    (lambda: artefacts()[0], "role", "scores"),
+    (lambda: artefacts()[0], "attested_by", "nobody"),
+    (lambda: artefacts()[0], "disposition", "Withdrawn"),
+    (lambda: artefacts()[0], "disposition", None),
+    (lambda: sound().judged, "disposition", "Withdrawn"),
+    (lambda: artefacts()[0], "carries_target_data", None),
+    (lambda: artefacts()[0], "carries_target_data", 0),
+    (lambda: artefacts()[0], "signed_statement", "valid"),
+    (lambda: artefacts()[0], "signed_statement", None),
+    (lambda: sound().envelope, "state", "valid"),
+    (lambda: sound().envelope, "older_anchor", 1),
+    (lambda: sound().replay, "agreed", 1),
+    (lambda: sound(), "submitted_as", "copy"),
 ]
 
 
 @pytest.mark.parametrize(("facts", "field", "value"), UNKNOWN)
 def test_an_unknown_word_never_passes_for_a_harmless_one(
-    facts: Any, field: str, value: object
+    facts: Callable[[], Any], field: str, value: object
 ) -> None:
     """Refuse a value that a caller without a type checker could pass, and name its field."""
     changes: dict[str, Any] = {field: value}
+    sound_facts = facts()
     with pytest.raises(RecordError) as refused:
-        replace(facts, **changes)
+        replace(sound_facts, **changes)
     assert refused.value.code == "invalid_value"
     assert refused.value.detail.endswith(f".{field} has an unknown value")
 
@@ -799,52 +841,54 @@ def test_an_unknown_word_never_passes_for_a_harmless_one(
 @pytest.mark.parametrize(
     ("facts", "field"),
     [
-        (ARTEFACTS[0], "cited_sha256"),
-        (ARTEFACTS[0], "computed_sha256"),
-        (SOUND.judged, "sha256"),
-        (evaluated("scorer"), "scorer_sha256"),
-        (SOUND.envelope, "sha256"),
-        (COHORT, "record_sha256"),
-        (SOUND.replay, "record_sha256"),
-        (SOUND, "scorer_sha256"),
-        (SOUND, "frozen_scorer_sha256"),
+        (lambda: artefacts()[0], "cited_sha256"),
+        (lambda: artefacts()[0], "computed_sha256"),
+        (lambda: sound().judged, "sha256"),
+        (lambda: evaluated("scorer"), "scorer_sha256"),
+        (lambda: sound().envelope, "sha256"),
+        (lambda: full_cohort(), "record_sha256"),
+        (lambda: sound().replay, "record_sha256"),
+        (lambda: sound(), "scorer_sha256"),
+        (lambda: sound(), "frozen_scorer_sha256"),
     ],
 )
-def test_a_digest_has_one_form(facts: Any, field: str) -> None:
+def test_a_digest_has_one_form(facts: Callable[[], Any], field: str) -> None:
     """Refuse a digest that is too short, too long, in capitals, with a line feed or no text."""
     good = digest("forecast")
     for value in (good[:-1], good + "0", good.upper(), good + "\n", good.encode()):
         changes: dict[str, Any] = {field: value}
         with pytest.raises(RecordError, match=rf"^invalid_value: \w+\.{field} is no SHA-256"):
-            replace(facts, **changes)
+            replace(facts(), **changes)
 
 
 @pytest.mark.parametrize(
     ("facts", "field"),
     [
-        (USE, "derivative_scope"),
-        (USE, "permitted_use"),
-        (USE, "audience"),
-        (USE, "purpose"),
-        (SOUND, "attempt_id"),
-        (ARTEFACTS[0], "attempt_id"),
-        (SOUND.judged, "attempt_id"),
+        (lambda: use(), "derivative_scope"),
+        (lambda: use(), "permitted_use"),
+        (lambda: use(), "audience"),
+        (lambda: use(), "purpose"),
+        (lambda: sound(), "attempt_id"),
+        (lambda: artefacts()[0], "attempt_id"),
+        (lambda: sound().judged, "attempt_id"),
     ],
 )
-def test_a_use_and_an_attempt_have_a_name(facts: Any, field: str) -> None:
+def test_a_use_and_an_attempt_have_a_name(facts: Callable[[], Any], field: str) -> None:
     """Refuse a blank text and a value that is no text, which an equally blank grant would match."""
     for value in ("", " \t", "\ufeff", 7, b"run-7"):
         changes: dict[str, Any] = {field: value}
         with pytest.raises(RecordError, match=rf"^invalid_value: \w+\.{field} is no text$"):
-            replace(facts, **changes)
+            replace(facts(), **changes)
 
 
-@pytest.mark.parametrize(("facts", "field"), [(USE, "purpose"), (SOUND, "attempt_id")])
-def test_only_an_artefact_may_state_no_attempt(facts: Any, field: str) -> None:
+@pytest.mark.parametrize(
+    ("facts", "field"), [(lambda: use(), "purpose"), (lambda: sound(), "attempt_id")]
+)
+def test_only_an_artefact_may_state_no_attempt(facts: Callable[[], Any], field: str) -> None:
     """Refuse a use without a purpose and a submission without an attempt."""
     changes: dict[str, Any] = {field: None}
     with pytest.raises(RecordError, match=r"^invalid_value: \w+\.\w+ is no text$"):
-        replace(facts, **changes)
+        replace(facts(), **changes)
 
 
 @pytest.mark.parametrize(
@@ -863,8 +907,8 @@ def test_only_an_artefact_may_state_no_attempt(facts: Any, field: str) -> None:
 def test_a_count_is_a_whole_number_from_zero(field: str) -> None:
     """Accept zero as a count, and refuse a negative number, a truth value, a fraction and text."""
     zero: dict[str, Any] = {field: 0}
-    assert getattr(replace(COHORT, **zero), field) == 0
+    assert getattr(replace(full_cohort(), **zero), field) == 0
     for value in (-1, True, 1.0, "1", None):
         changes: dict[str, Any] = {field: value}
         with pytest.raises(RecordError, match=rf"^invalid_value: cohort\.{field} is no count$"):
-            replace(COHORT, **changes)
+            replace(full_cohort(), **changes)

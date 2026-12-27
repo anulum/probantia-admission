@@ -22,6 +22,7 @@ from typing import Any
 
 import pytest
 
+import probantia_admission
 from probantia_admission import submission
 from probantia_admission.payload import ANCHOR_TIERS, AdmissionReceipt, RecordError
 from probantia_admission.receipts import admit, main, verify_receipt
@@ -781,3 +782,21 @@ def test_the_functions_give_the_receipt_and_raise_what_stops_them(tmp_path: Path
     with pytest.raises(RecordError) as error:
         verify_receipt(path, desk.path, desk.policy)
     assert str(error.value).startswith(f"companion_mismatch: {page.name}: ")
+
+
+def test_the_main_function_takes_the_arguments_and_the_output_of_its_process() -> None:
+    """Call it in a real process without an argument, as the entry point of a console script does."""
+    called = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import probantia_admission.receipts as m; raise SystemExit(m.main())",
+            "-h",
+        ],
+        env={**os.environ, "PYTHONPATH": str(Path(probantia_admission.__file__).parents[1])},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert (called.returncode, called.stderr) == (0, "")
+    assert called.stdout.startswith("usage: ")

@@ -192,13 +192,13 @@ SCHEDULED_JOBS: dict[str, dict[str, dict[str, object]]] = {
     },
     "fuzzing.yml": {
         "validation": {
-            "name": "Strict JSON reader",
+            "name": "Document readers",
             "runs-on": "ubuntu-24.04",
             "timeout-minutes": 90,
             "steps": [
                 HARDEN_AUDIT_STEP,
                 {
-                    "name": "Build the fuzzer from the exact source",
+                    "name": "Build the fuzzers from the exact source",
                     "uses": FUZZ_IMAGES[0],
                     "env": {
                         "CFL_PLATFORM": "github",
@@ -208,7 +208,7 @@ SCHEDULED_JOBS: dict[str, dict[str, dict[str, object]]] = {
                     },
                 },
                 {
-                    "name": "Run the fuzzer",
+                    "name": "Run the fuzzers",
                     "uses": FUZZ_IMAGES[1],
                     "env": {
                         "CFL_PLATFORM": "github",

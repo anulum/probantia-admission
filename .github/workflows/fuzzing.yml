@@ -20,7 +20,7 @@ defaults:
     shell: bash
 jobs:
   validation:
-    name: Strict JSON reader
+    name: Document readers
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -28,14 +28,14 @@ jobs:
       uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c
       with:
         egress-policy: audit
-    - name: Build the fuzzer from the exact source
+    - name: Build the fuzzers from the exact source
       uses: docker://gcr.io/oss-fuzz-base/clusterfuzzlite-build-fuzzers@sha256:ba198f4138fb270c2817462499727f8918ca5c495b8afb49d70c5fa576ba50c7
       env:
         CFL_PLATFORM: github
         LANGUAGE: python
         SANITIZER: address
         GITHUB_TOKEN: ${{ github.token }}
-    - name: Run the fuzzer
+    - name: Run the fuzzers
       uses: docker://gcr.io/oss-fuzz-base/clusterfuzzlite-run-fuzzers@sha256:1b88c2e6aba0d8d98bd11890c7c62e865a75d37a679efa145845a050ed977de6
       env:
         CFL_PLATFORM: github
