@@ -1,6 +1,25 @@
 {
   "capabilities": [
     {
+      "capability_id": "claim-ceiling",
+      "evidence": {
+        "coverage_scope": "src/probantia_admission",
+        "test_modules": [
+          "tests/test_ceiling.py"
+        ],
+        "validation_anchor": "claim-ceiling"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia_admission.ceiling",
+      "public_entry_points": [
+        "CeilingLimit",
+        "Eligibility",
+        "Procedure",
+        "claim_ceiling"
+      ],
+      "schema_ids_qualified": []
+    },
+    {
       "capability_id": "record-identity",
       "evidence": {
         "coverage_scope": "src/probantia_admission",
@@ -46,6 +65,6 @@
   "repository_name": "PROBANTIA-ADMISSION",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "0d05d397d4b3653b86afadeaccef93d247699fb286dece94ae844ab164ecacf8"
+    "sha256": "9ecc8c71453ad18dccc7ed95a7ce1ca658b34bc56066f1b2375285dba3f1886b"
   }
 }

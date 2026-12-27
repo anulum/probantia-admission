@@ -10,10 +10,11 @@ PROBANTIA-ADMISSION — package description
 
 # Probantia Admission
 
-Probantia Admission is the repository of a part of the Probantia evidence programme. This package holds its first capability, the record model: canonical records, their identity and the edges between them. It is a prototype, and it admits nothing.
+Probantia Admission is the repository of a part of the Probantia evidence programme. This package holds its first two capabilities: the record model, with canonical records, their identity and the edges between them, and the claim ceiling, the strongest claim that the procedure of a study can support. It is a prototype, and it admits nothing.
 
 - The command `probantia-admission record` verifies a stored record, checks an edge against the two nodes it joins, and stores a document in any JSON layout as the record's one form. The module `probantia_admission.record` offers the same to a program.
-- The command `probantia-admission describe` prints the declared state as one JSON report: the repository, the lifecycle, the prototype maturity, the implemented capability, no claim, the qualified and the planned record schemas, the public remote and the concept DOI.
+- The module `probantia_admission.ceiling` computes a ceiling from a stated procedure and returns every limit that applied. It has no command.
+- The command `probantia-admission describe` prints the declared state as one JSON report: the repository, the lifecycle, the prototype maturity, the implemented capabilities, no claim, the qualified and the planned record schemas, the public remote and the concept DOI.
 - Each command prints one JSON report and exits 0 when done, 2 when refused, 3 when a file is unavailable or the report cannot be written and 4 for an invalid invocation.
 - The package ships the JSON Schema `probantia_admission.record_identity.v1`. The other five planned record schemas are declarations, not registered or qualified formats.
 

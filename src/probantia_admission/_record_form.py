@@ -21,17 +21,18 @@ from typing import Literal, cast
 
 from probantia_admission._strict_json import JsonValue, canonical_bytes
 from probantia_admission.payload import (
+    ANCHOR_TIERS,
+    CLAIM_REFERENCES,
+    STRENGTHS,
     AdmissionReceipt,
     AdmissionStatus,
     AncestryRole,
     Anchor,
-    AnchorTier,
     AttemptRef,
     Attestation,
     Basis,
     BasisStatement,
     Ceiling,
-    ClaimReference,
     CostRecord,
     Decision,
     Disposition,
@@ -66,18 +67,11 @@ from probantia_admission.payload import (
     RoleAssignment,
     SourceCoordinate,
     StatementRef,
-    Strength,
     Unavailability,
     Verdict,
     VerdictRef,
 )
 
-_ANCHOR_TIERS: tuple[AnchorTier, ...] = (
-    "author_clock",
-    "same_host_hub_sequence",
-    "isolated_internal_anchor",
-    "external_independent",
-)
 _BASES: tuple[Basis, ...] = (
     "blocked_missing_source",
     "conditional_recomputation",
@@ -102,14 +96,6 @@ _GROUNDS: tuple[Ground, ...] = (
     "use_not_covered_by_rights",
     "cohort_accounting_mismatch",
     "replay_not_reproduced",
-)
-_REFERENCES: tuple[ClaimReference, ...] = ("simulator", "physical")
-_STRENGTHS: tuple[Strength, ...] = (
-    "feasibility",
-    "internal_development",
-    "development_comparison",
-    "prospective_single_vendor",
-    "prospective_confirmed",
 )
 _VERDICTS: tuple[Verdict, ...] = ("CLEAR", "CHANGES_REQUESTED")
 _DOMAIN_ANSWERS: tuple[DomainAnswer, ...] = ("accepted", "declined", "deferred")
@@ -329,7 +315,7 @@ def anchor(value: JsonValue, where: str) -> Anchor:
     """Read an anchor: its tier and the digest of its reference."""
     entry = Members(value, where)
     found = Anchor(
-        tier=entry.choice("tier", _ANCHOR_TIERS),
+        tier=entry.choice("tier", ANCHOR_TIERS),
         reference_sha256=entry.digest("reference_sha256"),
     )
     entry.close()
@@ -463,8 +449,8 @@ def _attestation(value: JsonValue, where: str) -> Attestation:
 def _ceiling(value: JsonValue, where: str) -> Ceiling:
     entry = Members(value, where)
     ceiling = Ceiling(
-        reference=entry.choice("reference", _REFERENCES),
-        strength=entry.choice("strength", _STRENGTHS),
+        reference=entry.choice("reference", CLAIM_REFERENCES),
+        strength=entry.choice("strength", STRENGTHS),
     )
     entry.close()
     return ceiling

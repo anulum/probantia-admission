@@ -36,13 +36,13 @@ Probantia Admission is being built to decide, deterministically, whether a piece
 
 Probantia Admission is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-**What this checkout holds:** the record model, in the package `probantia-admission`, with the repository's validation tooling and documentation. Full foundation qualification is in progress.
+**What this checkout holds:** the record model and the claim-ceiling calculus, in the package `probantia-admission`, with the repository's validation tooling and documentation. Full foundation qualification is in progress.
 
-There is no admit or replay command, no gate that writes an admission receipt, and no computed claim ceiling.
+There is no admit or replay command and no gate that writes an admission receipt, and nothing here checks the facts that a ceiling is computed from.
 
 **What does not exist yet:**
 
-- an admission gate, a ceiling computation or a receipt writer;
+- an admission gate or a receipt writer;
 - an adapter protocol;
 - the other five planned record schemas;
 - any admitted record.
@@ -88,7 +88,7 @@ Repository controls inspect:
 - native documentation and repository inventory;
 - preflight orchestration.
 
-Metadata declares computational-prototype maturity with one implemented capability, the record model, and an empty claim inventory.
+Metadata declares computational-prototype maturity with two implemented capabilities, the record model and the claim ceiling, and an empty claim inventory.
 
 ## Records
 
@@ -100,6 +100,31 @@ The command `probantia-admission record` verifies a stored record, checks an edg
 - Full CI and preflight belong in CI or in an explicitly admitted pre-push environment.
 - See [Validation](VALIDATION.md) for the maintained validation scope.
 
+## Claim ceilings
+
+`probantia_admission.ceiling` computes the strongest claim that a procedure can support, from when the labels were opened, what proves that order, and how far evaluator and custodian stand from the author. The result names the rule that set the ceiling and every limit that applied:
+
+```python
+from probantia_admission.ceiling import Procedure, claim_ceiling
+
+study = Procedure(
+    reference="physical",
+    openings=("sealed_until_after_registration", "opened_before_registration"),
+    anchor_tier="external_independent",
+    chronology_order="resolved",
+    evaluator="distinct_vendor",
+    custodian="distinct_vendor",
+    envelope_issued=True,
+    scores_attested_by_author_only=False,
+    reanalysis_with_changed_scorer=False,
+)
+eligibility = claim_ceiling(study)
+print(eligibility.ceiling.strength, "because of", eligibility.set_by)
+# development_comparison because of partial_cohort_minimum
+```
+
+A ceiling is a bound on procedure and never a result. See the [ceiling reference](docs/api/ceiling.md) and [Validation](VALIDATION.md#claim-ceiling).
+
 ## Intended evidence
 
 Every receipt will be canonical JSON with a digest sidecar, will name its trust policy and gate order, and will keep the domain verdict, the refusal and any repair as separate records. A repaired submission links to the refusal it repairs.
@@ -108,12 +133,12 @@ The schema `probantia_admission.record_identity.v1` is implemented as a prototyp
 
 ## Documentation and support
 
-The [documentation](https://anulum.github.io/probantia-admission/) has two tutorials, the command and record references and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
+The [documentation](https://anulum.github.io/probantia-admission/) has two tutorials, the command, record and ceiling references and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
 
 **Not claimed:**
 
 - a hosted service or a package on PyPI;
-- an admitted record, a computed ceiling or a conformance result.
+- an admitted record, the ceiling of any actual study or a conformance result.
 
 ## Licence
 

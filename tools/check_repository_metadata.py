@@ -55,6 +55,18 @@ MATURITY_ORDER = ("architecture_only", "computational_prototype")
 #: The implemented capabilities, selected in source like every other descriptor field.
 CAPABILITIES: tuple[dict[str, object], ...] = (
     {
+        "capability_id": "claim-ceiling",
+        "evidence": {
+            "coverage_scope": "src/probantia_admission",
+            "test_modules": ["tests/test_ceiling.py"],
+            "validation_anchor": "claim-ceiling",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia_admission.ceiling",
+        "public_entry_points": ["CeilingLimit", "Eligibility", "Procedure", "claim_ceiling"],
+        "schema_ids_qualified": [],
+    },
+    {
         "capability_id": "record-identity",
         "evidence": {
             "coverage_scope": "src/probantia_admission",

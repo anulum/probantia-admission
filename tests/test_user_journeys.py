@@ -4,8 +4,8 @@
 # © Code 2020–2026 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
-# PROBANTIA-ADMISSION — journeys of a reader, a peer system, an author, a visitor and a contributor
-"""Follow five people from their first step to their last, with real commands, files, processes and HTTP.
+# PROBANTIA-ADMISSION — journeys of a reader, a peer system, an author, a reviewer, a visitor and a contributor
+"""Follow six people from their first step to their last, with real commands, files, processes and HTTP.
 
 A journey takes its commands from the page the person reads, so the page and the behaviour cannot drift apart. Every step
 uses what the step before it left behind. Nothing comes from the network: files that the locked environment and the
@@ -196,6 +196,19 @@ def test_an_author_stores_a_record_that_a_peer_checks_by_its_digest(
     path.write_bytes(path.read_bytes().replace(b"damped", b"driven"))
     assert record("verify", "hypothesis.json")["record_sha256"] != identities["hypothesis"]
     assert record("verify-edge", *files, expected=2)["code"] == "endpoint_digest_mismatch"
+
+
+def test_a_reviewer_gets_the_ceiling_that_the_readme_prints(
+    installed: tuple[Path, dict[str, str], str], tmp_path: Path
+) -> None:
+    """Run the example of the README outside the checkout; its output is the line the page states."""
+    _, variables, _ = installed
+    program = _printed_commands("README.md", "Claim ceilings")
+    (tmp_path / "example.py").write_text("\n".join(program), encoding="utf-8")
+    python = str(shutil.which("python", path=variables["PATH"]))
+    printed = _run([python, "example.py"], tmp_path, variables).stdout.splitlines()
+    assert [f"# {line}" for line in printed] == [line for line in program if line.startswith("#")]
+    assert printed
 
 
 class _Page(HTMLParser):

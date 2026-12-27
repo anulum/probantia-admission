@@ -10,7 +10,7 @@ PROBANTIA-ADMISSION — describe reference
 
 # Declared state
 
-The `describe` group of the [`probantia-admission` command](command.md) prints the repository's declared state as the package ships it: the repository, the distribution and version, the lifecycle, the prototype maturity, the implemented capability, no claim, the qualified and the planned record schemas, the public remote and the concept DOI, with a statement of what the package does and does not do. It reads the packaged descriptor strictly and refuses one that names another repository, maturity, capability or qualified schema, or a claim.
+The `describe` group of the [`probantia-admission` command](command.md) prints the repository's declared state as the package ships it: the repository, the distribution and version, the lifecycle, the prototype maturity, the implemented capabilities, no claim, the qualified and the planned record schemas, the public remote and the concept DOI, with a statement of what the package does and does not do. It reads the packaged descriptor strictly and refuses one that names another repository, maturity, capability or qualified schema, or a claim.
 
 ```text
 probantia-admission describe

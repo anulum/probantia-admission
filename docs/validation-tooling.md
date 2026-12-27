@@ -424,6 +424,7 @@ The check is `tools/fuzz_checks.py`. The tests run it on the documents worth kee
 - **A reader** runs the installation commands of the tutorial, from the checkout and without the network.
 - **A peer system** receives the report of `describe`, compares it with the descriptor of the commit and names the field that differs.
 - **An author** writes two records by hand, stores their one form, joins them by an edge and notices a word that was changed on the way.
+- **A reviewer** runs the ceiling example of the README in the installed package and gets the line that the page prints.
 - **A visitor** opens the documentation site that `make site` builds, served under its public path, follows the redirect to the newest version and reaches every page of the navigation.
 - **A contributor** prepares a checkout as CONTRIBUTING.md says, is stopped by the hooks for a spelling fault and for a commit subject of another form, and commits once both are corrected.
 

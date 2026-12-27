@@ -541,8 +541,8 @@ def validate_documentation(root: Path) -> DocumentationReport:
             )
         )
     required_text = {
-        "README.md": "There is no admit or replay command, no gate that writes an admission receipt, and no computed claim ceiling.",
-        "docs/index.md": "It has no admit or replay command, no gate that writes an admission receipt and no computed claim ceiling.",
+        "README.md": "There is no admit or replay command and no gate that writes an admission receipt, and nothing here checks the facts that a ceiling is computed from.",
+        "docs/index.md": "It has no admit or replay command and no gate that writes an admission receipt, and nothing in it checks the facts that a ceiling is computed from.",
     }
     for name, text in required_text.items():
         if name in documents and text not in documents[name].visible_text:

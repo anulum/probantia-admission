@@ -10,6 +10,7 @@
       "name": "describe",
       "report": {
         "capabilities": [
+          "claim-ceiling",
           "record-identity"
         ],
         "claims": [],

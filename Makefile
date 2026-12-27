@@ -172,7 +172,7 @@ PACKAGE_PYTHON ?= $(PROJECT_ENVIRONMENT)/bin/python
 PACKAGE_OPTIONS_locked := --constraints requirements-dev.txt
 PACKAGE_OPTIONS_lowest := --resolution lowest-direct --constraints requirements-dev.txt
 PACKAGE_OPTIONS_newest := --resolution highest --refresh
-PACKAGE_TESTS := record_cases.py record_documents.py test_canonical_vectors.py test_command.py test_describe.py test_properties.py test_record.py test_record_edges.py test_record_files.py test_record_properties.py test_report_snapshots.py test_strict_json.py
+PACKAGE_TESTS := record_cases.py record_documents.py test_canonical_vectors.py test_ceiling.py test_command.py test_describe.py test_properties.py test_record.py test_record_edges.py test_record_files.py test_record_properties.py test_report_snapshots.py test_strict_json.py
 PACKAGE_ROOT := .tool-cache/package-tests
 
 package-lane:

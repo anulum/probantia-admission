@@ -34,8 +34,9 @@ from check_repository_metadata import (
 )
 from documentation_policy import CONCEPT_DOI as DOCUMENTED_DOI
 from probantia_admission import __version__, describe
+from probantia_admission.ceiling import LimitRule
 from probantia_admission.describe import CONCEPT_DOI, DISTRIBUTION, REPOSITORY
-from probantia_admission.payload import Basis, Ground, RefusalCode
+from probantia_admission.payload import STRENGTHS, Basis, Ground, RefusalCode
 from probantia_admission.record import SCHEMA_ID
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -195,7 +196,7 @@ def test_schema_generation_is_valid_and_has_no_persistent_mutable_selection() ->
         ),
         (
             "capabilities",
-            [{**CAPABILITIES[0], "maturity": "qualified"}],
+            [{**entry, "maturity": "qualified"} for entry in CAPABILITIES],
             ["capability_maturity_exceeds_repository"],
         ),
     ],
@@ -515,6 +516,13 @@ def test_the_record_reference_names_every_basis_edge_kind_ground_and_code() -> N
     assert _first_column(page, "Edge") == sorted(kinds)
     assert _first_column(page, "Ground") == list(_words(Ground))
     assert _first_column(page, "Code of a refusal") == sorted(codes)
+
+
+def test_the_ceiling_reference_names_every_strength_and_every_rule() -> None:
+    """Keep the tables of the ceiling reference equal to the words of the package, in order."""
+    page = (ROOT / "docs" / "api" / "ceiling.md").read_text(encoding="utf-8")
+    assert _first_column(page, "Strength") == list(STRENGTHS)
+    assert _first_column(page, "Rule") == list(_words(LimitRule))
 
 
 def _first_column(page: str, title: str) -> list[str]:

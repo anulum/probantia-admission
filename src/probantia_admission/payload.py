@@ -136,6 +136,24 @@ type DomainAnswer = Literal["accepted", "declined", "deferred"]
 type ModelAnswer = Literal["accepted", "rejected", "deferred"]
 type DispositionKind = Literal["withdrawn", "restored", "superseded"]
 
+#: What proves an order in time, from the anchor that proves least to the one that proves most.
+ANCHOR_TIERS: tuple[AnchorTier, ...] = (
+    "author_clock",
+    "same_host_hub_sequence",
+    "isolated_internal_anchor",
+    "external_independent",
+)
+#: What a claim may be about.
+CLAIM_REFERENCES: tuple[ClaimReference, ...] = ("simulator", "physical")
+#: The strengths of a claim, from the weakest to the strongest.
+STRENGTHS: tuple[Strength, ...] = (
+    "feasibility",
+    "internal_development",
+    "development_comparison",
+    "prospective_single_vendor",
+    "prospective_confirmed",
+)
+
 
 class RecordError(ValueError):
     """Refusal of a record, of an edge between records or of a record file, with a stable code.

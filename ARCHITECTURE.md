@@ -14,19 +14,19 @@ PROBANTIA-ADMISSION — repository foundation
 
 The checkout contains:
 
-- the package `probantia-admission` with the record model and its command;
+- the package `probantia-admission` with the record model, its command and the claim-ceiling calculus;
 - repository validation tooling;
 - dedicated tests;
 - workflow definitions;
 - native documentation.
 
-One domain component is implemented, the record model. The metadata records this capability and its schema, and no claim. Submissions, gates, ceilings, adapters and golden vectors are planned.
+Two domain components are implemented, the record model and the claim-ceiling calculus. The metadata records both capabilities and the schema of the first, and no claim. Submissions, gates, receipts, adapters and golden vectors are planned.
 
 ## Intended data flow
 
 1. **Submission.** A domain project submits its verdict, projection, replay receipt and rights references as one immutable submission.
 2. **Gates.** The ordered gates run; the first failure refuses with its ground, and later gates are not consulted.
-3. **Ceiling.** For an admitted submission, the calculus computes the base strength from chronology, evaluator and custodian independence, then applies every cap.
+3. **Ceiling.** For an admitted submission, the calculus computes the base strength from chronology, evaluator and custodian independence, then applies every cap. This step is implemented; it takes the facts as stated, because the gates before it are not.
 4. **Receipt.** The receipt separates verified from attested digests and records the ceiling and the policy it was computed under.
 
 ## Ownership

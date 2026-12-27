@@ -13,7 +13,7 @@ build-backend = "poetry.core.masonry.api"
 [project]
 name = "probantia-admission"
 version = "0.0.2"
-description = "The record model of a deterministic evidence-admission engine: canonical records, their identity and the edges between them."
+description = "Records and claim ceilings of a deterministic evidence-admission engine: canonical records, their identity and edges, and the strongest claim a procedure can support."
 readme = "docs/package.md"
 requires-python = ">=3.13.16,<3.16"
 license = "AGPL-3.0-or-later"
@@ -132,7 +132,7 @@ containers = ["probantia_admission"]
 exhaustive = true
 layers = [
     "command",
-    "describe | record",
+    "ceiling | describe | record",
     "_edge_rules | _record_files | _record_form",
     "payload",
     "_strict_json",

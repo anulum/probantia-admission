@@ -15,7 +15,7 @@ This checkout's repository foundation is under qualification. Another repository
 **Not qualified here:**
 
 - any schema of a submission, receipt, ceiling, adapter or golden-vector package;
-- any gate, ceiling or receipt;
+- any gate or receipt, or the ceiling of an actual study;
 - any admitted record.
 
 ## Maintained scope
@@ -47,6 +47,21 @@ The first implemented capability is the record model, `probantia_admission.recor
 - each number sample of RFC 8785 is given back as the RFC writes it or refused by name.
 
 **Limits.** That file and folder are synchronised with the disk is not shown by a test, because only a crash of the system would show it. The records of the tests are invented. A verified record is well formed and has the identity it is cited by; nothing here checks what it says, follows a history of records or decides an admission.
+
+## Claim ceiling
+
+The second implemented capability is the claim-ceiling calculus, the function `probantia_admission.ceiling.claim_ceiling`.
+
+**What its tests establish** (`tests/test_ceiling.py`):
+
+- each of the 216 rows of the base table in the evidence-admission contract's calculus is reproduced; the table is written by hand in the tests, and the digest of its lines is that of the document;
+- clocks that cannot be compared give no more than an anchor on a shared host;
+- each further rule states its own limit, and for every procedure with one or two different openings the ceiling is the smallest of the limits that the rules leave alone;
+- for the same procedures, one step more independence in any fact never lowers the ceiling;
+- a study of a simulator has no strength as a claim about a measured system;
+- a word that a field does not know is refused and never counts as independent.
+
+**Limits.** The facts of a procedure are taken as stated: who evaluated, who kept the labels and what an anchor proves is not checked. The gates that refuse a submission before a ceiling is computed are not implemented. A ceiling says what a procedure can support, not what a study found.
 
 ## Local and CI entry points
 

@@ -9,8 +9,8 @@
 
 The package carries the repository descriptor ``repository-domain.json`` as the data file
 ``descriptor.json``. :func:`describe` reads it strictly and checks the fields that bound what the
-package may say: this repository, the prototype maturity, the one implemented capability with its
-schema, and no claim. The description adds the planned record schemas, the public remote and the
+package may say: this repository, the prototype maturity, the two implemented capabilities with the
+one schema they own, and no claim. The description adds the planned record schemas, the public remote and the
 concept DOI, and says what the package does not do.
 """
 
@@ -36,13 +36,13 @@ DISTRIBUTION = "probantia-admission"
 #: The concept DOI of the repository's Zenodo archive; it resolves to the newest archived release.
 CONCEPT_DOI = "10.5281/zenodo.24905848"
 #: The implemented capabilities and the schemas they own; a descriptor that names others is refused.
-CAPABILITIES = ("record-identity",)
+CAPABILITIES = ("claim-ceiling", "record-identity")
 QUALIFIED_SCHEMA_IDS = ("probantia_admission.record_identity.v1",)
 MATURITY = "computational_prototype"
 MAX_DESCRIPTOR_BYTES = 65_536
 STATEMENT = (
-    "Prototype: this package reads, identifies and stores records. "
-    "It admits nothing, computes no claim ceiling and makes no claim."
+    "Prototype: this package reads, identifies and stores records and computes the claim ceiling "
+    "of a stated procedure. It admits nothing and makes no claim."
 )
 _USAGE = (
     "usage: probantia-admission describe\n"
@@ -103,7 +103,7 @@ def describe(data: bytes) -> dict[str, object]:
     >>> from importlib import resources
     >>> packaged = resources.files("probantia_admission").joinpath("descriptor.json").read_bytes()
     >>> describe(packaged)["capabilities"]
-    ['record-identity']
+    ['claim-ceiling', 'record-identity']
     >>> describe(b"[]")
     Traceback (most recent call last):
     ...

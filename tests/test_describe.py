@@ -30,12 +30,13 @@ def _descriptor(**change: object) -> bytes:
     return json.dumps(value).encode("utf-8")
 
 
-def test_the_description_names_the_capability_and_claims_nothing() -> None:
-    """Describe the declared state with its one capability, that capability's schema and no claim."""
+def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
+    """Describe the declared state with its two capabilities, their one schema and no claim."""
     report = describe.describe(PACKAGED.read_bytes())
     assert report["repository"] == "PROBANTIA-ADMISSION"
     assert report["evidence_maturity"] == "computational_prototype"
-    assert report["capabilities"] == ["record-identity"] and report["claims"] == []
+    assert report["capabilities"] == ["claim-ceiling", "record-identity"]
+    assert report["claims"] == []
     assert report["qualified_owned_schema_ids"] == ["probantia_admission.record_identity.v1"]
     assert report["planned_owned_schema_ids"] == [
         "probantia_admission.record_identity.v1",
@@ -73,7 +74,14 @@ def test_a_descriptor_that_is_not_one_strict_object_is_refused(data: bytes) -> N
         {"capabilities": None},
         {"capabilities": ["record-identity"]},
         {"capabilities": [{"capability_id": "x"}]},
-        {"capabilities": [{"capability_id": "record-identity"}, {"capability_id": "x"}]},
+        {"capabilities": [{"capability_id": "record-identity"}]},
+        {
+            "capabilities": [
+                {"capability_id": "record-identity"},
+                {"capability_id": "claim-ceiling"},
+            ]
+        },
+        {"capabilities": [{"capability_id": "claim-ceiling"}, {"capability_id": "x"}]},
         {"qualified_owned_schema_ids": []},
         {"qualified_owned_schema_ids": ["probantia_admission.submission.v1"]},
         {"claims": ["x"]},

@@ -54,6 +54,24 @@
       "guards": [
         {
           "count": 2,
+          "function": "Procedure.__post_init__",
+          "kind": "raise"
+        },
+        {
+          "count": 4,
+          "function": "_base",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_admission/ceiling.py",
+      "tests": [
+        "tests/test_ceiling.py"
+      ]
+    },
+    {
+      "guards": [
+        {
+          "count": 2,
           "function": "main",
           "kind": "return"
         },
