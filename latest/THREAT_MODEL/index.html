@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="The record model and the claim ceiling for a planned deterministic admission of scientific evidence, with repository validation tooling">
+        <meta name="description" content="The record model, the admission gates and the claim ceiling of a deterministic admission of scientific evidence, with repository validation tooling">
       
       
       
@@ -333,6 +333,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gates reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/receipts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Receipts reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api/ceiling/" class="md-nav__link">
         
   
@@ -341,6 +395,33 @@
     
   
     Ceiling reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/adapter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adapter reference
   
 
     
@@ -422,6 +503,60 @@
     
   
     Record tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/decide-on-a-submission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Submission tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/connect-an-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adapter tutorial
   
 
     
@@ -550,10 +685,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#future-domain-inputs" class="md-nav__link">
+  <a href="#received-submissions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Future domain inputs
+        Received submissions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kept-receipts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kept receipts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asked-experiments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asked experiments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs-of-others" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs of others
       
     </span>
   </a>
@@ -632,10 +800,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_18" >
         
           
-          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_18" id="__nav_18_label" tabindex="0">
             
   
   
@@ -653,8 +821,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_13">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_18_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_18">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -944,10 +1112,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#future-domain-inputs" class="md-nav__link">
+  <a href="#received-submissions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Future domain inputs
+        Received submissions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kept-receipts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kept receipts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asked-experiments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asked experiments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs-of-others" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs of others
       
     </span>
   </a>
@@ -1014,17 +1215,21 @@ PROBANTIA-ADMISSION — repository foundation
 <p><strong>Bounded reading.</strong> A record has at most 16 MiB and 64 levels. The path must be a regular file with one name; a symbolic link, a pipe, a device or a file with a second name is refused, because its content could change behind the name.</p>
 <p><strong>No replacement.</strong> A stored record never overwrites a file. A process that may write to the folder can still remove or replace files there; keeping records is the work of the registry.</p>
 <p><strong>Form, not truth.</strong> A digest shows that the bytes are the cited ones. It does not show who wrote them: the producer, the role and the basis of a statement are what the record says, and nothing here verifies a signature.</p>
-<h2 id="future-domain-inputs">Future domain inputs</h2>
-<p><strong>Supplied data, with no authority.</strong> The following inputs are treated strictly as supplied data:</p>
+<h2 id="received-submissions">Received submissions</h2>
+<p><strong>Names, never paths.</strong> A submission names files of its own folder. A name with a slash or a leading dot is refused, and each named file is opened like a record: a regular file with one name.</p>
+<p><strong>Exit codes.</strong> A named file with a second name, a symbolic link or a folder is refused with 2, and a file that cannot be opened ends with 3.</p>
+<p><strong>What nobody can check here is said.</strong> Whether an artefact carries target values, whether an envelope or a signed statement inside an artefact verifies, whether a replay agreed and who is independent of whom is taken as stated. The <a href="../api/gates/#what-is-taken-as-stated">gates reference</a> lists these facts.</p>
+<p><strong>What is left out stays unknown.</strong> A withdrawal that the submission does not list is not seen. The report names every disposition and every grant that was read, and the comparison with the archive is the work of the registry.</p>
+<h2 id="kept-receipts">Kept receipts</h2>
+<p><strong>A store is a folder like any other.</strong> A receipt or a companion that was altered is found when the same submission is delivered again or <code>receipt verify</code> compares it. A receipt that was removed leaves no trace in the store; noticing that is the work of the registry.</p>
+<p><strong>The role and the commit are stated.</strong> Whoever runs the command names the role that decides and the commit of the program. The receipt carries both and proves neither.</p>
+<h2 id="asked-experiments">Asked experiments</h2>
+<p><strong>An adapter is a program, not data.</strong> <code>check_adapter</code> and <code>examine_adapter</code> run it in their own process and with its rights, so ask only an adapter whose code you would run yourself. The adapter gets copies of the bundles, which protects the originals from a mistake and not from an attack.</p>
+<p><strong>A document is data.</strong> An experiment that runs elsewhere hands over JSON documents. They are read within the same bounds as a record, and nothing in them is run.</p>
+<h2 id="inputs-of-others">Inputs of others</h2>
+<p><strong>Supplied data, with no authority.</strong> Submissions, grants, approvals, dispositions and verdicts are supplied data, and so are the replay receipts, projections and custody results that planned parts will read. None of them can:</p>
 <ul>
-<li>domain submissions and their verdicts;</li>
-<li>replay receipts and projections;</li>
-<li>rights and approval references;</li>
-<li>custody verification results.</li>
-</ul>
-<p>They grant no authority to:</p>
-<ul>
-<li>raise a ceiling;</li>
+<li>state a ceiling: it is computed from the facts of the procedure, and a stated one is no member of a submission;</li>
 <li>skip a gate;</li>
 <li>turn an attested digest into a verified one.</li>
 </ul>
@@ -1041,7 +1246,7 @@ PROBANTIA-ADMISSION — repository foundation
 <tbody>
 <tr>
 <td>A verdict reused under a different attempt or rights tuple</td>
-<td>Every gate checks the attempt identity and the use against the rights references; a mismatch refuses</td>
+<td>The seventh gate compares the attempt of each artefact and of the judged record, and the eighth the requested use with the grants; an artefact that states no attempt is listed in the report</td>
 </tr>
 <tr>
 <td>A caller-supplied derived input (for example consistency or a ceiling) that no longer matches the records</td>
@@ -1053,7 +1258,7 @@ PROBANTIA-ADMISSION — repository foundation
 </tr>
 <tr>
 <td>A missing source presented as available</td>
-<td>A missing source is recorded as unavailable with its expected digest and never admits positively</td>
+<td>A named file that is not there ends the command with 3, and nothing is decided. An artefact without a file must say who attests its digest, and the report lists it as attested, never as verified</td>
 </tr>
 </tbody>
 </table>

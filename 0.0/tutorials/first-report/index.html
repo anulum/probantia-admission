@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="The record model and the claim ceiling for a planned deterministic admission of scientific evidence, with repository validation tooling">
+        <meta name="description" content="The record model, the admission gates and the claim ceiling of a deterministic admission of scientific evidence, with repository validation tooling">
       
       
       
@@ -333,6 +333,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../../api/gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gates reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/receipts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Receipts reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../api/ceiling/" class="md-nav__link">
         
   
@@ -341,6 +395,33 @@
     
   
     Ceiling reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/adapter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adapter reference
   
 
     
@@ -521,6 +602,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../decide-on-a-submission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Submission tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connect-an-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adapter tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../package/" class="md-nav__link">
         
   
@@ -610,10 +745,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_18" >
         
           
-          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_18" id="__nav_18_label" tabindex="0">
             
   
   
@@ -631,8 +766,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_13">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_18_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_18">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -980,9 +1115,9 @@ probantia-admission describe
 ('PROBANTIA-ADMISSION', 'described')
 
 </code></pre>
-<p>The report states what the package holds: two capabilities, as a prototype, and no claim.</p>
+<p>The report states what the package holds: seven capabilities, as a prototype, and no claim.</p>
 <pre><code class="language-pycon">&gt;&gt;&gt; report[&quot;evidence_maturity&quot;], report[&quot;capabilities&quot;], report[&quot;claims&quot;]
-('computational_prototype', ['claim-ceiling', 'record-identity'], [])
+('computational_prototype', ['adapter-protocol', 'admission-gates', 'admission-receipt', 'claim-ceiling', 'loop-outcome', 'record-identity', 'submission'], [])
 
 </code></pre>
 <h2 id="see-a-refusal">See a refusal</h2>

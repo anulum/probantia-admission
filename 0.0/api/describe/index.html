@@ -6,14 +6,14 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="The record model and the claim ceiling for a planned deterministic admission of scientific evidence, with repository validation tooling">
+        <meta name="description" content="The record model, the admission gates and the claim ceiling of a deterministic admission of scientific evidence, with repository validation tooling">
       
       
       
         <link rel="canonical" href="https://anulum.github.io/probantia-admission/0.0/api/describe/">
       
       
-        <link rel="prev" href="../ceiling/">
+        <link rel="prev" href="../adapter/">
       
       
         <link rel="next" href="../../tutorials/first-report/">
@@ -333,6 +333,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gates reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../receipts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Receipts reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../ceiling/" class="md-nav__link">
         
   
@@ -341,6 +395,33 @@
     
   
     Ceiling reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adapter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adapter reference
   
 
     
@@ -549,6 +630,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../../tutorials/decide-on-a-submission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Submission tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/connect-an-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adapter tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../package/" class="md-nav__link">
         
   
@@ -638,10 +773,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_18" >
         
           
-          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_18" id="__nav_18_label" tabindex="0">
             
   
   
@@ -659,8 +794,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_13">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_18_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_18">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1063,8 +1198,8 @@ PROBANTIA-ADMISSION — describe reference
         <p>Describe the repository's declared state, as the package ships it, and claim nothing more.</p>
 <p>The package carries the repository descriptor <code>repository-domain.json</code> as the data file
 <code>descriptor.json</code>. :func:<code>describe</code> reads it strictly and checks the fields that bound what the
-package may say: this repository, the prototype maturity, the two implemented capabilities with the
-one schema they own, and no claim. The description adds the planned record schemas, the public remote and the
+package may say: this repository, the prototype maturity, the implemented capabilities with the
+schemas they own, and no claim. The description adds the planned record schemas, the public remote and the
 concept DOI, and says what the package does not do.</p>
 
 
@@ -1297,7 +1432,7 @@ remote, the concept DOI and a statement of what the package does.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">resources</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">packaged</span> <span class="o">=</span> <span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="s2">"probantia_admission"</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"descriptor.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">describe</span><span class="p">(</span><span class="n">packaged</span><span class="p">)[</span><span class="s2">"capabilities"</span><span class="p">]</span>
-<span class="go">['claim-ceiling', 'record-identity']</span>
+<span class="go">['adapter-protocol', 'admission-gates', 'admission-receipt', 'claim-ceiling', 'loop-outcome', 'record-identity', 'submission']</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">describe</span><span class="p">(</span><span class="sa">b</span><span class="s2">"[]"</span><span class="p">)</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="c">...</span>

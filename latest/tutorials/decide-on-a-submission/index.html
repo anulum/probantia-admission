@@ -1,0 +1,1508 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The record model, the admission gates and the claim ceiling of a deterministic admission of scientific evidence, with repository validation tooling">
+      
+      
+      
+        <link rel="canonical" href="https://anulum.github.io/probantia-admission/0.0/tutorials/decide-on-a-submission/">
+      
+      
+        <link rel="prev" href="../store-a-record/">
+      
+      
+        <link rel="next" href="../connect-an-experiment/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/anulum_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Submission tutorial - Probantia Admission</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="tdm-reservation" content="1"><style>.md-copyright{color:var(--md-footer-fg-color--light)}.md-typeset a{text-decoration:underline}.md-typeset pre>code{white-space:pre-wrap;overflow-wrap:anywhere}:root,[data-md-color-scheme=default]{--md-code-hl-comment-color:#5c6670;--md-code-hl-generic-color:#5c6670;--md-code-hl-operator-color:#5c6670;--md-code-hl-punctuation-color:#5c6670;--md-code-hl-variable-color:#5c6670}</style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#decide-on-a-submission" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Probantia Admission" class="md-header__button md-logo" aria-label="Probantia Admission" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Probantia Admission
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Submission tutorial
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Probantia Admission" class="md-nav__button md-logo" aria-label="Probantia Admission" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    Probantia Admission
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../validation-tooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation tooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/record/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Record reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gates reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/receipts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Receipts reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/ceiling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ceiling reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/adapter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adapter reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/describe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Describe reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../store-a-record/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Record tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Submission tutorial
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Submission tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#put-the-evidence-into-a-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Put the evidence into a folder
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-the-grant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record the grant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-what-is-judged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record what is judged
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#state-the-submission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State the submission
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decide
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keep-the-refusal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep the refusal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#state-it-completely" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State it completely
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keep-the-repair-beside-the-refusal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep the repair beside the refusal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-a-changed-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See a changed result
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connect-an-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adapter tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../THREAT_MODEL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and authority boundaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0001-repository-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_18" >
+        
+          
+          <label class="md-nav__link" for="__nav_18" id="__nav_18_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribution and support
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_18_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_18">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribution and support
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributor conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GOVERNANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MAINTAINERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintainers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTORS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SUPPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting a concern
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../VALIDATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#put-the-evidence-into-a-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Put the evidence into a folder
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-the-grant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record the grant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-what-is-judged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record what is judged
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#state-the-submission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State the submission
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decide
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keep-the-refusal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep the refusal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#state-it-completely" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State it completely
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keep-the-repair-beside-the-refusal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep the repair beside the refusal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-a-changed-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See a changed result
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+PROBANTIA-ADMISSION — submission tutorial
+-->
+
+<h1 id="decide-on-a-submission">Decide on a submission</h1>
+<p>This page takes a few minutes. It puts a result, its approval, its grant and the record of its evaluation into one folder, states a submission, is refused, keeps the refusal, repairs the submission and gets a receipt with a claim ceiling. The checks run every example on this page and compare its output.</p>
+<h2 id="put-the-evidence-into-a-folder">Put the evidence into a folder</h2>
+<p>A submission and the files that it names lie in one folder. A result can be a file of any kind; only its digest matters.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; import hashlib
+&gt;&gt;&gt; import json
+&gt;&gt;&gt; import tempfile
+&gt;&gt;&gt; from pathlib import Path
+&gt;&gt;&gt; folder = tempfile.TemporaryDirectory()
+&gt;&gt;&gt; place = Path(folder.name)
+&gt;&gt;&gt; def put(name, data):
+...     (place / name).write_bytes(data)
+...     return hashlib.sha256(data).hexdigest()
+&gt;&gt;&gt; scores = put(&quot;scores.csv&quot;, b&quot;target,score\n1,0.5\n&quot;)
+&gt;&gt;&gt; approval = put(&quot;approval.txt&quot;, b&quot;Approved for the forecast review.\n&quot;)
+
+</code></pre>
+<p>A submission also cites the custody envelope, the record of the counts and the scorer. Each of them is a listed artefact like the scores, with a digest that is computed here.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; envelope = put(&quot;envelope.txt&quot;, b&quot;The signed envelope of this study.\n&quot;)
+&gt;&gt;&gt; counts = put(&quot;counts.csv&quot;, b&quot;target,state\n1,paired\n2,paired\n3,missing\n&quot;)
+&gt;&gt;&gt; scorer = put(&quot;scorer.py&quot;, b&quot;def score(forecast, outcome):\n    return (forecast - outcome) ** 2\n&quot;)
+
+</code></pre>
+<h2 id="record-the-grant">Record the grant</h2>
+<p>A grant is a record of its own. It permits one use of one artefact and refers to its approval by digest. The <a href="../store-a-record/">record tutorial</a> explains the form.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; from probantia_admission.record import project_record, store_record
+&gt;&gt;&gt; use = {
+...     &quot;derivative_scope&quot;: &quot;none&quot;,
+...     &quot;permitted_use&quot;: &quot;evaluation&quot;,
+...     &quot;audience&quot;: &quot;internal&quot;,
+...     &quot;purpose&quot;: &quot;forecast review&quot;,
+... }
+&gt;&gt;&gt; grant = {
+...     &quot;artifact_identity&quot;: {
+...         &quot;schema_id&quot;: &quot;probantia_admission.record_identity.v1&quot;,
+...         &quot;producer_distribution&quot;: &quot;example-producer&quot;,
+...         &quot;producer_version&quot;: &quot;1.0.0&quot;,
+...         &quot;producer_commit_sha&quot;: &quot;0&quot; * 40,
+...         &quot;author_role_id&quot;: &quot;role-a1&quot;,
+...     },
+...     &quot;node_kind&quot;: &quot;rights_grant&quot;,
+...     &quot;payload&quot;: {&quot;artifact_sha256&quot;: scores, &quot;approving_reference&quot;: approval, **use},
+... }
+&gt;&gt;&gt; _ = store_record(project_record(json.dumps(grant).encode(&quot;utf-8&quot;)).record, place / &quot;grant.json&quot;)
+
+</code></pre>
+<h2 id="record-what-is-judged">Record what is judged</h2>
+<p>A submission asks for a decision on one attempt or one evaluation, and that is a record too. Here it is the evaluation whose result is the file with the scores.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; evaluation = {
+...     &quot;artifact_identity&quot;: grant[&quot;artifact_identity&quot;],
+...     &quot;node_kind&quot;: &quot;evaluation_ref&quot;,
+...     &quot;payload&quot;: {
+...         &quot;scorer_sha256&quot;: scorer,
+...         &quot;metric&quot;: &quot;Brier score&quot;,
+...         &quot;result_sha256&quot;: scores,
+...         &quot;evaluator_role_id&quot;: &quot;role-e1&quot;,
+...     },
+... }
+&gt;&gt;&gt; judged = project_record(json.dumps(evaluation).encode(&quot;utf-8&quot;)).record
+&gt;&gt;&gt; _ = store_record(judged, place / &quot;evaluation.json&quot;)
+
+</code></pre>
+<h2 id="state-the-submission">State the submission</h2>
+<p>The document names the files and states what the gates compare. None of these files has a signed statement inside, and each artefact says so. The study had three targets. One of them has no outcome yet, and the forecasts for the other two were sealed before their labels were opened.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; def artefact(name, role, sha256, file, attempt):
+...     return {
+...         &quot;name&quot;: name,
+...         &quot;role&quot;: role,
+...         &quot;sha256&quot;: sha256,
+...         &quot;file&quot;: file,
+...         &quot;attestation&quot;: None,
+...         &quot;attempt_id&quot;: attempt,
+...         &quot;carries_target_data&quot;: False,
+...         &quot;signed_statement&quot;: &quot;none&quot;,
+...     }
+&gt;&gt;&gt; submission = {
+...     &quot;schema_id&quot;: &quot;probantia_admission.submission.v1&quot;,
+...     &quot;attempt_id&quot;: &quot;run-7&quot;,
+...     &quot;artifacts&quot;: [
+...         artefact(&quot;scores&quot;, &quot;evidence&quot;, scores, &quot;scores.csv&quot;, &quot;run-7&quot;),
+...         artefact(&quot;approval&quot;, &quot;approval&quot;, approval, &quot;approval.txt&quot;, None),
+...         artefact(&quot;envelope&quot;, &quot;envelope&quot;, envelope, &quot;envelope.txt&quot;, None),
+...         artefact(&quot;counts&quot;, &quot;counts&quot;, counts, &quot;counts.csv&quot;, &quot;run-7&quot;),
+...         artefact(&quot;scorer&quot;, &quot;scorer&quot;, scorer, &quot;scorer.py&quot;, None),
+...     ],
+...     &quot;subject&quot;: &quot;evaluation.json&quot;,
+...     &quot;grants&quot;: [],
+...     &quot;dispositions&quot;: [],
+...     &quot;repairs&quot;: None,
+...     &quot;envelope&quot;: {&quot;state&quot;: &quot;verified&quot;, &quot;sha256&quot;: envelope, &quot;older_anchor&quot;: None},
+...     &quot;requested_use&quot;: use,
+...     &quot;cohort&quot;: {
+...         &quot;record_sha256&quot;: counts,
+...         &quot;enrolled&quot;: 3,
+...         &quot;observed&quot;: 2,
+...         &quot;missing_acquisition&quot;: 1,
+...         &quot;candidate_abstained&quot;: 0,
+...         &quot;excluded_by_protocol&quot;: 0,
+...         &quot;scored_zero&quot;: 0,
+...         &quot;paired&quot;: 2,
+...         &quot;without_reason&quot;: 0,
+...     },
+...     &quot;submitted_as&quot;: &quot;original&quot;,
+...     &quot;scorer_sha256&quot;: scorer,
+...     &quot;frozen_scorer_sha256&quot;: scorer,
+...     &quot;replay&quot;: None,
+...     &quot;procedure&quot;: {
+...         &quot;reference&quot;: &quot;physical&quot;,
+...         &quot;openings&quot;: {
+...             &quot;sealed_until_after_registration&quot;: 2,
+...             &quot;opened_before_registration&quot;: 0,
+...             &quot;missing&quot;: 0,
+...         },
+...         &quot;anchor_tier&quot;: &quot;external_independent&quot;,
+...         &quot;chronology_order&quot;: &quot;resolved&quot;,
+...         &quot;evaluator&quot;: &quot;distinct_vendor&quot;,
+...         &quot;custodian&quot;: &quot;distinct_seat_same_vendor&quot;,
+...     },
+... }
+
+</code></pre>
+<h2 id="decide">Decide</h2>
+<p>The command takes the document and the time of the decision. <code>decide</code> below runs it as a program would and returns the exit code with the report.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; import io
+&gt;&gt;&gt; from probantia_admission.command import main
+&gt;&gt;&gt; def decide(document):
+...     path = place / &quot;submission.json&quot;
+...     _ = path.write_text(json.dumps(document), encoding=&quot;utf-8&quot;)
+...     printed = io.StringIO()
+...     code = main([&quot;submission&quot;, &quot;decide&quot;, str(path), &quot;2026-12-27T09:00:00Z&quot;], output=printed)
+...     return code, json.loads(printed.getvalue())
+&gt;&gt;&gt; code, report = decide(submission)
+&gt;&gt;&gt; code, report[&quot;admission_status&quot;]
+(5, 'refused')
+&gt;&gt;&gt; for refusal in report[&quot;refusals&quot;]:
+...     print(refusal[&quot;ground&quot;], [one[&quot;name&quot;] for one in refusal[&quot;affected&quot;]])
+use_not_covered_by_rights ['scores', 'approval']
+
+</code></pre>
+<p>The grant exists, but the submission does not list it. Nothing permits the use of the scores, and the approval belongs to nothing.</p>
+<h2 id="keep-the-refusal">Keep the refusal</h2>
+<p><code>submission decide</code> only prints. <code>receipt write</code> decides in the same way and keeps the decision in a folder of receipts. It also takes the trust policy, the role that decides and the commit of the program.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; _ = put(&quot;policy.txt&quot;, b&quot;The project owner approves each use.\n&quot;)
+&gt;&gt;&gt; store = place / &quot;receipts&quot;
+&gt;&gt;&gt; store.mkdir()
+&gt;&gt;&gt; def keep(document):
+...     path = place / &quot;submission.json&quot;
+...     _ = path.write_text(json.dumps(document), encoding=&quot;utf-8&quot;)
+...     printed = io.StringIO()
+...     policy, role, commit = str(place / &quot;policy.txt&quot;), &quot;role-ad1&quot;, &quot;0&quot; * 40
+...     what = [str(path), &quot;2026-12-27T09:00:00Z&quot;, policy, str(store), role, commit]
+...     code = main([&quot;receipt&quot;, &quot;write&quot;, *what], output=printed)
+...     return code, json.loads(printed.getvalue())
+&gt;&gt;&gt; code, refused = keep(submission)
+&gt;&gt;&gt; code, refused[&quot;status&quot;], refused[&quot;ground&quot;]
+(5, 'stored', 'use_not_covered_by_rights')
+&gt;&gt;&gt; code, again = keep(submission)
+&gt;&gt;&gt; again[&quot;status&quot;], again[&quot;receipt_sha256&quot;] == refused[&quot;receipt_sha256&quot;]
+('found', True)
+
+</code></pre>
+<p>The second delivery found the first receipt and changed nothing.</p>
+<h2 id="state-it-completely">State it completely</h2>
+<pre><code class="language-pycon">&gt;&gt;&gt; code, report = decide({**submission, &quot;grants&quot;: [&quot;grant.json&quot;]})
+&gt;&gt;&gt; code, report[&quot;admission_status&quot;], report[&quot;eligibility&quot;][&quot;ceiling&quot;][&quot;strength&quot;]
+(0, 'admitted', 'prospective_single_vendor')
+&gt;&gt;&gt; report[&quot;eligibility&quot;][&quot;set_by&quot;]
+'base'
+
+</code></pre>
+<p>The ceiling is the strongest claim that this procedure can support. It says nothing about the scores.</p>
+<h2 id="keep-the-repair-beside-the-refusal">Keep the repair beside the refusal</h2>
+<p>The refusal has a receipt, so the complete submission can name it, with what was refused and the edge between the two. They lie in the folder of the submission like every other file.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; import shutil
+&gt;&gt;&gt; before = store / refused[&quot;context_sha256&quot;]
+&gt;&gt;&gt; _ = shutil.copy(f&quot;{before}.receipt.json&quot;, place / &quot;refusal.json&quot;)
+&gt;&gt;&gt; _ = shutil.copy(f&quot;{before}.judges.json&quot;, place / &quot;refuses.json&quot;)
+&gt;&gt;&gt; files = {&quot;refusal&quot;: &quot;refusal.json&quot;, &quot;refused&quot;: &quot;evaluation.json&quot;, &quot;refuses&quot;: &quot;refuses.json&quot;}
+&gt;&gt;&gt; code, admitted = keep({**submission, &quot;grants&quot;: [&quot;grant.json&quot;], &quot;repairs&quot;: files})
+&gt;&gt;&gt; code, admitted[&quot;status&quot;], admitted[&quot;admission_status&quot;]
+(0, 'stored', 'admitted')
+&gt;&gt;&gt; for name in sorted(path.name for path in store.glob(admitted[&quot;context_sha256&quot;] + &quot;*&quot;)):
+...     print(name.partition(&quot;.&quot;)[2])
+judges.json
+receipt.json
+receipt.json.sha256
+receipt.md
+repairs.json
+
+</code></pre>
+<p>Both receipts stay. Whoever has the files can decide again and compare the receipt with the result:</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; def verify():
+...     receipt = store / (admitted[&quot;context_sha256&quot;] + &quot;.receipt.json&quot;)
+...     printed = io.StringIO()
+...     what = [str(receipt), str(place / &quot;submission.json&quot;), str(place / &quot;policy.txt&quot;)]
+...     code = main([&quot;receipt&quot;, &quot;verify&quot;, *what], output=printed)
+...     return code, json.loads(printed.getvalue())
+&gt;&gt;&gt; code, report = verify()
+&gt;&gt;&gt; code, report[&quot;status&quot;]
+(0, 'verified')
+
+</code></pre>
+<h2 id="see-a-changed-result">See a changed result</h2>
+<p>The digest is computed from the file in every decision. A result that was changed afterwards no longer has the cited one.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; _ = put(&quot;scores.csv&quot;, b&quot;target,score\n1,0.9\n&quot;)
+&gt;&gt;&gt; code, report = decide({**submission, &quot;grants&quot;: [&quot;grant.json&quot;]})
+&gt;&gt;&gt; code, report[&quot;refusals&quot;][0][&quot;ground&quot;]
+(5, 'custody_digest_mismatch')
+
+</code></pre>
+<p>The receipt of the admission no longer fits the files either:</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; _ = keep({**submission, &quot;grants&quot;: [&quot;grant.json&quot;], &quot;repairs&quot;: files})
+&gt;&gt;&gt; code, report = verify()
+&gt;&gt;&gt; code, report[&quot;code&quot;]
+(2, 'receipt_mismatch')
+&gt;&gt;&gt; folder.cleanup()
+
+</code></pre>
+<p>The <a href="../../api/receipts/">receipts reference</a> says what a receipt holds and what stands beside it. The <a href="../../api/gates/">gates reference</a> lists every ground, every member of the document and the facts that are taken as stated.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Concepts © 1996–2026 and code © 2020–2026 Miroslav Šotek · AGPL-3.0-or-later, commercial licence available
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -6,17 +6,17 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="The record model and the claim ceiling for a planned deterministic admission of scientific evidence, with repository validation tooling">
+        <meta name="description" content="The record model, the admission gates and the claim ceiling of a deterministic admission of scientific evidence, with repository validation tooling">
       
       
       
         <link rel="canonical" href="https://anulum.github.io/probantia-admission/0.0/api/ceiling/">
       
       
-        <link rel="prev" href="../record/">
+        <link rel="prev" href="../receipts/">
       
       
-        <link rel="next" href="../describe/">
+        <link rel="next" href="../adapter/">
       
       
         
@@ -330,6 +330,60 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gates reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../receipts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Receipts reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -529,6 +583,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../adapter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adapter reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../describe/" class="md-nav__link">
         
   
@@ -591,6 +672,60 @@
     
   
     Record tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/decide-on-a-submission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Submission tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/connect-an-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adapter tutorial
   
 
     
@@ -699,10 +834,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_18" >
         
           
-          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_18" id="__nav_18_label" tabindex="0">
             
   
   
@@ -720,8 +855,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_13">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_18_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_18">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1242,7 +1377,7 @@ PROBANTIA-ADMISSION — ceiling reference
 </table>
 <p><code>outward_verifiable</code> is true for an anchor of the tier <code>external_independent</code> only. A prospective claim that is made outside the organisation needs such an anchor. The value describes the anchor: it stays true when the ceiling is low for another reason.</p>
 <h2 id="what-is-not-decided-here">What is not decided here</h2>
-<p>The function takes the facts of a procedure as stated. Whether an evaluator is of another vendor, or an anchor proves what its tier says, must be checked where the records are. The gates that refuse a submission, for example one with a digest that does not match or one that was withdrawn, come before any ceiling and are not implemented. Restoring a withdrawn submission gives no ceiling back: it is computed again.</p>
+<p>The function takes the facts of a procedure as stated. Whether an evaluator is of another vendor, or an anchor proves what its tier says, must be checked where the records are. The <a href="../gates/">gates</a> that refuse a submission, for example one with a digest that does not match or one that was withdrawn, come before any ceiling. Restoring a withdrawn submission gives no ceiling back: it is computed again.</p>
 
 
 <div class="doc doc-object doc-module">
@@ -1485,6 +1620,7 @@ simulator or reference function.</p>
               <div class="doc-md-description">
                 <p>For each scored target, whether its labels were <code>sealed_until_after_registration</code> of the
 forecast, <code>opened_before_registration</code>, or whether no opening is recorded: <code>missing</code>.
+A study that scored no target says it for each enrolled one.
 Two subsets that are reported separately are two procedures.</p>
               </div>
             </td>

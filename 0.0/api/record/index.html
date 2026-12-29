@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="The record model and the claim ceiling for a planned deterministic admission of scientific evidence, with repository validation tooling">
+        <meta name="description" content="The record model, the admission gates and the claim ceiling of a deterministic admission of scientific evidence, with repository validation tooling">
       
       
       
@@ -16,7 +16,7 @@
         <link rel="prev" href="../command/">
       
       
-        <link rel="next" href="../ceiling/">
+        <link rel="next" href="../gates/">
       
       
         
@@ -480,6 +480,17 @@
     <span class="md-ellipsis">
       
         Projection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.checked_identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        checked_identity
       
     </span>
   </a>
@@ -1013,6 +1024,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gates reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../receipts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Receipts reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../ceiling/" class="md-nav__link">
         
   
@@ -1021,6 +1086,33 @@
     
   
     Ceiling reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adapter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adapter reference
   
 
     
@@ -1102,6 +1194,60 @@
     
   
     Record tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/decide-on-a-submission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Submission tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/connect-an-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adapter tutorial
   
 
     
@@ -1210,10 +1356,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_18" >
         
           
-          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_18" id="__nav_18_label" tabindex="0">
             
   
   
@@ -1231,8 +1377,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_13">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_18_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_18">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1614,6 +1760,17 @@
     <span class="md-ellipsis">
       
         Projection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.record.checked_identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        checked_identity
       
     </span>
   </a>
@@ -2221,7 +2378,7 @@ probantia-admission record project INPUT OUTPUT
 </tr>
 <tr>
 <td><code>custody_invalid</code></td>
-<td>The signed envelope does not verify.</td>
+<td>The signed envelope does not verify, or a signed statement inside an artefact does not hold.</td>
 </tr>
 <tr>
 <td><code>custody_stale_without_existence_anchor</code></td>
@@ -2229,7 +2386,7 @@ probantia-admission record project INPUT OUTPUT
 </tr>
 <tr>
 <td><code>custody_unavailable_at_admission</code></td>
-<td>The envelope could not be checked.</td>
+<td>The envelope could not be checked, or there is none and only the author vouches for an artefact.</td>
 </tr>
 <tr>
 <td><code>withdrawn_active</code></td>
@@ -2241,23 +2398,23 @@ probantia-admission record project INPUT OUTPUT
 </tr>
 <tr>
 <td><code>attempt_identity_mismatch</code></td>
-<td>Forecast, outcome, score or replay belong to different attempts, or one of them has been superseded.</td>
+<td>An artefact or the judged record belongs to another attempt, or it has been superseded.</td>
 </tr>
 <tr>
 <td><code>use_not_covered_by_rights</code></td>
-<td>The requested use goes beyond what was granted.</td>
+<td>The requested use goes beyond what was granted, or an approval belongs to no grant.</td>
 </tr>
 <tr>
 <td><code>cohort_accounting_mismatch</code></td>
-<td>The numbers of targets do not add up, or a target is missing without a reason.</td>
+<td>The numbers of targets do not add up, or a target is missing, abstained or excluded without a reason.</td>
 </tr>
 <tr>
 <td><code>replay_not_reproduced</code></td>
-<td>A replay did not give the recorded result.</td>
+<td>A replay did not give the recorded result, or the scorer is not the frozen one.</td>
 </tr>
 </tbody>
 </table>
-<p>A record holds the decision of whoever made it. The package does not yet find a ground itself.</p>
+<p>A record holds the decision of whoever made it. The package decides itself with <a href="../gates/#deciding-on-files"><code>submission decide</code></a> and keeps the decision with <a href="../receipts/"><code>receipt write</code></a>.</p>
 <h2 id="edges">Edges</h2>
 <table>
 <thead>
@@ -2436,7 +2593,7 @@ probantia-admission record project INPUT OUTPUT
 <p>What an edge asks of its two nodes is checked by <code>verify-edge</code>.</p>
 <h2 id="codes-in-the-report">Codes in the report</h2>
 <p>A refusal names its code and the rule that failed, for a field with its place in the record, and never repeats content of the record. A file that cannot be read or written is reported as <code>file_unavailable</code>, an invalid invocation as <code>invalid_arguments</code>.</p>
-<p>Storing ends in two steps: the record gets its name, then its hidden name <code>.record-…</code> in the same folder goes. If the system stops between them, or the second step fails, the record stands there whole under two names, and <code>verify</code> refuses it as <code>not_single_link</code>. Remove the hidden name, and verify again.</p>
+<p>A record is written into a file without a name, which gets its name in one step when all of it is on the disk. If the system stops before, nothing is left. The folder must lie on a Linux file system that can hold such a file, as ext4, XFS, Btrfs and tmpfs can; on another one storing ends with <code>file_unavailable</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2448,6 +2605,10 @@ probantia-admission record project INPUT OUTPUT
 <tr>
 <td><code>byte_order_mark</code></td>
 <td>The file starts with a byte order mark.</td>
+</tr>
+<tr>
+<td><code>companion_mismatch</code></td>
+<td>A file beside a <a href="../receipts/">receipt</a> does not follow from it.</td>
 </tr>
 <tr>
 <td><code>cross_role_lineage_overlap</code></td>
@@ -2544,6 +2705,10 @@ probantia-admission record project INPUT OUTPUT
 <tr>
 <td><code>not_utf8</code></td>
 <td>The file is not UTF-8.</td>
+</tr>
+<tr>
+<td><code>receipt_mismatch</code></td>
+<td>A <a href="../receipts/">receipt</a> says something else than its files give, or lies under another name.</td>
 </tr>
 <tr>
 <td><code>record_exists</code></td>
@@ -2853,6 +3018,24 @@ is cited by; whether it may support a claim is another question.</p>
 
 </div>
 
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_admission.record.checked_identity" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">checked_identity</span><span class="p">(</span><span class="n">identity</span><span class="p">:</span> <span class="n">ArtifactIdentity</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ArtifactIdentity</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return an identity that was made by hand, after holding it to the form of a received one.</p>
+
+
+    </div>
+
+</div>
 
 <div class="doc doc-object doc-function">
 

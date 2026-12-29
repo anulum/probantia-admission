@@ -1,0 +1,3862 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The record model, the admission gates and the claim ceiling of a deterministic admission of scientific evidence, with repository validation tooling">
+      
+      
+      
+        <link rel="canonical" href="https://anulum.github.io/probantia-admission/0.0/api/adapter/">
+      
+      
+        <link rel="prev" href="../ceiling/">
+      
+      
+        <link rel="next" href="../describe/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/anulum_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Adapter reference - Probantia Admission</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="tdm-reservation" content="1"><style>.md-copyright{color:var(--md-footer-fg-color--light)}.md-typeset a{text-decoration:underline}.md-typeset pre>code{white-space:pre-wrap;overflow-wrap:anywhere}:root,[data-md-color-scheme=default]{--md-code-hl-comment-color:#5c6670;--md-code-hl-generic-color:#5c6670;--md-code-hl-operator-color:#5c6670;--md-code-hl-punctuation-color:#5c6670;--md-code-hl-variable-color:#5c6670}</style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adapters" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Probantia Admission" class="md-header__button md-logo" aria-label="Probantia Admission" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Probantia Admission
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Adapter reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Probantia Admission" class="md-nav__button md-logo" aria-label="Probantia Admission" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    Probantia Admission
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../validation-tooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation tooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../record/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Record reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gates reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../receipts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Receipts reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ceiling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ceiling reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adapter reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adapter reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-declaration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The declaration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-three-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The three questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-states-of-a-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The states of a unit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-an-adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking an adapter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taking-the-answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Taking the answers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-documents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The documents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-not-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not checked
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        adapter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adapter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adapter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Adapter.declaration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        declaration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Adapter.compare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        compare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Adapter.inspect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        inspect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Adapter.outcome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        outcome
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.AdapterFault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AdapterFault
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Bundle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bundle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.BundleFile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BundleFile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparison
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Declaration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declaration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Examination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examination
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.ExaminedBundle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ExaminedBundle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Inspection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Outcome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outcome
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.PlannedUnit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PlannedUnit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.UnitState" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UnitState
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.answer_bytes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        answer_bytes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.bundle_at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bundle_at
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.check_adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_adapter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.cohort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cohort
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.examine_adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        examine_adapter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.parse_answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parse_answer
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../describe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Describe reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/first-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/store-a-record/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Record tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/decide-on-a-submission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Submission tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/connect-an-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adapter tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../THREAT_MODEL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and authority boundaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0001-repository-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_18" >
+        
+          
+          <label class="md-nav__link" for="__nav_18" id="__nav_18_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribution and support
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_18_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_18">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribution and support
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributor conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GOVERNANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MAINTAINERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintainers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTORS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SUPPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting a concern
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../VALIDATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-declaration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The declaration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-three-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The three questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-states-of-a-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The states of a unit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-an-adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking an adapter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taking-the-answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Taking the answers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-documents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The documents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-not-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not checked
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        adapter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adapter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adapter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Adapter.declaration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        declaration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Adapter.compare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        compare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Adapter.inspect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        inspect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Adapter.outcome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        outcome
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.AdapterFault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AdapterFault
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Bundle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bundle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.BundleFile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BundleFile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparison
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Declaration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declaration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Examination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examination
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.ExaminedBundle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ExaminedBundle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Inspection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.Outcome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outcome
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.PlannedUnit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PlannedUnit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.UnitState" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UnitState
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.answer_bytes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        answer_bytes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.bundle_at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bundle_at
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.check_adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_adapter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.cohort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cohort
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.examine_adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        examine_adapter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.adapter.parse_answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parse_answer
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+PROBANTIA-ADMISSION — adapter reference
+-->
+
+<h1 id="adapters">Adapters</h1>
+<p>An adapter answers for one experiment. A loop can ask any experiment the same questions, and neither of them imports the code of the other: the experiment keeps its own rules, words and files, and the loop reads only what this page describes.</p>
+<p>An experiment is asked about a bundle: a folder with the list of its files, as <code>bundle_at</code> returns it. The question is always about the whole bundle, because what holds for one unit may depend on the units before it.</p>
+<h2 id="the-declaration">The declaration</h2>
+<p>An adapter says once, before it is asked about any bundle, what it serves.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schema_id</code></td>
+<td>The edition of the interface, <code>probantia_admission.adapter_protocol.v1</code>.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>A name for the experiment, which means nothing here.</td>
+</tr>
+<tr>
+<td><code>freeze_sha256s</code></td>
+<td>The digests of its freezes in their order, at least one. The last is that of the frozen protocol that the experiment serves.</td>
+</tr>
+<tr>
+<td><code>units</code></td>
+<td>Every planned unit in the order of the protocol, each with a <code>name</code> of its own and a <code>parent</code>: what it is a part of, such as the specimen of a repeated measurement, or null. A parent is carried as stated and never counted.</td>
+</tr>
+<tr>
+<td><code>refusal_grounds</code></td>
+<td>Every ground on which the experiment can refuse a bundle, at least one.</td>
+</tr>
+<tr>
+<td><code>outcome_words</code></td>
+<td>Every word that the outcome can have, at least one.</td>
+</tr>
+<tr>
+<td><code>decided_by</code></td>
+<td><code>experiment</code> when the experiment computes the outcome, <code>domain</code> when the domain returns it.</td>
+</tr>
+<tr>
+<td><code>scorer_sha256</code></td>
+<td>The digest of the scorer.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-three-questions">The three questions</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inspect(bundle)</code></td>
+<td>An inspection. <code>ground</code> is null for an accepted bundle, or one declared ground. <code>units</code> gives every planned unit of an accepted bundle once, in the order of the declaration, and is empty for a refused bundle.</td>
+</tr>
+<tr>
+<td><code>outcome(bundle)</code></td>
+<td>The outcome of an accepted bundle: one declared <code>word</code>, in <code>scored_zero</code> the number of scores that are exactly zero, and <code>decided_by</code> as declared. A refused bundle has no outcome, and the answer is <code>None</code>.</td>
+</tr>
+<tr>
+<td><code>compare(first, second)</code></td>
+<td>A comparison. <code>result</code> is <code>agrees</code>, <code>differs</code> or <code>undecided</code>. <code>deciding</code> lists what the result rests on: the differences that count, or what stands in the way of a decision; it is empty exactly when the bundles agree. <code>reported</code> lists differences that change nothing.</td>
+</tr>
+</tbody>
+</table>
+<p>A refused bundle is an answer. An experiment that breaks, or that answers in another form, has refused nothing: that is a fault of the adapter.</p>
+<p>An answer never says which bytes it is about. Whoever asks computes the digests of the bundle.</p>
+<h2 id="the-states-of-a-unit">The states of a unit</h2>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scored</code></td>
+<td>The unit was observed and has a score.</td>
+</tr>
+<tr>
+<td><code>abstained</code></td>
+<td>It was observed, and the candidate gave no forecast.</td>
+</tr>
+<tr>
+<td><code>excluded</code></td>
+<td>It was observed, and the frozen protocol leaves it out of the scoring. A unit that only warms something up belongs here.</td>
+</tr>
+<tr>
+<td><code>missing</code></td>
+<td>It was not observed.</td>
+</tr>
+</tbody>
+</table>
+<p>Every state but <code>scored</code> has a <code>reason</code>, and a scored unit has none.</p>
+<p><code>cohort</code> turns an inspection into the counts of a <a href="../gates/#the-counts">submission</a>. The number of zero scores comes from the outcome, and the digest from the caller: it names the record that states the counts, for which the document of the inspection can serve. The number of openings stands in the submission alone, so the ninth gate notices an excluded unit that an inspection calls scored.</p>
+<h2 id="checking-an-adapter">Checking an adapter</h2>
+<p><code>check_adapter</code> takes what makes an adapter, for example its class, and some bundles. It copies every bundle twice into folders of other names and asks every question about the first copies, also the comparison of each pair. Then it makes a new adapter and asks everything again about the second copies, in the opposite order. It returns every fault that shows as data, and an empty tuple when none does. An answer that is missing or malformed is not held against the declaration, so another fault can show after its repair.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Found when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>raised</code></td>
+<td>The adapter raises an exception or ends the program.</td>
+</tr>
+<tr>
+<td><code>malformed_answer</code></td>
+<td>An answer does not have its form, for example because it names a unit twice, or the adapter was handed a document that the reader refuses.</td>
+</tr>
+<tr>
+<td><code>answer_changed</code></td>
+<td>The second answer to a question is another one.</td>
+</tr>
+<tr>
+<td><code>bundle_changed</code></td>
+<td>A copy of a bundle has a file or folder more or less, or other bytes in a file.</td>
+</tr>
+<tr>
+<td><code>units_differ</code></td>
+<td>The units of an accepted bundle are not the planned ones in their order.</td>
+</tr>
+<tr>
+<td><code>undeclared_word</code></td>
+<td>A ground, the word of an outcome or who decided is not as declared.</td>
+</tr>
+<tr>
+<td><code>outcome_state_mismatch</code></td>
+<td>A refused bundle has an outcome, or an accepted one has none.</td>
+</tr>
+<tr>
+<td><code>scored_zero_mismatch</code></td>
+<td>More scores are zero than units are scored.</td>
+</tr>
+<tr>
+<td><code>same_bundle_differs</code></td>
+<td>A bundle differs from its own copy. <code>undecided</code> is no fault.</td>
+</tr>
+</tbody>
+</table>
+<p>A fault is about the adapter and says nothing about a bundle. Give the check a bundle that the experiment accepts and one that it refuses: what no bundle shows, no check finds. The copies lie in the temporary folder of the system while the check runs, and need twice the room of the bundles.</p>
+<h2 id="taking-the-answers">Taking the answers</h2>
+<p><code>examine_adapter</code> runs the same check and returns the answers that passed it. Whoever uses an experiment takes them from here: a question asked again after the check would get an answer that nobody has checked. When a fault shows, it returns the faults and no answer, also when the fault concerns another bundle.</p>
+<p>An <code>Examination</code> holds:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>declaration</code></td>
+<td>The declaration.</td>
+</tr>
+<tr>
+<td><code>bundles</code></td>
+<td>For each folder in the order given: <code>files</code>, the name and the SHA-256 digest of every file that the adapter was given; <code>inspection</code>; and <code>outcome</code>, which is <code>None</code> exactly for a refused bundle.</td>
+</tr>
+<tr>
+<td><code>comparisons</code></td>
+<td>A row for each folder with a comparison for each folder: <code>comparisons[0][1]</code> says whether the second bundle agrees with the first.</td>
+</tr>
+</tbody>
+</table>
+<p>The digests are those of the copies that the adapter read.</p>
+<h2 id="the-documents">The documents</h2>
+<p>The declaration and each answer have a JSON document, so an experiment can run in a process or an environment of its own. <code>answer_bytes</code> writes one and <code>parse_answer</code> reads it. A document has the members above, <code>schema_id</code> and <code>document_kind</code>: <code>declaration</code>, <code>inspection</code>, <code>outcome</code> or <code>comparison</code>. A refused bundle has no document of an outcome.</p>
+<p>The JSON Schema <code>probantia_admission.adapter_protocol.v1</code> states their form, and the package ships it. Four rules are left to the reader:</p>
+<ul>
+<li>the document has at most 16 MiB;</li>
+<li>it is strict JSON: a member occurs once, a number is an integer in one form, and nothing nests deeper than 64 levels;</li>
+<li>two planned units have different names, also under different parents;</li>
+<li>a unit has one state in an inspection.</li>
+</ul>
+<p>A refusal is a <code>RecordError</code> with one of the <a href="../record/#codes-in-the-report">codes</a> of the records. An instance that a program makes itself is checked by the same reader when <code>answer_bytes</code> writes it, <code>cohort</code> counts it or <code>examine_adapter</code> receives it. Making it checks nothing.</p>
+<h2 id="what-is-not-checked">What is not checked</h2>
+<ul>
+<li><code>check_adapter</code> and <code>examine_adapter</code> run the adapter in their own process and with its rights. They are no protection against code that you do not trust, and an adapter that never returns stops them.</li>
+<li>Whether a state, a score or an outcome is right is not known here.</li>
+<li>An adapter that writes into a bundle and removes everything again is not noticed, and neither is one that writes elsewhere.</li>
+<li>That the frozen protocol, the scorer and the freezes exist under the declared digests is taken as stated.</li>
+<li>An answer that depends on the machine, the time of day or the network shows only when that changes between the two rounds.</li>
+</ul>
+<p>Today the interface has one edition, and this repository holds only the small adapters of its tests and of the <a href="../../tutorials/connect-an-experiment/">tutorial</a>. A later edition will let an experiment name the planted challenges on which it was tried. Arrays, tolerances and rules on retention will stay with the experiment.</p>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="probantia_admission.adapter"></a>
+    <div class="doc doc-contents first">
+
+        <p>Ask any experiment the same questions, so that neither side imports the other.</p>
+<p>An experiment states once, in its :class:<code>Declaration</code>, which frozen protocol it serves, which
+units it has planned and which words it can answer with. After that it is asked about bundles. A
+bundle is a folder with the list of its files; it is always asked about as a whole, because what is
+said about one unit may depend on the units before it. There are three questions:</p>
+<ul>
+<li><code>inspect</code>: is the bundle accepted, or on which ground is it refused, and what became of every
+  planned unit;</li>
+<li><code>outcome</code>: which of the declared words is the result;</li>
+<li><code>compare</code>: does a second bundle agree with the first.</li>
+</ul>
+<p>:class:<code>Adapter</code> is the form of an object that answers them. :func:<code>check_adapter</code> runs one and
+returns its faults, and :func:<code>examine_adapter</code> returns the answers when there are none. Every answer also has a document (:func:<code>answer_bytes</code>,
+:func:<code>parse_answer</code>), so that an experiment can run in a process or an environment of its own. An
+answer never says which bytes it is about: whoever asks computes the digest of the bundle.</p>
+<p>An instance made by hand is checked when it becomes a document; its fields must have the types that
+the class states.</p>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <p>Three units were planned. The first only warms the instrument up, so the protocol leaves it out:</p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">inspection</span> <span class="o">=</span> <span class="n">Inspection</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">ground</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">units</span><span class="o">=</span><span class="p">(</span>
+<span class="gp">... </span>        <span class="n">UnitState</span><span class="p">(</span><span class="s2">"run-1"</span><span class="p">,</span> <span class="s2">"excluded"</span><span class="p">,</span> <span class="s2">"The first run warms the instrument up."</span><span class="p">),</span>
+<span class="gp">... </span>        <span class="n">UnitState</span><span class="p">(</span><span class="s2">"run-2"</span><span class="p">,</span> <span class="s2">"scored"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<span class="gp">... </span>        <span class="n">UnitState</span><span class="p">(</span><span class="s2">"run-3"</span><span class="p">,</span> <span class="s2">"missing"</span><span class="p">,</span> <span class="s2">"The instrument was off."</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="p">),</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">parse_answer</span><span class="p">(</span><span class="n">answer_bytes</span><span class="p">(</span><span class="n">inspection</span><span class="p">),</span> <span class="n">Inspection</span><span class="p">)</span> <span class="o">==</span> <span class="n">inspection</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">counts</span> <span class="o">=</span> <span class="n">cohort</span><span class="p">(</span><span class="n">inspection</span><span class="p">,</span> <span class="n">scored_zero</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">record_sha256</span><span class="o">=</span><span class="s2">"c"</span> <span class="o">*</span> <span class="mi">64</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">counts</span><span class="o">.</span><span class="n">enrolled</span><span class="p">,</span> <span class="n">counts</span><span class="o">.</span><span class="n">observed</span><span class="p">,</span> <span class="n">counts</span><span class="o">.</span><span class="n">excluded_by_protocol</span><span class="p">,</span> <span class="n">counts</span><span class="o">.</span><span class="n">paired</span>
+<span class="go">(3, 2, 1, 1)</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.adapter.Adapter" class="doc doc-heading">
+            <code>Adapter</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="typing.Protocol">Protocol</span></code></p>
+
+
+
+        <p>An object that answers for one experiment. It leaves every bundle as it is.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="probantia_admission.adapter.Adapter.declaration" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">declaration</span><span class="p">:</span> <span class="n">Declaration</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return what the experiment says about itself, always the same.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia_admission.adapter.Adapter.compare" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">compare</span><span class="p">(</span><span class="n">first</span><span class="p">:</span> <span class="n">Bundle</span><span class="p">,</span> <span class="n">second</span><span class="p">:</span> <span class="n">Bundle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Comparison</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Say whether the second bundle agrees with the first.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia_admission.adapter.Adapter.inspect" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">inspect</span><span class="p">(</span><span class="n">bundle</span><span class="p">:</span> <span class="n">Bundle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Inspection</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Say whether the bundle is accepted and what became of every planned unit.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia_admission.adapter.Adapter.outcome" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">outcome</span><span class="p">(</span><span class="n">bundle</span><span class="p">:</span> <span class="n">Bundle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Outcome</span> <span class="o">|</span> <span class="kc">None</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the result of a bundle, or <code>None</code> for one that <code>inspect</code> refuses.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.adapter.AdapterFault" class="doc doc-heading">
+            <code>AdapterFault</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One fault of an adapter, which says nothing about the bundle.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.AdapterFault.code">code</span></code></td>
+            <td>
+                  <code><span title="probantia_admission.adapter.FaultCode">FaultCode</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What is wrong.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.AdapterFault.where">where</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The question, such as <code>inspect(0)</code> for the first folder, or the folder, such as
+<code>folder(0)</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.AdapterFault.detail">detail</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The rule that does not hold, or the type of the exception.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.adapter.Bundle" class="doc doc-heading">
+            <code>Bundle</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A folder and the names of all its files, relative to it and in ascending order.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.adapter.BundleFile" class="doc doc-heading">
+            <code>BundleFile</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A file of a bundle by its name in the bundle and the digest of its bytes.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.adapter.Comparison" class="doc doc-heading">
+            <code>Comparison</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Whether two bundles agree.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Comparison.kind">kind</span></code></td>
+            <td>
+                  <code><span title="typing.ClassVar">ClassVar</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The word by which a document names what it is.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Comparison.result">result</span></code></td>
+            <td>
+                  <code><span title="probantia_admission.adapter.Agreement">Agreement</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>agrees</code>, <code>differs</code>, or <code>undecided</code> when the experiment cannot tell, for example
+because one bundle comes from another environment.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Comparison.deciding">deciding</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What the result rests on: every difference that makes the bundles differ, or whatever stands
+in the way of a decision. Empty exactly when they agree.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Comparison.reported">reported</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Differences that change nothing in the result.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.adapter.Declaration" class="doc doc-heading">
+            <code>Declaration</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>What an experiment says about itself once, before it is asked about any bundle.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Declaration.kind">kind</span></code></td>
+            <td>
+                  <code><span title="typing.ClassVar">ClassVar</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The word by which a document names what it is.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Declaration.name">name</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The name of the experiment, which means nothing here.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Declaration.freeze_sha256s">freeze_sha256s</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The digests of its freezes in their order. The last one is that of the frozen protocol which
+the experiment serves.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Declaration.units">units</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="PlannedUnit
+
+
+  
+      dataclass
+   (probantia_admission.adapter.PlannedUnit)" href="#probantia_admission.adapter.PlannedUnit">PlannedUnit</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Every planned unit in the order of the protocol, also one that only warms something up.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Declaration.refusal_grounds">refusal_grounds</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Every ground on which the experiment can refuse a bundle.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Declaration.outcome_words">outcome_words</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Every word that its outcome can have.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Declaration.decided_by">decided_by</span></code></td>
+            <td>
+                  <code><span title="probantia_admission.adapter.Decider">Decider</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether the <code>experiment</code> computes the outcome or the <code>domain</code> returns it.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Declaration.scorer_sha256">scorer_sha256</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The digest of the scorer.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Declaration.schema_id">schema_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The edition of the interface that the experiment was written for.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.adapter.Examination" class="doc doc-heading">
+            <code>Examination</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Every answer of an adapter in which no fault showed.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Examination.declaration">declaration</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Declaration
+
+
+  
+      dataclass
+   (probantia_admission.adapter.Declaration)" href="#probantia_admission.adapter.Declaration">Declaration</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What the experiment says about itself.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Examination.bundles">bundles</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="ExaminedBundle
+
+
+  
+      dataclass
+   (probantia_admission.adapter.ExaminedBundle)" href="#probantia_admission.adapter.ExaminedBundle">ExaminedBundle</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The answers about each bundle, in the order of the folders.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Examination.comparisons">comparisons</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="Comparison
+
+
+  
+      dataclass
+   (probantia_admission.adapter.Comparison)" href="#probantia_admission.adapter.Comparison">Comparison</a>, ...], ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>comparisons[one][two]</code> says whether bundle <code>two</code> agrees with bundle <code>one</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.adapter.ExaminedBundle" class="doc doc-heading">
+            <code>ExaminedBundle</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>What an adapter without a fault said about one bundle.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.ExaminedBundle.files">files</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="BundleFile
+
+
+  
+      dataclass
+   (probantia_admission.adapter.BundleFile)" href="#probantia_admission.adapter.BundleFile">BundleFile</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Every file that the adapter was given, in the order of <code>Bundle.files</code>. The digests are
+those of the copies that it read.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.ExaminedBundle.inspection">inspection</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Inspection
+
+
+  
+      dataclass
+   (probantia_admission.adapter.Inspection)" href="#probantia_admission.adapter.Inspection">Inspection</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether the bundle is accepted, and what became of every planned unit.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.ExaminedBundle.outcome">outcome</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Outcome
+
+
+  
+      dataclass
+   (probantia_admission.adapter.Outcome)" href="#probantia_admission.adapter.Outcome">Outcome</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The result; <code>None</code> exactly for a refused bundle.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.adapter.Inspection" class="doc doc-heading">
+            <code>Inspection</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Whether a bundle is accepted, and what became of every planned unit.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Inspection.kind">kind</span></code></td>
+            <td>
+                  <code><span title="typing.ClassVar">ClassVar</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The word by which a document names what it is.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Inspection.ground">ground</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The declared ground on which the bundle is refused; <code>None</code> when it is accepted.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Inspection.units">units</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="UnitState
+
+
+  
+      dataclass
+   (probantia_admission.adapter.UnitState)" href="#probantia_admission.adapter.UnitState">UnitState</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>For an accepted bundle every planned unit once, in the order of the declaration. Empty for
+a refused one, because nothing can be said about units in a bundle that does not hold.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.adapter.Outcome" class="doc doc-heading">
+            <code>Outcome</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The result of an accepted bundle.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Outcome.kind">kind</span></code></td>
+            <td>
+                  <code><span title="typing.ClassVar">ClassVar</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The word by which a document names what it is.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Outcome.word">word</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One of the declared words.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Outcome.scored_zero">scored_zero</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The number of scored units whose score is exactly zero.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.Outcome.decided_by">decided_by</span></code></td>
+            <td>
+                  <code><span title="probantia_admission.adapter.Decider">Decider</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Who found the word, as declared.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.adapter.PlannedUnit" class="doc doc-heading">
+            <code>PlannedUnit</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One unit that the frozen protocol plans, by a name that means nothing here.</p>
+<p><code>parent</code> names what the unit is a part of, such as the specimen of a repeated measurement,
+and is <code>None</code> for a unit that stands alone. It is carried as stated and never counted.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_admission.adapter.UnitState" class="doc doc-heading">
+            <code>UnitState</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>What became of one planned unit.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.UnitState.unit">unit</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The name of the unit in the declaration.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.UnitState.state">state</span></code></td>
+            <td>
+                  <code><span title="probantia_admission.adapter.State">State</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>scored</code>; <code>abstained</code> when it was observed and the candidate gave no forecast;
+<code>excluded</code> when it was observed and the frozen protocol leaves it out of the scoring, as
+it does with a unit that only warms something up; <code>missing</code> when it was not observed.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.adapter.UnitState.reason">reason</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Why it was not scored; <code>None</code> exactly for a scored unit.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_admission.adapter.answer_bytes" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">answer_bytes</span><span class="p">(</span><span class="n">answer</span><span class="p">:</span> <span class="n">Answer</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the document of a declaration or of an answer, after checking it like a received one.</p>
+<p>An instance that no document could give is refused with :class:<code>RecordError</code>, and so is one
+whose document is too long.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>answer</code>
+            </td>
+            <td>
+                  <code><span title="probantia_admission.adapter.Answer">Answer</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A declaration or an answer.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Its canonical JSON (RFC 8785), which :func:<code>parse_answer</code> reads.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">answer_bytes</span><span class="p">(</span><span class="n">Outcome</span><span class="p">(</span><span class="n">word</span><span class="o">=</span><span class="s2">"supported"</span><span class="p">,</span> <span class="n">scored_zero</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">decided_by</span><span class="o">=</span><span class="s2">"experiment"</span><span class="p">))</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">probantia_admission.payload.RecordError</span>: <span class="n">invalid_value: outcome.scored_zero is below 0</span>
+</code></pre></div>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_admission.adapter.bundle_at" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">bundle_at</span><span class="p">(</span><span class="n">folder</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Bundle</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>List the files of a folder, also those in the folders inside it.</p>
+<p>When the folder or one inside it cannot be read, the <code>OSError</code> reaches the caller.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>folder</code>
+            </td>
+            <td>
+                  <code><span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The folder that somebody asks about.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Bundle
+
+
+  
+      dataclass
+   (probantia_admission.adapter.Bundle)" href="#probantia_admission.adapter.Bundle">Bundle</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The folder with the names of its files.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="RecordError (probantia_admission.payload.RecordError)" href="../record/#probantia_admission.payload.RecordError">RecordError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>not_regular_file</code> when anything in it is neither a regular file nor a folder.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_admission.adapter.check_adapter" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">check_adapter</span><span class="p">(</span><span class="n">make</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="n">Adapter</span><span class="p">],</span> <span class="n">folders</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Path</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">AdapterFault</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Run an adapter over bundles as :func:<code>examine_adapter</code> does and return only its faults.</p>
+<p>Whoever writes an adapter checks it with this. A bundle that the experiment refuses belongs
+among the folders, since only that shows how the adapter refuses.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>make</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Callable">Callable</span>[[], <a class="autorefs autorefs-internal" title="Adapter (probantia_admission.adapter.Adapter)" href="#probantia_admission.adapter.Adapter">Adapter</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What makes a new adapter, for example its class.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>folders</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="pathlib.Path">Path</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The bundles to ask about, at least one.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="AdapterFault
+
+
+  
+      dataclass
+   (probantia_admission.adapter.AdapterFault)" href="#probantia_admission.adapter.AdapterFault">AdapterFault</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Every fault once; empty when none showed. A fault speaks about the adapter and never about
+a bundle.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_admission.adapter.cohort" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">cohort</span><span class="p">(</span><span class="n">inspection</span><span class="p">:</span> <span class="n">Inspection</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">scored_zero</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">record_sha256</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Cohort</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Count the units of an accepted bundle for the gate that looks at the counts.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>inspection</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Inspection
+
+
+  
+      dataclass
+   (probantia_admission.adapter.Inspection)" href="#probantia_admission.adapter.Inspection">Inspection</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The inspection of an accepted bundle.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>scored_zero</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>How many scores are exactly zero, as the outcome says.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>record_sha256</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The digest of the record that states these counts, for example of the document of the
+inspection. The caller computes it.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Cohort
+
+
+  
+      dataclass
+   (probantia_admission.gates.Cohort)" href="../gates/#probantia_admission.gates.Cohort">Cohort</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The counts of a submission. Whether they agree with its procedure is for the gate to say.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="RecordError (probantia_admission.payload.RecordError)" href="../record/#probantia_admission.payload.RecordError">RecordError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>field_state_mismatch</code> for a refused bundle, of which there is nothing to count, and
+every refusal of :func:<code>answer_bytes</code> and of <code>Cohort</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_admission.adapter.examine_adapter" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">examine_adapter</span><span class="p">(</span><span class="n">make</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="n">Adapter</span><span class="p">],</span> <span class="n">folders</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Path</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Examination</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">AdapterFault</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Run an adapter twice over bundles and return its answers, or its faults when any shows.</p>
+<p>Every bundle is copied twice, and the adapter sees only the copies. It is asked every question
+about the first copies. Then a new one is asked every question about the second copies in the
+opposite order. A sound adapter gives the same answers, leaves the files as they are, keeps to
+its declaration and does not find that a bundle differs from its own copy.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>make</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Callable">Callable</span>[[], <a class="autorefs autorefs-internal" title="Adapter (probantia_admission.adapter.Adapter)" href="#probantia_admission.adapter.Adapter">Adapter</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What makes a new adapter, for example its class. The adapter runs in this process and with
+its rights.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>folders</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="pathlib.Path">Path</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The bundles to ask about, at least one. Every pair of them is compared.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Examination
+
+
+  
+      dataclass
+   (probantia_admission.adapter.Examination)" href="#probantia_admission.adapter.Examination">Examination</a> | <span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="AdapterFault
+
+
+  
+      dataclass
+   (probantia_admission.adapter.AdapterFault)" href="#probantia_admission.adapter.AdapterFault">AdapterFault</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The answers of the first round when no fault showed. Otherwise every fault once and no
+answer, because an answer of an adapter with a fault says nothing about a bundle.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="RecordError (probantia_admission.payload.RecordError)" href="../record/#probantia_admission.payload.RecordError">RecordError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>empty_set</code> without any bundle, and every refusal of :func:<code>bundle_at</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_admission.adapter.parse_answer" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">parse_answer</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">expected</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">A</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">A</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Read the document of a declaration or of an answer.</p>
+<p>A document of another edition or kind is refused with :class:<code>RecordError</code>, and so is a member
+that is missing, unknown or of another form, with its place.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>data</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One strict JSON document in any layout, at most 16 MiB.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>expected</code>
+            </td>
+            <td>
+                  <code><span title="type">type</span>[<span title="probantia_admission.adapter.parse_answer[A]">A</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The class that was asked for: :class:<code>Declaration</code>, :class:<code>Inspection</code>, :class:<code>Outcome</code> or
+:class:<code>Comparison</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="probantia_admission.adapter.parse_answer[A]">A</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What the document says.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">parse_answer</span><span class="p">(</span><span class="sa">b</span><span class="s1">'{"schema_id": "example.v1"}'</span><span class="p">,</span> <span class="n">Outcome</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">probantia_admission.payload.RecordError</span>: <span class="n">wrong_schema: outcome.schema_id is not probantia_admission.adapter_protocol.v1</span>
+</code></pre></div>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Concepts © 1996–2026 and code © 2020–2026 Miroslav Šotek · AGPL-3.0-or-later, commercial licence available
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
