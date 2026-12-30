@@ -1,103 +1,103 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/ARCHITECTURE/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/ARCHITECTURE/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/THREAT_MODEL/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/THREAT_MODEL/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/package/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/package/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/validation-tooling/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/validation-tooling/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/adr/0001-repository-boundary/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/adr/0001-repository-boundary/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/api/adapter/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/api/adapter/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/api/ceiling/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/api/ceiling/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/api/command/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/api/command/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/api/describe/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/api/describe/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/api/gates/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/api/gates/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/api/receipts/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/api/receipts/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/api/record/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/api/record/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/tutorials/connect-an-experiment/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/tutorials/connect-an-experiment/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/tutorials/decide-on-a-submission/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/tutorials/decide-on-a-submission/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/tutorials/first-report/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/tutorials/first-report/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/tutorials/store-a-record/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/tutorials/store-a-record/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/CODE_OF_CONDUCT/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/CODE_OF_CONDUCT/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/CONTRIBUTING/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/CONTRIBUTING/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/CONTRIBUTORS/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/CONTRIBUTORS/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/GOVERNANCE/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/GOVERNANCE/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/MAINTAINERS/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/MAINTAINERS/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/SECURITY/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/SECURITY/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/SUPPORT/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/SUPPORT/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://anulum.github.io/probantia-admission/0.0/VALIDATION/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <loc>https://anulum.github.io/probantia-admission/0.1/VALIDATION/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
 </urlset>
