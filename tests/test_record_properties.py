@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from hypothesis import given, settings
+from hypothesis import example, given, settings
 from hypothesis import strategies as st
 from hypothesis.configuration import set_hypothesis_home_dir
 
@@ -70,15 +70,31 @@ def test_the_layout_never_changes_the_identity(drawn: tuple[dict[str, Any], byte
     assert record_bytes(projection.record) == encode(document)
 
 
+@st.composite
+def damages(draw: st.DrawFn) -> tuple[dict[str, Any], int, int]:
+    """Return a document, a place in its bytes and another byte for that place."""
+    document = draw(st.sampled_from(DOCUMENTS))
+    data = encode(document)
+    at = draw(st.integers(0, len(data) - 1))
+    return document, at, draw(st.integers(0, 255).filter(lambda byte: byte != data[at]))
+
+
+#: The place of a letter in the statement of a hypothesis; another letter there gives another record.
+STATEMENT = node("hypothesis", statement="A")
+LETTER = encode(STATEMENT).index(b'"A"') + 1
+
+
 @PROFILE
-@given(st.sampled_from(DOCUMENTS), st.data())
+@given(damages())
+@example((STATEMENT, 0, ord("x")))
+@example((STATEMENT, LETTER, ord("B")))
 def test_a_damaged_record_is_refused_or_another_record(
-    document: dict[str, Any], data: st.DataObject
+    damage: tuple[dict[str, Any], int, int],
 ) -> None:
     """Refuse changed bytes by name, or read a record whose identity is their own digest."""
+    document, at, byte = damage
     received = bytearray(encode(document))
-    at = data.draw(st.integers(0, len(received) - 1))
-    received[at] = data.draw(st.integers(0, 255).filter(lambda byte: byte != received[at]))
+    received[at] = byte
     try:
         record = parse_record(bytes(received))
     except RecordError as error:
@@ -88,13 +104,22 @@ def test_a_damaged_record_is_refused_or_another_record(
         assert record_sha256(record) != sha256(document)
 
 
+@st.composite
+def fields(draw: st.DrawFn) -> tuple[str, str, Any]:
+    """Return a kind of record, one field of its payload and any value for it."""
+    kind = draw(st.sampled_from(sorted(PAYLOADS)))
+    return kind, draw(st.sampled_from(sorted(node(kind)["payload"]))), draw(VALUES)
+
+
 @PROFILE
-@given(st.sampled_from(sorted(PAYLOADS)), st.data())
-def test_any_value_in_any_field_is_read_or_refused(kind: str, data: st.DataObject) -> None:
+@given(fields())
+@example(("hypothesis", "statement", None))
+@example(("hypothesis", "statement", "Another statement."))
+def test_any_value_in_any_field_is_read_or_refused(changed: tuple[str, str, Any]) -> None:
     """Raise nothing but the package's own refusal, whatever a payload field holds."""
+    kind, field, value = changed
     document = node(kind)
-    field = data.draw(st.sampled_from(sorted(document["payload"])))
-    document["payload"][field] = data.draw(VALUES)
+    document["payload"][field] = value
     received = json.dumps(document, ensure_ascii=False).encode("utf-8")
     try:
         projection = project_record(received)
@@ -106,6 +131,8 @@ def test_any_value_in_any_field_is_read_or_refused(kind: str, data: st.DataObjec
 
 @PROFILE
 @given(st.text(min_size=1))
+@example(" ")
+@example("A")
 def test_a_statement_keeps_every_character(statement: str) -> None:
     """Give a text back unchanged, or refuse it as blank."""
     document = node("hypothesis", statement=statement)
