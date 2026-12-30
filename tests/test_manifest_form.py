@@ -18,6 +18,7 @@ from typing import Any, get_args
 import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
+from hypothesis.configuration import set_hypothesis_home_dir
 from jsonschema import Draft202012Validator
 
 from manifest_documents import CHECKED, REPRODUCED, SOUND_CLAIMS, claim, manifest, reference
@@ -32,6 +33,9 @@ from probantia_admission._manifest_form import (
     manifest_document,
 )
 from probantia_admission.payload import RecordError
+
+# Hypothesis keeps its character tables in a directory; the ignored tool cache holds it, not the public tree.
+set_hypothesis_home_dir(Path(__file__).resolve().parents[1] / ".tool-cache/hypothesis")
 
 SCHEMA = Path(__file__).parent / "outside/evidence_manifest_toolkit.manifest.v1.schema.json"
 STATED: dict[str, Any] = json.loads(SCHEMA.read_text(encoding="utf-8"))

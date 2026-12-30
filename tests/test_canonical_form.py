@@ -13,16 +13,21 @@ import json
 import math
 import struct
 from decimal import Decimal
+from pathlib import Path
 from typing import Any
 
 import pytest
 from hypothesis import example, given, settings
 from hypothesis import strategies as st
+from hypothesis.configuration import set_hypothesis_home_dir
 
 from number_samples import SAMPLES
 from probantia_admission._canonical_form import canonical_form
 from probantia_admission._strict_json import canonical_bytes
 from probantia_admission.payload import RecordError
+
+# Hypothesis keeps its character tables in a directory; the ignored tool cache holds it, not the public tree.
+set_hypothesis_home_dir(Path(__file__).resolve().parents[1] / ".tool-cache/hypothesis")
 
 
 def refusal(data: bytes) -> str:
