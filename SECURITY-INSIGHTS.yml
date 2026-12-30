@@ -53,11 +53,13 @@ repository:
     governance: https://github.com/anulum/probantia-admission/blob/main/GOVERNANCE.md
     security-policy: https://github.com/anulum/probantia-admission/blob/main/SECURITY.md
   release:
-    automated-pipeline: false
+    automated-pipeline: true
     changelog: https://github.com/anulum/probantia-admission/blob/main/CHANGELOG.md
     distribution-points:
+    - uri: https://pypi.org/project/probantia-admission/
+      comment: The Python package, published by the release workflow with PyPI trusted publishing.
     - uri: https://github.com/anulum/probantia-admission/releases
-      comment: The source archive of the design and validation tooling; no package is published yet.
+      comment: The release notes with the package SBOM, the provenance and the file digests.
   security:
     assessments:
       self:

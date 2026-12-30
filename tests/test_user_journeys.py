@@ -103,30 +103,27 @@ def installed(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, dict[str,
     """Follow the installation of the tutorial; return the checkout, the user's variables and the printed report."""
     base = tmp_path_factory.mktemp("reader")
     checkout = _checkout(base / "checkout")
-    own = base / "environment"
-    _run(
-        [str(ENVIRONMENT / "bin/python"), "-m", "venv", str(own)],
-        base,
-        {"PATH": "/usr/bin:/bin", "HOME": str(base)},
-    )
-    # The index would serve the build backend that pyproject.toml names; the locked environment holds the same files.
-    packages = next((own / "lib").glob("python3.*/site-packages"))
-    locked = next((ENVIRONMENT / "lib").glob("python3.*/site-packages"))
-    shutil.copytree(locked / "poetry/core", packages / "poetry/core")
-    for metadata in locked.glob("poetry_core-*.dist-info"):
-        shutil.copytree(metadata, packages / metadata.name)
+    own, index, home = base / "environment", base / "index", base / "home"
+    home.mkdir()
+    plain = {"PATH": "/usr/bin:/bin", "HOME": str(home), "UV_CACHE_DIR": str(base / "cache")}
+    # The index would serve the wheel of the newest release; this folder serves the wheel of this version.
+    build = "build --wheel --offline --no-config --no-build-isolation --out-dir".split()
+    python = ["--python", str(ENVIRONMENT / "bin/python")]
+    _run([str(ENVIRONMENT / "bin/uv"), *build, str(index), *python, str(checkout)], base, plain)
+    _run([str(ENVIRONMENT / "bin/python"), "-m", "venv", str(own)], base, plain)
     variables = {
         "PATH": f"{own / 'bin'}:/usr/bin:/bin",
-        "HOME": str(base),
+        "HOME": str(home),
         "TMPDIR": str(base),
         "PIP_NO_INDEX": "1",
-        # pip reads this variable the other way round: 0 is what the option --no-build-isolation does.
-        "PIP_NO_BUILD_ISOLATION": "0",
+        "PIP_FIND_LINKS": str(index),
         "PIP_DISABLE_PIP_VERSION_CHECK": "1",
     }
+    commands = _printed_commands("docs/tutorials/first-report.md", "Install the package")
+    assert commands == _printed_commands("README.md", "Install")
     printed = ""
-    for line in _printed_commands("docs/tutorials/first-report.md", "Install the package"):
-        printed = _run(["/bin/bash", "-c", line], checkout, variables).stdout
+    for line in commands:
+        printed = _run(["/bin/bash", "-c", line], home, variables).stdout
     return checkout, variables, printed
 
 

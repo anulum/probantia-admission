@@ -10,7 +10,7 @@ PROBANTIA-ADMISSION — repository foundation
 
 # Reporting a concern
 
-Security fixes target the newest release; earlier releases and development states are not supported. The repository runs no hosted service, and no version is represented as independently assessed.
+Security fixes target the newest release on PyPI; earlier releases and development states are not supported. The repository runs no hosted service, and no version is represented as independently assessed.
 
 From 0.1.0 on, each release carries this policy and its known vulnerabilities as files that programs can read; see [Releasing](https://github.com/anulum/probantia-admission/blob/main/RELEASING.md).
 

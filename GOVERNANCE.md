@@ -12,6 +12,6 @@ PROBANTIA-ADMISSION — repository foundation
 
 Miroslav Šotek, ANULUM, owns project direction, licensing and publication decisions. Contributors retain source provenance and distinguish proposals, selected contracts, implemented behaviour and qualified results.
 
-The repository has no released runtime, hosted service or device integration. A successful local check does not authorise publishing a package, changing contracts or profiles owned elsewhere, registering a record format, admitting real evidence or publishing a claim.
+The package `probantia-admission` is published on PyPI. The repository has no hosted service or device integration. A successful local check does not authorise publishing a package, changing contracts or profiles owned elsewhere, registering a record format, admitting real evidence or publishing a claim.
 
 Changes need a concrete user-visible purpose, complete affected behaviour, actual validation and review. See [contribution requirements](CONTRIBUTING.md), [maintainers](MAINTAINERS.md) and [support](SUPPORT.md).

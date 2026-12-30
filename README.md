@@ -17,6 +17,7 @@ PROBANTIA-ADMISSION — repository foundation
 [![Repository correctness](https://github.com/anulum/probantia-admission/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/anulum/probantia-admission/actions/workflows/ci.yml)
 [![Documentation](https://github.com/anulum/probantia-admission/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/anulum/probantia-admission/actions/workflows/docs.yml)
 [![Coverage](https://codecov.io/gh/anulum/probantia-admission/graph/badge.svg)](https://codecov.io/gh/anulum/probantia-admission)
+[![PyPI](https://img.shields.io/pypi/v/probantia-admission)](https://pypi.org/project/probantia-admission/)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-anulum-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/anulum)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
@@ -89,6 +90,17 @@ Repository controls inspect:
 - preflight orchestration.
 
 Metadata declares computational-prototype maturity with seven implemented capabilities, the record model, the submission, the admission gates, the claim ceiling, the receipts, the loop outcome and the adapter protocol, and an empty claim inventory.
+
+## Install
+
+The package is published on PyPI ([release notes](https://github.com/anulum/probantia-admission/releases)). It needs Python 3.13.16 or later, up to 3.15:
+
+```bash
+pip install probantia-admission
+probantia-admission describe
+```
+
+The second command prints what the package holds as one JSON report. Each published file carries a PEP 740 attestation from this repository's publication workflow.
 
 ## Records
 
@@ -174,7 +186,7 @@ The [documentation](https://anulum.github.io/probantia-admission/) has four tuto
 
 **Not claimed:**
 
-- a hosted service or a package on PyPI;
+- a hosted service;
 - a decision on any actual study, its ceiling or a conformance result.
 
 ## Licence

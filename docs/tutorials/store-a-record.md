@@ -14,10 +14,10 @@ This page takes a few minutes. It writes a hypothesis, gives it its one form and
 
 ## Install the package
 
-From a checkout of the repository, with CPython 3.13.16 or later, up to 3.15:
+With CPython 3.13.16 or later, up to 3.15:
 
 ```text
-python -m pip install .
+pip install probantia-admission
 probantia-admission record --help
 ```
 

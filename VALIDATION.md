@@ -143,6 +143,10 @@ The seventh implemented capability asks an experiment and checks how it answers,
 - **Partial preflight:** records omitted checks as not run and never clears whole-repository acceptance.
 - **Public CI:** runs on public material only.
 
+## Release
+
+The package is published on PyPI. Each release's build job requires two byte-identical builds of the wheel and the source archive before it writes the manifest, a second job builds the tag again on another machine, and each published file carries a PEP 740 attestation from this repository's publication workflow. The release steps are in the repository's RELEASING.md.
+
 ## Evidence limits
 
 - **Ceilings.** A computed ceiling is evidence of procedural strength only, never of scientific truth.
@@ -153,5 +157,4 @@ The seventh implemented capability asks an experiment and checks how it answers,
 **The maintained repository controls do not establish:**
 
 - domain correctness;
-- a package release;
 - hosted acceptance.
