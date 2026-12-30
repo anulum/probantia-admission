@@ -8,8 +8,8 @@
 cff-version: 1.2.0
 message: Cite this release when you use the package or its architectural material.
 title: Probantia Admission
-version: 0.0.2
-date-released: '2026-12-08'
+version: 0.1.0
+date-released: '2026-12-30'
 doi: 10.5281/zenodo.24905848
 authors:
   - family-names: Šotek

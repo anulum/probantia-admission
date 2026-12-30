@@ -10,9 +10,9 @@ PROBANTIA-ADMISSION — repository foundation
 
 # Reporting a concern
 
-Security fixes target the newest release, 0.0.1 when this was written: a source archive of the repository's design and validation tooling, without a package or an executable runtime. Earlier development states are not supported. The repository runs no hosted service, and no version is represented as independently assessed.
+Security fixes target the newest release; earlier releases and development states are not supported. The repository runs no hosted service, and no version is represented as independently assessed.
 
-From the next release on, each release carries this policy and its known vulnerabilities as files that programs can read; see [Releasing](https://github.com/anulum/probantia-admission/blob/main/RELEASING.md).
+From 0.1.0 on, each release carries this policy and its known vulnerabilities as files that programs can read; see [Releasing](https://github.com/anulum/probantia-admission/blob/main/RELEASING.md).
 
 Report a suspected vulnerability privately to Miroslav Šotek at protoscience@anulum.li. Include the affected source revision, environment and a bounded description of the observable behaviour. Do not post credentials, restricted domain data, target data or sensitive files in a public report.
 

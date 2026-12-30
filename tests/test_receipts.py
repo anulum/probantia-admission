@@ -130,7 +130,7 @@ def test_an_admission_is_stored_with_everything_that_was_read(tmp_path: Path) ->
     )
     record, receipt = read(path)
     assert record.artifact_identity == ArtifactIdentity(
-        "probantia-admission", "0.0.2", COMMIT, ROLE
+        "probantia-admission", "0.1.0", COMMIT, ROLE
     )
     records = [FILES[name] for name in ("judged.json", *SOUND["grants"])]
     computed = [SCORES, APPROVAL, ENVELOPE, COUNTS, *records]
@@ -201,7 +201,7 @@ def test_the_page_for_people_says_what_the_record_says(tmp_path: Path) -> None:
         f"| As of | {AT} |",
         "| Verifiable from outside | yes |",
         f"| Role | {ROLE} |",
-        "| Program | probantia-admission 0.0.2 |",
+        "| Program | probantia-admission 0.1.0 |",
         f"| Commit | `{COMMIT}` |",
         "## Affected\n\nNone.\n",
         f"- `{of_bytes(SCORES)}`\n",

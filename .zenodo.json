@@ -6,7 +6,7 @@
       "orcid": "0009-0009-3560-0851"
     }
   ],
-  "description": "A prototype of a deterministic admission of scientific evidence: the record model, ten ordered admission gates, computed claim ceilings and the check of a loop outcome, with repository validation tooling and the design of receipts and golden vectors. No receipt writer is released.",
+  "description": "A prototype of a deterministic admission of scientific evidence: the record model, ten ordered admission gates, computed claim ceilings, the receipt that keeps a decision, the check of a loop outcome and the interface through which a loop asks an experiment, with repository validation tooling and the design of golden vectors. It checks no signature.",
   "keywords": [
     "evidence admission",
     "claim strength",
@@ -16,5 +16,5 @@
   "license": "AGPL-3.0-or-later",
   "title": "Probantia Admission",
   "upload_type": "software",
-  "version": "0.0.2"
+  "version": "0.1.0"
 }

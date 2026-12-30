@@ -18,4 +18,4 @@ and :mod:`probantia_admission.describe` prints the repository's declared state.
 
 __all__ = ["__version__"]
 
-__version__ = "0.0.2"
+__version__ = "0.1.0"

@@ -12,7 +12,7 @@ build-backend = "poetry.core.masonry.api"
 
 [project]
 name = "probantia-admission"
-version = "0.0.2"
+version = "0.1.0"
 description = "The gates, records and claim ceilings of a deterministic evidence-admission engine: whether a submission may support a claim, and the strongest claim its procedure allows."
 readme = "docs/package.md"
 requires-python = ">=3.13.16,<3.16"
