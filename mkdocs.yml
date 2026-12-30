@@ -32,6 +32,7 @@ nav:
   - Ceiling reference: api/ceiling.md
   - Adapter reference: api/adapter.md
   - Describe reference: api/describe.md
+  - What is proved: proofs.md
   - Tutorial: tutorials/first-report.md
   - Record tutorial: tutorials/store-a-record.md
   - Submission tutorial: tutorials/decide-on-a-submission.md
