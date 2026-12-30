@@ -18,6 +18,8 @@ import json
 import zipfile
 from pathlib import Path
 
+from probantia_admission._canonical_form import canonical_form
+from probantia_admission._manifest_form import Manifest, manifest_document
 from probantia_admission._record_files import parse_document
 from probantia_admission._strict_json import (
     JsonValue,
@@ -119,8 +121,67 @@ def require_same_submission(stated: SubmissionDocument, value: JsonValue, again:
         raise AssertionError("the canonical form of a submission is another submission")
 
 
+def require_exact_form(data: bytes, form: bytes) -> None:
+    """Require the RFC 8785 form of a document to be its own form and to hold the same values.
+
+    Parameters
+    ----------
+    data : bytes
+        The document.
+    form : bytes
+        The bytes said to be its form.
+
+    Raises
+    ------
+    AssertionError
+        When the bytes have another form, or hold other values for the standard library.
+    """
+    if canonical_form(form) != form:
+        raise AssertionError("the exact form of a document has another form")
+    if json.loads(form) != json.loads(data):
+        raise AssertionError("the exact form of a document holds other values")
+
+
+def check_exact_form(data: bytes) -> None:
+    """Require a document to be refused by name, or to have one exact form with the same values.
+
+    Any other exception passes through, so the engine reports it as a finding.
+
+    Parameters
+    ----------
+    data : bytes
+        One document, of any content.
+    """
+    try:
+        form = canonical_form(data)
+    except RecordError:
+        return
+    require_exact_form(data, form)
+
+
+def require_same_manifest(stated: Manifest, again: JsonValue) -> None:
+    """Require a manifest to say the same when it is read from its canonical form.
+
+    Parameters
+    ----------
+    stated : Manifest
+        What the reader made of a document.
+    again : JsonValue
+        The document as parsed from its canonical form.
+
+    Raises
+    ------
+    AssertionError
+        When the reader finds another manifest.
+    """
+    if manifest_document(again) != stated:
+        raise AssertionError("the canonical form of a manifest is another manifest")
+
+
 def check_document(data: bytes) -> None:
-    """Require a document to be refused by name as a record and as a submission, or to read back as itself.
+    """Require a document to be refused by name in each known form, or to read back as itself.
+
+    The known forms are a record, a submission and an evidence manifest.
 
     Any other exception passes through, so the engine reports it as a finding. That includes a
     refusal of the form that the package itself wrote.
@@ -137,12 +198,24 @@ def check_document(data: bytes) -> None:
     else:
         require_same_record(projection, record_bytes(projection.record))
         return
+    check_exact_form(data)
     try:
         value = parse_document(data)
-        stated = submission_document(value)
     except RecordError:
         return
-    require_same_submission(stated, value, parse_document(canonical_bytes(value)))
+    again = parse_document(canonical_bytes(value))
+    try:
+        stated = submission_document(value)
+    except RecordError:
+        pass
+    else:
+        require_same_submission(stated, value, again)
+        return
+    try:
+        manifest = manifest_document(value)
+    except RecordError:
+        return
+    require_same_manifest(manifest, again)
 
 
 def write_seeds(cases: Path, archive: Path) -> int:

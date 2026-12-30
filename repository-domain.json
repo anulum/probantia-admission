@@ -104,6 +104,28 @@
       "schema_ids_qualified": []
     },
     {
+      "capability_id": "evidence-manifest",
+      "evidence": {
+        "coverage_scope": "src/probantia_admission",
+        "test_modules": [
+          "tests/test_canonical_form.py",
+          "tests/test_manifest.py",
+          "tests/test_manifest_form.py"
+        ],
+        "validation_anchor": "evidence-manifest"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia_admission.manifest",
+      "public_entry_points": [
+        "CheckedManifest",
+        "Reference",
+        "check_manifest",
+        "main",
+        "supported_reference"
+      ],
+      "schema_ids_qualified": []
+    },
+    {
       "capability_id": "loop-outcome",
       "evidence": {
         "coverage_scope": "src/probantia_admission",

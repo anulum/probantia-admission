@@ -44,6 +44,7 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
         "admission-gates",
         "admission-receipt",
         "claim-ceiling",
+        "evidence-manifest",
         "loop-outcome",
         "record-identity",
         "submission",

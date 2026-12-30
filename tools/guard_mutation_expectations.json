@@ -122,7 +122,7 @@
       ]
     },
     {
-      "decisions": 13,
+      "decisions": 15,
       "guards": [
         {
           "count": 1,
@@ -232,6 +232,7 @@
       ],
       "path": "src/probantia_admission/_record_form.py",
       "tests": [
+        "tests/test_manifest_form.py",
         "tests/test_record.py"
       ]
     },
@@ -572,6 +573,108 @@
       "path": "src/probantia_admission/adapter.py",
       "tests": [
         "tests/test_adapter.py"
+      ]
+    },
+    {
+      "decisions": 9,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_number_text",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "_number",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_members",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_written",
+          "kind": "raise"
+        },
+        {
+          "count": 3,
+          "function": "_written",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_admission/_canonical_form.py",
+      "tests": [
+        "tests/test_canonical_form.py"
+      ]
+    },
+    {
+      "decisions": 9,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_validation",
+          "kind": "raise"
+        },
+        {
+          "count": 3,
+          "function": "_hold_together",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_claim",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_claims",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_constant",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "manifest_document",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_payload_ref",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia_admission/_manifest_form.py",
+      "tests": [
+        "tests/test_manifest_form.py"
+      ]
+    },
+    {
+      "decisions": 20,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_File.is_meant",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_read",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "main",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_admission/manifest.py",
+      "tests": [
+        "tests/test_manifest.py"
       ]
     }
   ]

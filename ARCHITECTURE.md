@@ -20,7 +20,7 @@ The checkout contains:
 - workflow definitions;
 - native documentation.
 
-Seven domain components are implemented: the record model, the submission, the admission gates, the claim-ceiling calculus, the receipts, the loop outcome and the adapter protocol. The metadata records these capabilities and the schemas of the record, the submission, the receipt, the loop outcome and the adapter protocol, and no claim. Golden vectors are planned, and the adapter of an actual experiment will live with that experiment.
+Eight domain components are implemented: the record model, the submission, the admission gates, the claim-ceiling calculus, the receipts, the loop outcome, the adapter protocol and the reader of evidence manifests. The metadata records these capabilities and the schemas of the record, the submission, the receipt, the loop outcome and the adapter protocol, and no claim. Golden vectors are planned, and the adapter of an actual experiment will live with that experiment.
 
 ## Intended data flow
 

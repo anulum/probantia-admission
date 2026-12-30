@@ -16,6 +16,8 @@ A ceiling is computed, never asserted. [`submission decide`](api/gates.md) compu
 
 An experiment answers through an [adapter](api/adapter.md), which the package checks by running it.
 
+Evidence that a domain sealed with a manifest is read with [`manifest read`](api/manifest.md), which computes the digests of the files and says what each claim can be about.
+
 Probantia Admission is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-Read the [tutorial](tutorials/first-report.md), the [record tutorial](tutorials/store-a-record.md), the [submission tutorial](tutorials/decide-on-a-submission.md), the [adapter tutorial](tutorials/connect-an-experiment.md), [Architecture](ARCHITECTURE.md), [validation tooling](validation-tooling.md), [data boundaries](THREAT_MODEL.md) and the [repository boundary decision](adr/0001-repository-boundary.md).
+Read the [tutorial](tutorials/first-report.md), the [record tutorial](tutorials/store-a-record.md), the [submission tutorial](tutorials/decide-on-a-submission.md), the [manifest tutorial](tutorials/read-a-manifest.md), the [adapter tutorial](tutorials/connect-an-experiment.md), [Architecture](ARCHITECTURE.md), [validation tooling](validation-tooling.md), [data boundaries](THREAT_MODEL.md) and the [repository boundary decision](adr/0001-repository-boundary.md).

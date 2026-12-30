@@ -44,6 +44,7 @@ def test_help_lists_the_groups() -> None:
         usage = stream.getvalue()
         assert usage.startswith("usage: probantia-admission GROUP ARGUMENTS\n")
         assert "  describe    print the declared state of the project\n" in usage
+        assert "  manifest    read an evidence manifest and hold files against it\n" in usage
         assert "  outcome     check what a loop reports to a domain\n" in usage
         assert "  record      verify, join and store records\n" in usage
         assert "  submission  decide on a submission\n" in usage
@@ -54,7 +55,7 @@ def test_every_group_that_the_usage_names_answers_for_itself() -> None:
     stream = io.StringIO()
     assert main(["--help"], output=stream) == 0
     groups = re.findall(r"^  ([a-z]+)  ", stream.getvalue(), re.MULTILINE)
-    assert groups == ["describe", "outcome", "receipt", "record", "submission"]
+    assert groups == ["describe", "manifest", "outcome", "receipt", "record", "submission"]
     for group in groups:
         stream = io.StringIO()
         assert main([group, "--help"], output=stream) == 0

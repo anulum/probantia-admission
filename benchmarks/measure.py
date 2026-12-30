@@ -41,6 +41,7 @@ from command_runner import ChildUnavailableError, run_child
 from probantia_admission import __version__
 from probantia_admission._strict_json import JsonValue, canonical_bytes, parse_strict
 from probantia_admission.gates import decide
+from probantia_admission.manifest import check_manifest
 from probantia_admission.receipts import admit
 from probantia_admission.record import SCHEMA_ID, ArtifactIdentity, project_record
 from probantia_admission.submission import load_submission
@@ -276,6 +277,75 @@ def submission(folder: Path, evidence: int) -> Path:
     return folder / "submission.json"
 
 
+def evidence_manifest(folder: Path, sources: int) -> list[Path]:
+    """Write an evidence manifest with one simulated claim, and every file that it refers to.
+
+    Parameters
+    ----------
+    folder : pathlib.Path
+        The folder to make.
+    sources : int
+        The number of files that the claim rests on.
+
+    Returns
+    -------
+    list of pathlib.Path
+        The manifest, then its files.
+    """
+    folder.mkdir()
+    names = [
+        "payload",
+        "source",
+        "environment",
+        "conditions",
+        *(f"run-{at}" for at in range(sources)),
+    ]
+    contents = {name: f'{{"file":"{name}"}}'.encode() for name in names}
+    for name, data in contents.items():
+        (folder / f"{name}.json").write_bytes(data)
+
+    def reference(name: str) -> dict[str, object]:
+        return {
+            "digest": f"sha256:{hashlib.sha256(contents[name]).hexdigest()}",
+            "byte_length": str(len(contents[name])),
+            "media_type": "application/json",
+            "digest_basis": "raw_bytes",
+        }
+
+    claim = {
+        "claim_id": "timed",
+        "statement": "The files are held against the manifest.",
+        "scope": {
+            "subject_digest": reference("payload")["digest"],
+            "input_class": "invented files",
+            "observation_window": "one call",
+            "conditions_ref": reference("conditions"),
+            "exclusions": [],
+        },
+        "source_refs": [reference(name) for name in names[4:]],
+        "origin": "simulated",
+        "evidence_maturity": "simulated",
+        "validation": {"status": "not_claimed"},
+        "verdict": "not_evaluated",
+        "limitations": [],
+    }
+    manifest = {
+        "schema_id": "evidence_manifest_toolkit.manifest.v1",
+        "producer": {"tool": "json-timing", "version": "1.0.0", "principal": "timing"},
+        "created_at": DECIDED_AT,
+        "canonical_profile": "rfc8785-jcs-v1",
+        "payload_ref": reference("payload")
+        | {"digest_basis": "jcs_content", "schema_id": "timing.payload.v1"},
+        "source_ref": reference("source"),
+        "environment_ref": reference("environment"),
+        "claims": [claim],
+        "derived_from": [],
+    }
+    path = folder / "manifest.json"
+    path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return [path, *(folder / f"{name}.json" for name in names)]
+
+
 def operations(folder: Path) -> list[Operation]:
     """Return every timed call: both implementations of each operation for each document.
 
@@ -352,6 +422,16 @@ def operations(folder: Path) -> list[Operation]:
             }
             return digests[name]
 
+        sealed, *parts = evidence_manifest(folder / f"manifest-{evidence}", evidence)
+
+        def hold(sealed: Path = sealed, parts: Sequence[Path] = parts) -> object:
+            return {one.blob.sha256 for one in check_manifest(sealed, parts).references}
+
+        def hold_standard(sealed: Path = sealed, parts: Sequence[Path] = parts) -> object:
+            json.loads(sealed.read_bytes())
+            return {hashlib.sha256(part.read_bytes()).hexdigest() for part in parts}
+
+        held_bytes = sum(file.stat().st_size for file in (sealed, *parts))
         read_bytes = sum(file.stat().st_size for file in place.iterdir())
         kept_bytes = read_bytes + sum(file.stat().st_size for file in (policy, *store.iterdir()))
         rows += [
@@ -365,6 +445,8 @@ def operations(folder: Path) -> list[Operation]:
             Operation("decide", "standard library", read_bytes, digest_standard),
             Operation("find", "package", kept_bytes, find),
             Operation("find", "standard library", kept_bytes, find_standard),
+            Operation("hold", "package", held_bytes, hold),
+            Operation("hold", "standard library", held_bytes, hold_standard),
         ]
     return rows
 

@@ -27,10 +27,14 @@ from fuzz_checks import (
     check_document,
     check_strict_json,
     require_canonical_form,
+    require_exact_form,
+    require_same_manifest,
     require_same_record,
     require_same_submission,
     write_seeds,
 )
+from manifest_documents import SOUND_CLAIMS, claim, manifest
+from probantia_admission._manifest_form import manifest_document
 from probantia_admission._submission_form import submission_document
 from probantia_admission.payload import RecordError
 from probantia_admission.record import project_record
@@ -141,7 +145,7 @@ def seeds(tmp_path_factory: pytest.TempPathFactory) -> dict[str, bytes]:
 
 
 def test_the_engine_starts_from_sound_documents(seeds: dict[str, bytes]) -> None:
-    """Find records and submissions among them that reach their comparison, and one that is refused."""
+    """Find records, submissions and a manifest that reach their comparison, and one that is refused."""
     records = [
         _reached(check_document, one, require_same_record.__code__) for one in seeds.values()
     ]
@@ -149,9 +153,13 @@ def test_the_engine_starts_from_sound_documents(seeds: dict[str, bytes]) -> None
         _reached(check_document, one, require_same_submission.__code__) for one in seeds.values()
     ]
     assert sum(records) >= 5
+    manifests = [
+        _reached(check_document, one, require_same_manifest.__code__) for one in seeds.values()
+    ]
     assert sum(submissions) >= 2
-    assert not any(one and other for one, other in zip(records, submissions, strict=True))
-    assert not all(one or other for one, other in zip(records, submissions, strict=True))
+    assert sum(manifests) >= 1
+    known = [sum(forms) for forms in zip(records, submissions, manifests, strict=True)]
+    assert set(known) == {0, 1}
     assert all(name.endswith(".json") for name in seeds)
 
 
@@ -169,6 +177,37 @@ def test_a_document_of_no_known_form_ends_the_check(data: bytes) -> None:
     """Treat the refusals of both readers as an answer and compare nothing."""
     assert not _reached(check_document, data, require_same_record.__code__)
     assert not _reached(check_document, data, require_same_submission.__code__)
+    assert not _reached(check_document, data, require_same_manifest.__code__)
+
+
+def test_every_kind_of_claim_reads_back_as_itself() -> None:
+    """Come to the comparison for a manifest with each sound claim, in any layout."""
+    for one in SOUND_CLAIMS.values():
+        data = json.dumps(manifest(one), indent=1).encode()
+        assert _reached(check_document, data, require_same_manifest.__code__)
+
+
+def test_another_manifest_is_a_finding() -> None:
+    """Report the form of another manifest."""
+    stated = manifest_document(manifest())
+    require_same_manifest(stated, manifest())
+    with pytest.raises(AssertionError, match="another manifest"):
+        require_same_manifest(stated, manifest(claim("executed")))
+
+
+def test_a_document_with_a_fraction_has_one_exact_form() -> None:
+    """Come to the comparison of the exact form, which no record may have, and not for a refusal."""
+    assert _reached(check_document, b'{"b": 1.50, "a": 1e2}', require_exact_form.__code__)
+    assert not _reached(check_document, b"[9007199254740993]", require_exact_form.__code__)
+
+
+@pytest.mark.parametrize(
+    ("form", "reason"), [(b"[1.50]", "has another form"), (b"[2.5]", "holds other values")]
+)
+def test_a_wrong_exact_form_is_a_finding(form: bytes, reason: str) -> None:
+    """Report bytes that are not in the exact form, and those of another value."""
+    with pytest.raises(AssertionError, match=reason):
+        require_exact_form(b"[1.5]", form)
 
 
 def test_another_record_is_a_finding() -> None:

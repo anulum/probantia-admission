@@ -28,6 +28,7 @@ nav:
   - Command reference: api/command.md
   - Record reference: api/record.md
   - Gates reference: api/gates.md
+  - Manifest reference: api/manifest.md
   - Receipts reference: api/receipts.md
   - Ceiling reference: api/ceiling.md
   - Adapter reference: api/adapter.md
@@ -36,6 +37,7 @@ nav:
   - Tutorial: tutorials/first-report.md
   - Record tutorial: tutorials/store-a-record.md
   - Submission tutorial: tutorials/decide-on-a-submission.md
+  - Manifest tutorial: tutorials/read-a-manifest.md
   - Adapter tutorial: tutorials/connect-an-experiment.md
   - Package description: package.md
   - Data and authority boundaries: THREAT_MODEL.md

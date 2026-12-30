@@ -146,9 +146,11 @@ A record is written into a file without a name, which gets its name in one step 
 | `not_regular_file` | The path is a symbolic link, a folder, a device, a pipe or a socket. |
 | `not_single_link` | The file has a second name. |
 | `not_utf8` | The file is not UTF-8. |
+| `number_not_exact` | A file behind a reference of a [manifest](manifest.md) holds a number that binary64 would change, so it has no canonical form. A report states this in the detail of `reference_mismatch`. |
 | `receipt_mismatch` | A [receipt](receipts.md) says something else than its files give, or lies under another name. |
 | `record_exists` | The output path exists already. |
 | `record_not_canonical` | The bytes say a record, but not in its one form. |
+| `reference_mismatch` | No reference of a [manifest](manifest.md) has the bytes of a file. |
 | `unexpected_field` | An object has a field that does not belong to it. |
 | `unknown_kind` | The record is of no known node or edge kind. |
 | `unsupported_value` | A value given to the library is none that a strict document holds. |

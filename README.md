@@ -89,7 +89,7 @@ Repository controls inspect:
 - native documentation and repository inventory;
 - preflight orchestration.
 
-Metadata declares computational-prototype maturity with seven implemented capabilities, the record model, the submission, the admission gates, the claim ceiling, the receipts, the loop outcome and the adapter protocol, and an empty claim inventory.
+Metadata declares computational-prototype maturity with eight implemented capabilities, the record model, the submission, the admission gates, the claim ceiling, the receipts, the loop outcome, the adapter protocol and the evidence manifest, and an empty claim inventory.
 
 ## Install
 
@@ -174,6 +174,16 @@ for fault in check_adapter(MyAdapter, [accepted_bundle, refused_bundle]):
 
 `cohort` counts the units of an inspection for a submission, and each answer has a JSON document, so an experiment can run in a process of its own. See the [adapter tutorial](docs/tutorials/connect-an-experiment.md), the [adapter reference](docs/api/adapter.md) and [Validation](VALIDATION.md#adapter-protocol).
 
+## Evidence manifests
+
+A domain can seal its evidence with a manifest that names every file by its digest. `manifest read` reads such a document of the schema `evidence_manifest_toolkit.manifest.v1` without the tool that sealed it, holds the files against it and says of each claim what it can be about:
+
+```text
+probantia-admission manifest read manifest.json result.json conditions.txt
+```
+
+A simulated claim can be about a simulator and a measured one about something physical; a claim without evidence supports nothing. A file that no reference means is refused with 2. Nothing is decided by it: joining a claim of a manifest to the records of a submission is planned and will come with the first manifest of a simulated or measured claim. See the [manifest tutorial](docs/tutorials/read-a-manifest.md), the [manifest reference](docs/api/manifest.md) and [Validation](VALIDATION.md#evidence-manifest).
+
 ## Intended evidence
 
 A receipt is canonical JSON with a digest file beside it and names its trust policy by digest. The domain's verdict, the refusal and any repair are separate records.
@@ -182,7 +192,7 @@ The schemas `probantia_admission.record_identity.v1`, `probantia_admission.submi
 
 ## Documentation and support
 
-The [documentation](https://anulum.github.io/probantia-admission/) has four tutorials, the command, record, gates, receipts, ceiling and adapter references and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
+The [documentation](https://anulum.github.io/probantia-admission/) has five tutorials, the command, record, gates, manifest, receipts, ceiling and adapter references and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
 
 **Not claimed:**
 

@@ -135,6 +135,20 @@ The seventh implemented capability asks an experiment and checks how it answers,
 
 **Limits.** The experiment of the tests is invented, and no actual study has been connected. The check sees only what its bundles show, runs the adapter with its own rights, and does not stop one that never returns.
 
+## Evidence manifest
+
+The eighth implemented capability reads an evidence manifest, `probantia-admission manifest read`.
+
+**What its tests establish** (`tests/test_manifest.py`, `tests/test_manifest_form.py`, `tests/test_canonical_form.py`):
+
+- at every member of a manifest, taken away, added, emptied or given another type, the reader and the JSON Schema of the manifest, a copy with a fixed digest, give one answer;
+- two rules that no schema can state are held: one identifier belongs to one claim, and nobody reproduces their own claim independently;
+- a file is found by its digest, its length and its basis in any order, and a file that was altered by one byte or belongs to no reference is refused;
+- the canonical form of a JSON document with fractions is that of RFC 8785, and a document with a number that binary64 would change has none;
+- the origin alone says what a claim supports, whatever its maturity, its verdict and its validation say.
+
+**Limits.** The manifests of the tests are invented. No signature is looked at, and the bytes that nobody handed over are not known to exist.
+
 ## Local and CI entry points
 
 - **Environment:** the selected interpreter and hash-locked dependencies in [Contributing](CONTRIBUTING.md).

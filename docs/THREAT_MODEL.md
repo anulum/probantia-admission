@@ -40,6 +40,12 @@ Foundation qualification is in progress.
 
 **What is left out stays unknown.** A withdrawal that the submission does not list is not seen. The report names every disposition and every grant that was read, and the comparison with the archive is the work of the registry.
 
+## Received manifests
+
+**What is computed and what is stated.** The report says of every reference whether the bytes were handed over and computed, or whether the digest is only the word of the producer. A file that no reference means is refused, so an altered file never passes for the original.
+
+**The producer's words stay the producer's.** A verdict, a maturity or a reproduction by somebody else is repeated and never raises what a claim supports. A signature beside a manifest is not looked at.
+
 ## Kept receipts
 
 **A store is a folder like any other.** A receipt or a companion that was altered is found when the same submission is delivered again or `receipt verify` compares it. A receipt that was removed leaves no trace in the store; noticing that is the work of the registry.

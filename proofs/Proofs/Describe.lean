@@ -21,7 +21,7 @@ def maturity : String := "computational_prototype"
 
 /-- The implemented capabilities. -/
 def capabilities : List String := ["adapter-protocol", "admission-gates", "admission-receipt",
-  "claim-ceiling", "loop-outcome", "record-identity", "submission"]
+  "claim-ceiling", "evidence-manifest", "loop-outcome", "record-identity", "submission"]
 
 /-- The schemas that these capabilities own. -/
 def qualified : List String := ["probantia_admission.adapter_protocol.v1",

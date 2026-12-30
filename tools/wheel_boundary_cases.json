@@ -14,6 +14,7 @@
           "admission-gates",
           "admission-receipt",
           "claim-ceiling",
+          "evidence-manifest",
           "loop-outcome",
           "record-identity",
           "submission"
@@ -61,6 +62,44 @@
       "report": {
         "code": "invalid_arguments",
         "status": "invalid_invocation"
+      }
+    },
+    {
+      "argv": [
+        "probantia-admission",
+        "manifest",
+        "read",
+        "manifest.json",
+        "settings.json"
+      ],
+      "exit": 0,
+      "files": {
+        "manifest.json": "{\"canonical_profile\": \"rfc8785-jcs-v1\", \"claims\": [{\"claim_id\": \"the-simulated-one\", \"evidence_maturity\": \"simulated\", \"limitations\": [\"One run.\"], \"origin\": \"simulated\", \"scope\": {\"conditions_ref\": {\"byte_length\": \"17\", \"digest\": \"sha256:a08870ab67cdda5bd501b501153cfa68c3f250555a72820965bae4a54e917cb0\", \"digest_basis\": \"raw_bytes\", \"media_type\": \"text/plain\"}, \"exclusions\": [\"another temperature\"], \"input_class\": \"one board\", \"observation_window\": \"one day\", \"subject_digest\": \"sha256:9828e3b910c75f2e5bca3307bc6dfb6c5b6116781318bab06c7941068ce64347\"}, \"source_refs\": [{\"byte_length\": \"15\", \"digest\": \"sha256:896220c886d05fcfc6afdc03560bafad7d2c26a29fc57043394896df580196f5\", \"digest_basis\": \"raw_bytes\", \"media_type\": \"text/plain\"}], \"statement\": \"The rate stays below one half.\", \"validation\": {\"status\": \"not_claimed\"}, \"verdict\": \"not_evaluated\"}, {\"claim_id\": \"the-architecture_only-one\", \"evidence_maturity\": \"architecture_only\", \"limitations\": [\"One run.\"], \"origin\": \"architecture_only\", \"scope\": {\"conditions_ref\": {\"byte_length\": \"17\", \"digest\": \"sha256:a08870ab67cdda5bd501b501153cfa68c3f250555a72820965bae4a54e917cb0\", \"digest_basis\": \"raw_bytes\", \"media_type\": \"text/plain\"}, \"exclusions\": [\"another temperature\"], \"input_class\": \"one board\", \"observation_window\": \"one day\", \"subject_digest\": \"sha256:9828e3b910c75f2e5bca3307bc6dfb6c5b6116781318bab06c7941068ce64347\"}, \"source_refs\": [{\"byte_length\": \"15\", \"digest\": \"sha256:896220c886d05fcfc6afdc03560bafad7d2c26a29fc57043394896df580196f5\", \"digest_basis\": \"raw_bytes\", \"media_type\": \"text/plain\"}], \"statement\": \"The rate stays below one half.\", \"validation\": {\"status\": \"not_claimed\"}, \"verdict\": \"not_evaluated\"}], \"created_at\": \"2026-12-30T09:00:00Z\", \"derived_from\": [], \"environment_ref\": {\"byte_length\": \"16\", \"digest\": \"sha256:cd57fec1a3b273a27c9bb384e037bdc66573fc22a6c8f11371c851ea16c17bae\", \"digest_basis\": \"raw_bytes\", \"media_type\": \"text/plain\"}, \"payload_ref\": {\"byte_length\": \"23\", \"digest\": \"sha256:9828e3b910c75f2e5bca3307bc6dfb6c5b6116781318bab06c7941068ce64347\", \"digest_basis\": \"jcs_content\", \"media_type\": \"text/plain\", \"schema_id\": \"example.payload.v1\"}, \"producer\": {\"principal\": \"alpha-domain\", \"tool\": \"example-runner\", \"version\": \"1.0\"}, \"schema_id\": \"evidence_manifest_toolkit.manifest.v1\", \"source_ref\": {\"byte_length\": \"17\", \"digest\": \"sha256:081b3782fdb1a98ce2c223c1c933727c3f94221c6b88dd196c8a5ece6d3010bc\", \"digest_basis\": \"raw_bytes\", \"media_type\": \"text/plain\"}}",
+        "settings.json": "{\"rate\": 0.25, \"count\": 3}"
+      },
+      "name": "manifest-with-a-file",
+      "report": {
+        "status": "read"
+      }
+    },
+    {
+      "argv": [
+        "probantia-admission",
+        "manifest",
+        "read",
+        "manifest.json",
+        "settings.json"
+      ],
+      "exit": 2,
+      "files": {
+        "manifest.json": "{\"canonical_profile\": \"rfc8785-jcs-v1\", \"claims\": [{\"claim_id\": \"the-simulated-one\", \"evidence_maturity\": \"simulated\", \"limitations\": [\"One run.\"], \"origin\": \"simulated\", \"scope\": {\"conditions_ref\": {\"byte_length\": \"17\", \"digest\": \"sha256:a08870ab67cdda5bd501b501153cfa68c3f250555a72820965bae4a54e917cb0\", \"digest_basis\": \"raw_bytes\", \"media_type\": \"text/plain\"}, \"exclusions\": [\"another temperature\"], \"input_class\": \"one board\", \"observation_window\": \"one day\", \"subject_digest\": \"sha256:9828e3b910c75f2e5bca3307bc6dfb6c5b6116781318bab06c7941068ce64347\"}, \"source_refs\": [{\"byte_length\": \"15\", \"digest\": \"sha256:896220c886d05fcfc6afdc03560bafad7d2c26a29fc57043394896df580196f5\", \"digest_basis\": \"raw_bytes\", \"media_type\": \"text/plain\"}], \"statement\": \"The rate stays below one half.\", \"validation\": {\"status\": \"not_claimed\"}, \"verdict\": \"not_evaluated\"}, {\"claim_id\": \"the-architecture_only-one\", \"evidence_maturity\": \"architecture_only\", \"limitations\": [\"One run.\"], \"origin\": \"architecture_only\", \"scope\": {\"conditions_ref\": {\"byte_length\": \"17\", \"digest\": \"sha256:a08870ab67cdda5bd501b501153cfa68c3f250555a72820965bae4a54e917cb0\", \"digest_basis\": \"raw_bytes\", \"media_type\": \"text/plain\"}, \"exclusions\": [\"another temperature\"], \"input_class\": \"one board\", \"observation_window\": \"one day\", \"subject_digest\": \"sha256:9828e3b910c75f2e5bca3307bc6dfb6c5b6116781318bab06c7941068ce64347\"}, \"source_refs\": [{\"byte_length\": \"15\", \"digest\": \"sha256:896220c886d05fcfc6afdc03560bafad7d2c26a29fc57043394896df580196f5\", \"digest_basis\": \"raw_bytes\", \"media_type\": \"text/plain\"}], \"statement\": \"The rate stays below one half.\", \"validation\": {\"status\": \"not_claimed\"}, \"verdict\": \"not_evaluated\"}], \"created_at\": \"2026-12-30T09:00:00Z\", \"derived_from\": [], \"environment_ref\": {\"byte_length\": \"16\", \"digest\": \"sha256:cd57fec1a3b273a27c9bb384e037bdc66573fc22a6c8f11371c851ea16c17bae\", \"digest_basis\": \"raw_bytes\", \"media_type\": \"text/plain\"}, \"payload_ref\": {\"byte_length\": \"23\", \"digest\": \"sha256:9828e3b910c75f2e5bca3307bc6dfb6c5b6116781318bab06c7941068ce64347\", \"digest_basis\": \"jcs_content\", \"media_type\": \"text/plain\", \"schema_id\": \"example.payload.v1\"}, \"producer\": {\"principal\": \"alpha-domain\", \"tool\": \"example-runner\", \"version\": \"1.0\"}, \"schema_id\": \"evidence_manifest_toolkit.manifest.v1\", \"source_ref\": {\"byte_length\": \"17\", \"digest\": \"sha256:081b3782fdb1a98ce2c223c1c933727c3f94221c6b88dd196c8a5ece6d3010bc\", \"digest_basis\": \"raw_bytes\", \"media_type\": \"text/plain\"}}",
+        "settings.json": "{\"rate\": 0.25, \"count\": 4}"
+      },
+      "name": "manifest-with-an-altered-file",
+      "report": {
+        "argument": 3,
+        "code": "reference_mismatch",
+        "status": "refused"
       }
     },
     {

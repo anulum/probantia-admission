@@ -41,6 +41,7 @@ CAPABILITIES = (
     "admission-gates",
     "admission-receipt",
     "claim-ceiling",
+    "evidence-manifest",
     "loop-outcome",
     "record-identity",
     "submission",
@@ -118,7 +119,7 @@ def describe(data: bytes) -> dict[str, object]:
     >>> from importlib import resources
     >>> packaged = resources.files("probantia_admission").joinpath("descriptor.json").read_bytes()
     >>> describe(packaged)["capabilities"]
-    ['adapter-protocol', 'admission-gates', 'admission-receipt', 'claim-ceiling', 'loop-outcome', 'record-identity', 'submission']
+    ['adapter-protocol', 'admission-gates', 'admission-receipt', 'claim-ceiling', 'evidence-manifest', 'loop-outcome', 'record-identity', 'submission']
     >>> describe(b"[]")
     Traceback (most recent call last):
     ...

@@ -7,12 +7,13 @@
 # PROBANTIA-ADMISSION — command line
 """Run the ``probantia-admission`` command: one entry point, one subcommand group per part.
 
-The command carries the project's name. Its groups are ``describe``, ``outcome``,
+The command carries the project's name. Its groups are ``describe``, ``manifest``, ``outcome``,
 ``receipt``, ``record`` and ``submission``:
 
 .. code-block:: text
 
     probantia-admission describe
+    probantia-admission manifest read MANIFEST [FILE...]
     probantia-admission outcome check OUTCOME VERDICT
     probantia-admission receipt write SUBMISSION AT TRUST_POLICY STORE ROLE COMMIT
     probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY
@@ -22,10 +23,10 @@ The command carries the project's name. Its groups are ``describe``, ``outcome``
     probantia-admission submission decide SUBMISSION AT
 
 Everything after the group name goes unchanged to the group's own entry point,
-:func:`probantia_admission.describe.main`, :func:`probantia_admission.outcome.main`,
-:func:`probantia_admission.receipts.main`, :func:`probantia_admission.record.main` or
-:func:`probantia_admission.submission.main`. That entry point writes the report and chooses the
-exit code.
+:func:`probantia_admission.describe.main`, :func:`probantia_admission.manifest.main`,
+:func:`probantia_admission.outcome.main`, :func:`probantia_admission.receipts.main`,
+:func:`probantia_admission.record.main` or :func:`probantia_admission.submission.main`. That
+entry point writes the report and chooses the exit code.
 """
 
 from __future__ import annotations
@@ -36,7 +37,7 @@ import sys
 from collections.abc import Sequence
 from typing import Protocol, TextIO
 
-from probantia_admission import describe, outcome, receipts, record, submission
+from probantia_admission import describe, manifest, outcome, receipts, record, submission
 from probantia_admission._command_report import emit, invalid_invocation
 
 __all__ = ["main", "run"]
@@ -52,6 +53,7 @@ class _Group(Protocol):
 
 _GROUPS: dict[str, _Group] = {
     "describe": describe.main,
+    "manifest": manifest.main,
     "outcome": outcome.main,
     "receipt": receipts.main,
     "record": record.main,
@@ -63,6 +65,7 @@ _USAGE = (
     "usage: probantia-admission GROUP ARGUMENTS\n"
     "groups:\n"
     "  describe    print the declared state of the project\n"
+    "  manifest    read an evidence manifest and hold files against it\n"
     "  outcome     check what a loop reports to a domain\n"
     "  receipt     decide on a submission and keep the receipt\n"
     "  record      verify, join and store records\n"

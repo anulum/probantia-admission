@@ -34,7 +34,7 @@ Foundation qualification is in progress.
 
 **Files.** A record is written into a file without a name, synchronised and then given its name, which fails when the name exists. It is read only from a regular file that has one name.
 
-**Layers.** The command stands above the groups `describe`, `outcome` and `receipt`. Below them lies `submission`, then the reader of a submission document and `adapter`, then the gates, the reader of named files and the one of the adapter's documents, then `record` and the ceiling, then the reader of the form, the edge table, the file access and the reports, then the payload types, then the strict JSON reader. The import check of the repository holds this order.
+**Layers.** The command stands above the groups `describe`, `manifest`, `outcome` and `receipt`. Below them lies `submission`, then the reader of a submission document and `adapter`, then the gates, the reader of named files and the one of the adapter's documents, then `record`, the ceiling and the reader of a manifest, then the reader of the form, the canonical form of any JSON document, the edge table, the file access and the reports, then the payload types, then the strict JSON reader. The import check of the repository holds this order.
 
 ## Submission and gates
 
@@ -45,6 +45,14 @@ Foundation qualification is in progress.
 **The same files give the same report.** The time of the decision is an argument. The report names every grant and disposition that was read, so that a reader who knows the archive finds what was left out.
 
 **A domain keeps its verdict.** The gates never read it. The check of a loop outcome compares the carried verdict with the record of the domain's verdict that the caller names.
+
+## Manifests
+
+**A manifest is evidence and no submission.** The reader takes over what the domain's own tool stated, computes the digests of the files that are handed over, and refuses a file that no reference means. It makes no record of it and calls no gate.
+
+**The origin bounds the claim.** A simulated claim is about a simulator and a measured one about something physical. A claim that a program only ran, or that rests on no evidence, supports neither, whatever its maturity or verdict says.
+
+**Two canonical forms.** A record allows no binary fraction. The document behind a reference of a manifest may hold one, so its RFC 8785 form is made by a function of its own, which refuses a number that binary64 would change.
 
 ## Receipts
 

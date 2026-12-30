@@ -159,6 +159,10 @@ class Members:
         """Return ``None`` for a null member and what the reader makes of any other."""
         return None if self._is_null(name) else read(name)
 
+    def when_there[T](self, name: str, read: Callable[[str], T]) -> T | None:
+        """Return ``None`` for a member that is absent and what the reader makes of any other."""
+        return read(name) if name in self._left else None
+
     def maybe_choice[T: str](self, name: str, options: tuple[T, ...]) -> T | None:
         """Return ``None`` for a null member and one of a closed list of words otherwise."""
         return None if self._is_null(name) else self.choice(name, options)
