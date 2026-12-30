@@ -3773,6 +3773,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#measure.evidence_manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        evidence_manifest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#measure.first_value" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3905,6 +3916,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fuzz_checks.check_exact_form" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_exact_form
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fuzz_checks.check_strict_json" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3920,6 +3942,28 @@
     <span class="md-ellipsis">
       
         require_canonical_form
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuzz_checks.require_exact_form" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        require_exact_form
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuzz_checks.require_same_manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        require_same_manifest
       
     </span>
   </a>
@@ -4347,6 +4391,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/manifest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manifest reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api/receipts/" class="md-nav__link">
         
   
@@ -4563,6 +4634,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorials/read-a-manifest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manifest tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tutorials/connect-an-experiment/" class="md-nav__link">
         
   
@@ -4679,10 +4777,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
         
           
-          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
             
   
   
@@ -4700,8 +4798,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_19">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -8430,6 +8528,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#measure.evidence_manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        evidence_manifest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#measure.first_value" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8562,6 +8671,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fuzz_checks.check_exact_form" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_exact_form
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fuzz_checks.check_strict_json" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8577,6 +8697,28 @@
     <span class="md-ellipsis">
       
         require_canonical_form
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuzz_checks.require_exact_form" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        require_exact_form
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuzz_checks.require_same_manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        require_same_manifest
       
     </span>
   </a>
@@ -29231,6 +29373,94 @@ for <code>find</code> also with the policy and every file of the store.</p>
 <div class="doc doc-object doc-function">
 
 
+<h2 id="measure.evidence_manifest" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">evidence_manifest</span><span class="p">(</span><span class="n">folder</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">sources</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Write an evidence manifest with one simulated claim, and every file that it refers to.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>folder</code>
+            </td>
+            <td>
+                  <code>Path</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The folder to make.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>sources</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The number of files that the claim rests on.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>list of pathlib.Path</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The manifest, then its files.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h2 id="measure.first_value" class="doc doc-heading">
             <code class="highlight language-python"><span class="n">first_value</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code>
 
@@ -30083,9 +30313,60 @@ The engine starts from the files of the wheel check, which hold sound records an
 
     <div class="doc doc-contents ">
 
-        <p>Require a document to be refused by name as a record and as a submission, or to read back as itself.</p>
+        <p>Require a document to be refused by name in each known form, or to read back as itself.</p>
+<p>The known forms are a record, a submission and an evidence manifest.</p>
 <p>Any other exception passes through, so the engine reports it as a finding. That includes a
 refusal of the form that the package itself wrote.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>data</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One document, of any content.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="fuzz_checks.check_exact_form" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">check_exact_form</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Require a document to be refused by name, or to have one exact form with the same values.</p>
+<p>Any other exception passes through, so the engine reports it as a finding.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -30250,6 +30531,182 @@ refusal of the form that the package itself wrote.</p>
             <td>
               <div class="doc-md-description">
                 <p>When the bytes do not read back as themselves, or differ from the independent encoder.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="fuzz_checks.require_exact_form" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">require_exact_form</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">form</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Require the RFC 8785 form of a document to be its own form and to hold the same values.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>data</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The document.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>form</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The bytes said to be its form.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="AssertionError">AssertionError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the bytes have another form, or hold other values for the standard library.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="fuzz_checks.require_same_manifest" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">require_same_manifest</span><span class="p">(</span><span class="n">stated</span><span class="p">:</span> <span class="n">Manifest</span><span class="p">,</span> <span class="n">again</span><span class="p">:</span> <span class="n">JsonValue</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Require a manifest to say the same when it is read from its canonical form.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>stated</code>
+            </td>
+            <td>
+                  <code><span title="probantia_admission._manifest_form.Manifest">Manifest</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What the reader made of a document.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>again</code>
+            </td>
+            <td>
+                  <code><span title="probantia_admission._strict_json.JsonValue">JsonValue</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The document as parsed from its canonical form.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="AssertionError">AssertionError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the reader finds another manifest.</p>
               </div>
             </td>
           </tr>

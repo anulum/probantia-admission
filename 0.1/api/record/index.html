@@ -1051,6 +1051,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../manifest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manifest reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../receipts/" class="md-nav__link">
         
   
@@ -1267,6 +1294,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../tutorials/read-a-manifest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manifest tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../tutorials/connect-an-experiment/" class="md-nav__link">
         
   
@@ -1383,10 +1437,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
         
           
-          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
             
   
   
@@ -1404,8 +1458,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_19">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2734,6 +2788,10 @@ probantia-admission record project INPUT OUTPUT
 <td>The file is not UTF-8.</td>
 </tr>
 <tr>
+<td><code>number_not_exact</code></td>
+<td>A file behind a reference of a <a href="../manifest/">manifest</a> holds a number that binary64 would change, so it has no canonical form. A report states this in the detail of <code>reference_mismatch</code>.</td>
+</tr>
+<tr>
 <td><code>receipt_mismatch</code></td>
 <td>A <a href="../receipts/">receipt</a> says something else than its files give, or lies under another name.</td>
 </tr>
@@ -2744,6 +2802,10 @@ probantia-admission record project INPUT OUTPUT
 <tr>
 <td><code>record_not_canonical</code></td>
 <td>The bytes say a record, but not in its one form.</td>
+</tr>
+<tr>
+<td><code>reference_mismatch</code></td>
+<td>No reference of a <a href="../manifest/">manifest</a> has the bytes of a file.</td>
 </tr>
 <tr>
 <td><code>unexpected_field</code></td>

@@ -440,6 +440,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../manifest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manifest reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../receipts/" class="md-nav__link">
         
   
@@ -656,6 +683,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../tutorials/read-a-manifest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manifest tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../tutorials/connect-an-experiment/" class="md-nav__link">
         
   
@@ -772,10 +826,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
         
           
-          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
             
   
   
@@ -793,8 +847,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_19">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1122,8 +1176,9 @@ PROBANTIA-ADMISSION — command reference
 -->
 
 <h1 id="the-probantia-admission-command">The probantia-admission command</h1>
-<p>The package installs one command, named after the project. Its five subcommand groups are <code>describe</code>, <code>outcome</code>, <code>receipt</code>, <code>record</code> and <code>submission</code>:</p>
+<p>The package installs one command, named after the project. Its six subcommand groups are <code>describe</code>, <code>manifest</code>, <code>outcome</code>, <code>receipt</code>, <code>record</code> and <code>submission</code>:</p>
 <pre><code class="language-text">probantia-admission describe
+probantia-admission manifest read MANIFEST [FILE...]
 probantia-admission outcome check OUTCOME VERDICT
 probantia-admission receipt write SUBMISSION AT TRUST_POLICY STORE ROLE COMMIT
 probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY
@@ -1133,7 +1188,7 @@ probantia-admission record project INPUT OUTPUT
 probantia-admission submission decide SUBMISSION AT
 probantia-admission --help
 </code></pre>
-<p>Everything after the group name goes unchanged to that group, which prints one JSON report, or its usage for <code>--help</code>, and chooses the exit code: 0 when done, 2 when a document does not have its form, 3 when a file is unavailable or the report cannot be written, 4 for an invalid invocation and 5 when the question was answered with no. The codes 4 and 5 stay when the report cannot be written. A missing or unknown group is an invalid invocation. See the <a href="../describe/">describe reference</a>, the <a href="../receipts/">receipts</a>, the <a href="../record/">record reference</a> and the <a href="../gates/">gates</a> for <code>submission</code> and <code>outcome</code>.</p>
+<p>Everything after the group name goes unchanged to that group, which prints one JSON report, or its usage for <code>--help</code>, and chooses the exit code: 0 when done, 2 when a document does not have its form, 3 when a file is unavailable or the report cannot be written, 4 for an invalid invocation and 5 when the question was answered with no. The codes 4 and 5 stay when the report cannot be written. A missing or unknown group is an invalid invocation. See the <a href="../describe/">describe reference</a>, the <a href="../manifest/">manifests</a>, the <a href="../receipts/">receipts</a>, the <a href="../record/">record reference</a> and the <a href="../gates/">gates</a> for <code>submission</code> and <code>outcome</code>.</p>
 
 
 <div class="doc doc-object doc-module">
@@ -1144,10 +1199,11 @@ probantia-admission --help
     <div class="doc doc-contents first">
 
         <p>Run the <code>probantia-admission</code> command: one entry point, one subcommand group per part.</p>
-<p>The command carries the project's name. Its groups are <code>describe</code>, <code>outcome</code>,
+<p>The command carries the project's name. Its groups are <code>describe</code>, <code>manifest</code>, <code>outcome</code>,
 <code>receipt</code>, <code>record</code> and <code>submission</code>:</p>
 <p>.. code-block:: text</p>
 <pre><code>probantia-admission describe
+probantia-admission manifest read MANIFEST [FILE...]
 probantia-admission outcome check OUTCOME VERDICT
 probantia-admission receipt write SUBMISSION AT TRUST_POLICY STORE ROLE COMMIT
 probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY
@@ -1157,10 +1213,10 @@ probantia-admission record project INPUT OUTPUT
 probantia-admission submission decide SUBMISSION AT
 </code></pre>
 <p>Everything after the group name goes unchanged to the group's own entry point,
-:func:<code>probantia_admission.describe.main</code>, :func:<code>probantia_admission.outcome.main</code>,
-:func:<code>probantia_admission.receipts.main</code>, :func:<code>probantia_admission.record.main</code> or
-:func:<code>probantia_admission.submission.main</code>. That entry point writes the report and chooses the
-exit code.</p>
+:func:<code>probantia_admission.describe.main</code>, :func:<code>probantia_admission.manifest.main</code>,
+:func:<code>probantia_admission.outcome.main</code>, :func:<code>probantia_admission.receipts.main</code>,
+:func:<code>probantia_admission.record.main</code> or :func:<code>probantia_admission.submission.main</code>. That
+entry point writes the report and chooses the exit code.</p>
 
 
 

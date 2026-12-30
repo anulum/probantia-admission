@@ -368,6 +368,33 @@
   
   
     <li class="md-nav__item">
+      <a href="api/manifest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manifest reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="api/receipts/" class="md-nav__link">
         
   
@@ -584,6 +611,33 @@
   
   
     <li class="md-nav__item">
+      <a href="tutorials/read-a-manifest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manifest tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="tutorials/connect-an-experiment/" class="md-nav__link">
         
   
@@ -700,10 +754,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
         
           
-          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
             
   
   
@@ -721,8 +775,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_19">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1012,8 +1066,9 @@ PROBANTIA-ADMISSION — repository foundation
 <p>Probantia Admission is being built to decide, deterministically, whether submitted scientific evidence may enter the record and how strong a claim it can carry: record identity, ordered gates, computed claim ceilings, receipts and golden vectors. Its current executable surface is the package <code>probantia-admission</code>, which holds the record model, the ten admission gates, the claim-ceiling calculus, the writer of receipts and the interface to an experiment, and repository validation tooling. It does not replay anything and checks no signature, and it takes the state of custody, the replay and the independence of people as a submission states them.</p>
 <p>A ceiling is computed, never asserted. <a href="api/gates/"><code>submission decide</code></a> computes it for a submission that passes all <a href="api/gates/#the-gates-in-their-order">gates</a>, and <a href="api/receipts/"><code>receipt write</code></a> keeps the decision. A refusal is a first-class record and stays when its repair is admitted.</p>
 <p>An experiment answers through an <a href="api/adapter/">adapter</a>, which the package checks by running it.</p>
+<p>Evidence that a domain sealed with a manifest is read with <a href="api/manifest/"><code>manifest read</code></a>, which computes the digests of the files and says what each claim can be about.</p>
 <p>Probantia Admission is part of the <strong>Scientific Discovery and Experimentation</strong> group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The <a href="https://github.com/anulum/probantia/blob/main/docs/ecosystem.md">group and project map</a> shows the group's seven repositories, their dependencies and where this repository sits.</p>
-<p>Read the <a href="tutorials/first-report/">tutorial</a>, the <a href="tutorials/store-a-record/">record tutorial</a>, the <a href="tutorials/decide-on-a-submission/">submission tutorial</a>, the <a href="tutorials/connect-an-experiment/">adapter tutorial</a>, <a href="ARCHITECTURE/">Architecture</a>, <a href="validation-tooling/">validation tooling</a>, <a href="THREAT_MODEL/">data boundaries</a> and the <a href="adr/0001-repository-boundary/">repository boundary decision</a>.</p>
+<p>Read the <a href="tutorials/first-report/">tutorial</a>, the <a href="tutorials/store-a-record/">record tutorial</a>, the <a href="tutorials/decide-on-a-submission/">submission tutorial</a>, the <a href="tutorials/read-a-manifest/">manifest tutorial</a>, the <a href="tutorials/connect-an-experiment/">adapter tutorial</a>, <a href="ARCHITECTURE/">Architecture</a>, <a href="validation-tooling/">validation tooling</a>, <a href="THREAT_MODEL/">data boundaries</a> and the <a href="adr/0001-repository-boundary/">repository boundary decision</a>.</p>
 
 
 

@@ -358,6 +358,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/manifest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manifest reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api/receipts/" class="md-nav__link">
         
   
@@ -574,6 +601,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorials/read-a-manifest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manifest tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tutorials/connect-an-experiment/" class="md-nav__link">
         
   
@@ -692,10 +746,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" checked>
         
           
-          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
             
   
   
@@ -713,8 +767,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_19">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1075,6 +1129,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#evidence-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence manifest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#local-and-ci-entry-points" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1231,6 +1296,17 @@
     <span class="md-ellipsis">
       
         Adapter protocol
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidence-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence manifest
       
     </span>
   </a>
@@ -1398,6 +1474,17 @@ PROBANTIA-ADMISSION — repository foundation
 <li>the shipped JSON Schema and the reader give one answer at every member, except for the rules that the schema's description leaves to the reader.</li>
 </ul>
 <p><strong>Limits.</strong> The experiment of the tests is invented, and no actual study has been connected. The check sees only what its bundles show, runs the adapter with its own rights, and does not stop one that never returns.</p>
+<h2 id="evidence-manifest">Evidence manifest</h2>
+<p>The eighth implemented capability reads an evidence manifest, <code>probantia-admission manifest read</code>.</p>
+<p><strong>What its tests establish</strong> (<code>tests/test_manifest.py</code>, <code>tests/test_manifest_form.py</code>, <code>tests/test_canonical_form.py</code>):</p>
+<ul>
+<li>at every member of a manifest, taken away, added, emptied or given another type, the reader and the JSON Schema of the manifest, a copy with a fixed digest, give one answer;</li>
+<li>two rules that no schema can state are held: one identifier belongs to one claim, and nobody reproduces their own claim independently;</li>
+<li>a file is found by its digest, its length and its basis in any order, and a file that was altered by one byte or belongs to no reference is refused;</li>
+<li>the canonical form of a JSON document with fractions is that of RFC 8785, and a document with a number that binary64 would change has none;</li>
+<li>the origin alone says what a claim supports, whatever its maturity, its verdict and its validation say.</li>
+</ul>
+<p><strong>Limits.</strong> The manifests of the tests are invented. No signature is looked at, and the bytes that nobody handed over are not known to exist.</p>
 <h2 id="local-and-ci-entry-points">Local and CI entry points</h2>
 <ul>
 <li><strong>Environment:</strong> the selected interpreter and hash-locked dependencies in <a href="../CONTRIBUTING/">Contributing</a>.</li>
