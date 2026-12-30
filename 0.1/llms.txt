@@ -14,6 +14,7 @@
 - [Ceiling reference](api/ceiling/)
 - [Adapter reference](api/adapter/)
 - [Describe reference](api/describe/)
+- [What is proved](proofs/)
 - [Tutorial](tutorials/first-report/)
 - [Record tutorial](tutorials/store-a-record/)
 - [Submission tutorial](tutorials/decide-on-a-submission/)
