@@ -1086,6 +1086,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#evidence-limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1231,6 +1242,17 @@
     <span class="md-ellipsis">
       
         Local and CI entry points
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release
       
     </span>
   </a>
@@ -1384,6 +1406,8 @@ PROBANTIA-ADMISSION — repository foundation
 <li><strong>Partial preflight:</strong> records omitted checks as not run and never clears whole-repository acceptance.</li>
 <li><strong>Public CI:</strong> runs on public material only.</li>
 </ul>
+<h2 id="release">Release</h2>
+<p>The package is published on PyPI. Each release's build job requires two byte-identical builds of the wheel and the source archive before it writes the manifest, a second job builds the tag again on another machine, and each published file carries a PEP 740 attestation from this repository's publication workflow. The release steps are in the repository's RELEASING.md.</p>
 <h2 id="evidence-limits">Evidence limits</h2>
 <ul>
 <li><strong>Ceilings.</strong> A computed ceiling is evidence of procedural strength only, never of scientific truth.</li>
@@ -1393,7 +1417,6 @@ PROBANTIA-ADMISSION — repository foundation
 <p><strong>The maintained repository controls do not establish:</strong></p>
 <ul>
 <li>domain correctness;</li>
-<li>a package release;</li>
 <li>hosted acceptance.</li>
 </ul>
 
