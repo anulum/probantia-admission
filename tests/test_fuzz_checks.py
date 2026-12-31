@@ -34,6 +34,7 @@ from fuzz_checks import (
     write_seeds,
 )
 from manifest_documents import SOUND_CLAIMS, claim, manifest
+from probantia_admission._canonical_form import canonical_form
 from probantia_admission._manifest_form import manifest_document
 from probantia_admission._submission_form import submission_document
 from probantia_admission.payload import RecordError
@@ -199,6 +200,16 @@ def test_a_document_with_a_fraction_has_one_exact_form() -> None:
     """Come to the comparison of the exact form, which no record may have, and not for a refusal."""
     assert _reached(check_document, b'{"b": 1.50, "a": 1e2}', require_exact_form.__code__)
     assert not _reached(check_document, b"[9007199254740993]", require_exact_form.__code__)
+
+
+def test_a_large_number_is_compared_as_the_value_it_stands_for() -> None:
+    """Take a form without an exponent for a binary64 value: its digits are the shortest, not the exact ones."""
+    form = canonical_form(b"660000008161279E2")
+    assert form == b"66000000816127900"
+    assert int(float(form)) == 66000000816127904
+    require_exact_form(b"660000008161279E2", form)
+    with pytest.raises(AssertionError, match="holds other values"):
+        require_exact_form(b"660000008161279E2", b"66000000816127920")
 
 
 @pytest.mark.parametrize(

@@ -138,7 +138,9 @@ def require_exact_form(data: bytes, form: bytes) -> None:
     """
     if canonical_form(form) != form:
         raise AssertionError("the exact form of a document has another form")
-    if json.loads(form) != json.loads(data):
+    # A number is a binary64 value, also where the form writes it without a fraction and an exponent. The standard
+    # library would take such digits as an integer, which can be another number than the value they stand for.
+    if json.loads(form, parse_int=float) != json.loads(data, parse_int=float):
         raise AssertionError("the exact form of a document holds other values")
 
 
