@@ -8,6 +8,6 @@ Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA-ADMISSION — changelog entry
 -->
 
-The development lock moves to vulture 2.17 and wcwidth 0.9.7, the check of the fuzzing recipe to hadolint 2.20.0, the
-explanation of a difference between two builds to diffoscope 344, and the images that build and run the fuzz targets to
-those of the day.
+The development lock moves to attrs 26.2.0, vulture 2.17 and wcwidth 0.9.7, the check of the fuzzing recipe to hadolint
+2.20.0, the explanation of a difference between two builds to diffoscope 344, and the images that build and run the
+fuzz targets to those of the day.
