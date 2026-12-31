@@ -13,6 +13,7 @@ import json
 import math
 import struct
 from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -63,6 +64,11 @@ def test_a_number_is_written_as_the_standard_writes_it(bits: str, text: str, _: 
         ("[9007199254740993]", None),
         ("[0.1000000000000000001]", None),
         ("[1e-400]", None),
+        # No decimal number of the standard library has an exponent of this length.
+        ("[1e-9999615999999999996]", None),
+        ("0e-9999615999999999996", "0"),
+        ("-0.00E99999999999999999999", "0"),
+        ("5e-00000000000000000000001", "0.5"),
         # The same rule at other places.
         ("-0.0", "0"),
         ("0e5", "0"),
@@ -93,6 +99,7 @@ def test_a_number_keeps_its_value_or_is_refused(written: str, form: str | None) 
         (b"[-Infinity]", "non_finite_number"),
         (b"[1e999]", "non_finite_number"),
         (b"[-1e999]", "non_finite_number"),
+        (b"[1e99999999999999999999]", "non_finite_number"),
         (b'["\\ud800"]', "invalid_unicode"),
         (b'{"\\udfff":1}', "invalid_unicode"),
         (b"[" * 65 + b"]" * 65, "nesting_too_deep"),
@@ -155,3 +162,25 @@ def test_any_number_reads_back_as_itself(value: float) -> None:
         or ("e" in text and len(text.strip("-").partition("e")[0]) > 1)
     )
     assert math.copysign(1, float(text)) == math.copysign(1, value) or value == 0
+
+
+@settings(database=None, deadline=None, max_examples=300)
+@given(
+    digits=st.integers(0, 10**20),
+    exponent=st.integers(-(10**30), 10**30) | st.integers(-340, 310),
+)
+@example(digits=1, exponent=-9999615999999999996)
+@example(digits=0, exponent=10**30)
+def test_an_exponent_of_any_length_is_read_or_refused(digits: int, exponent: int) -> None:
+    """Say of every whole number with an exponent whether binary64 keeps it, by exact fractions."""
+    written = f"{digits}e{exponent}"
+    try:
+        answer = canonical_form(written.encode()).decode()
+    except RecordError as error:
+        answer = error.code
+    value = float(written)
+    near = digits > 0 and abs(exponent) < 400  # farther away no digits come back into the range
+    kept = near and not math.isinf(value)
+    exact = kept and Fraction(digits) * Fraction(10) ** exponent == Fraction(repr(value))
+    refused = "non_finite_number" if math.isinf(value) else "number_not_exact"
+    assert (float(answer) == value) if exact or digits == 0 else (answer == refused)

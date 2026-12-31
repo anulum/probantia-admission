@@ -200,6 +200,7 @@ def test_a_document_with_a_fraction_has_one_exact_form() -> None:
     """Come to the comparison of the exact form, which no record may have, and not for a refusal."""
     assert _reached(check_document, b'{"b": 1.50, "a": 1e2}', require_exact_form.__code__)
     assert not _reached(check_document, b"[9007199254740993]", require_exact_form.__code__)
+    assert not _reached(check_document, b"1e-9999615999999999996", require_exact_form.__code__)
 
 
 def test_a_large_number_is_compared_as_the_value_it_stands_for() -> None:

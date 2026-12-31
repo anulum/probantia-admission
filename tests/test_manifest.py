@@ -173,10 +173,11 @@ def test_a_changed_file_is_refused_with_its_place(tmp_path: Path, name: str, dat
     ("data", "reason"),
     [
         (b'{"rate": 0.25000000000000001, "count": 3}', "a number says another value than binary64"),
+        (b'{"rate": 1e-9999615999999999996}', "a number says another value than binary64"),
         (b'{"rate": 0.25, "rate": 0.25, "count": 3}', "an object repeats a key"),
         (b'{"rate": NaN, "count": 3}', "NaN and infinities are not JSON numbers"),
     ],
-    ids=["a number that binary64 changes", "a key twice", "not a number"],
+    ids=["a number that binary64 changes", "a long exponent", "a key twice", "not a number"],
 )
 def test_a_document_without_a_canonical_form_is_refused_with_the_reason(
     tmp_path: Path, data: bytes, reason: str

@@ -576,7 +576,7 @@
       ]
     },
     {
-      "decisions": 9,
+      "decisions": 11,
       "guards": [
         {
           "count": 1,
@@ -601,6 +601,11 @@
         {
           "count": 3,
           "function": "_written",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_is_kept",
           "kind": "return"
         }
       ],

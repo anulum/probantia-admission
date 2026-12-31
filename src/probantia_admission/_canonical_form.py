@@ -51,9 +51,16 @@ def _number(text: str) -> float:
     value = float(text)
     if value in (float("inf"), float("-inf")):
         raise RecordError("non_finite_number", "a number is beyond the range of binary64")
-    if Decimal(text) != Decimal(_number_text(value)):
+    if not _is_kept(text, value):
         raise RecordError("number_not_exact", "a number says another value than binary64 keeps")
     return value
+
+
+def _is_kept(text: str, value: float) -> bool:
+    """Whether a text says exactly the value that its shortest digits say."""
+    if value == 0:  # the digits decide, because no Decimal holds an exponent of any length
+        return not text.lower().partition("e")[0].strip("-0.")
+    return Decimal(text) == Decimal(_number_text(value))
 
 
 def _constant(_: str) -> NoReturn:
