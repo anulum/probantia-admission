@@ -212,6 +212,10 @@
     }
   ],
   "claims": [],
+  "consumed_schema_ids": [
+    "evidence_manifest_toolkit.manifest.v1",
+    "probantia_experiments.planted_challenge_set.v1"
+  ],
   "domain_runtime_dependencies": [],
   "evidence_maturity": "computational_prototype",
   "lifecycle": "release_or_deployment",

@@ -25,6 +25,7 @@ from jsonschema import Draft202012Validator
 
 from check_repository_metadata import (
     CAPABILITIES,
+    CONSUMED_SCHEMA_IDS,
     PLANNED_OWNED_SCHEMA_IDS,
     SCOPE,
     capability_invariant_issues,
@@ -182,6 +183,8 @@ def test_schema_generation_is_valid_and_has_no_persistent_mutable_selection() ->
             [*PLANNED_OWNED_SCHEMA_IDS[:-1], PLANNED_OWNED_SCHEMA_IDS[0]],
             [],
         ),
+        ("consumed_schema_ids", [], []),
+        ("consumed_schema_ids", list(reversed(CONSUMED_SCHEMA_IDS)), []),
         ("validation_profile", {"id": "another-profile"}, []),
         ("tooling_python.actual_version", "3.12.0", []),
         ("tooling_python.design_baseline", "3.12", []),

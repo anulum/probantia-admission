@@ -103,6 +103,12 @@
       "maxItems": 0,
       "type": "array"
     },
+    "consumed_schema_ids": {
+      "const": [
+        "evidence_manifest_toolkit.manifest.v1",
+        "probantia_experiments.planted_challenge_set.v1"
+      ]
+    },
     "domain_runtime_dependencies": {
       "maxItems": 0,
       "type": "array"
@@ -176,6 +182,7 @@
   "required": [
     "capabilities",
     "claims",
+    "consumed_schema_ids",
     "domain_runtime_dependencies",
     "evidence_maturity",
     "lifecycle",

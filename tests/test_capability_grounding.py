@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import ast
 import copy
 import io
 import json
@@ -27,7 +28,7 @@ from capability_grounding import (
     inspect_capability_grounding,
     module_interface,
 )
-from check_repository_metadata import CAPABILITIES
+from check_repository_metadata import CAPABILITIES, CONSUMED_SCHEMA_IDS
 from probantia_admission.command import main
 from repository_policy import InventoryIssue
 
@@ -265,3 +266,19 @@ def test_the_command_reference_names_every_group() -> None:
     ((count, names),) = re.findall(r"Its (\w+) subcommand groups are (.*):", page)
     assert re.findall(r"`(\w+)`", names) == groups
     assert count == NUMBERS[len(groups)]
+
+
+def test_every_schema_of_others_that_the_package_reads_is_declared() -> None:
+    """Find the identifiers of foreign schemas in the source, and no other ones in the descriptor."""
+    form = re.compile(r"[a-z][a-z0-9_-]*(\.[a-z][a-z0-9_-]*)+\.v[0-9]+")
+    package = ROOT / "src/probantia_admission"
+    named = {
+        node.value
+        for source in package.rglob("*.py")
+        for node in ast.walk(ast.parse(source.read_text(encoding="utf-8")))
+        if isinstance(node, ast.Constant)
+        and isinstance(node.value, str)
+        and form.fullmatch(node.value)
+    }
+    foreign = {name for name in named if not name.startswith(f"{package.name}.")}
+    assert sorted(foreign) == list(CONSUMED_SCHEMA_IDS)

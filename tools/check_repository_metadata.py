@@ -53,6 +53,11 @@ PLANNED_OWNED_SCHEMA_IDS = (
     "probantia_admission.adapter_protocol.v1",
     "probantia_admission.golden_vector_package.v1",
 )
+#: The schemas of other projects whose documents the package reads, in ascending order.
+CONSUMED_SCHEMA_IDS = (
+    "evidence_manifest_toolkit.manifest.v1",
+    "probantia_experiments.planted_challenge_set.v1",
+)
 #: The closed maturity order of design D3; nothing above ``computational_prototype`` exists yet.
 MATURITY_ORDER = ("architecture_only", "computational_prototype")
 #: The packages of this programme that the package needs at run time, by their names.
@@ -372,6 +377,7 @@ def repository_schema() -> dict[str, object]:
             {"const": list(RUNTIME_DEPENDENCIES)} if RUNTIME_DEPENDENCIES else empty
         ),
         "planned_owned_schema_ids": {"const": list(PLANNED_OWNED_SCHEMA_IDS)},
+        "consumed_schema_ids": {"const": list(CONSUMED_SCHEMA_IDS)},
         "tooling_python": {
             "type": "object",
             "additionalProperties": False,
@@ -405,6 +411,7 @@ def _selected_metadata() -> dict[str, object]:
         "qualified_owned_schema_ids": list(QUALIFIED_OWNED_SCHEMA_IDS),
         "domain_runtime_dependencies": list(RUNTIME_DEPENDENCIES),
         "planned_owned_schema_ids": list(PLANNED_OWNED_SCHEMA_IDS),
+        "consumed_schema_ids": list(CONSUMED_SCHEMA_IDS),
         "tooling_python": {
             "actual_version": "3.13.18",
             "design_baseline": "3.13",
