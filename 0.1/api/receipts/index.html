@@ -1309,8 +1309,8 @@ PROBANTIA-ADMISSION — receipts reference
 
 <h1 id="receipts">Receipts</h1>
 <p>A receipt keeps one decision on one submission. It is a <a href="../record/">record</a> of the kind <code>admission_receipt</code>, so the SHA-256 of its bytes is its identity.</p>
-<pre><code class="language-text">probantia-admission receipt write SUBMISSION AT TRUST_POLICY STORE ROLE COMMIT
-probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY
+<pre><code class="language-text">probantia-admission receipt write SUBMISSION AT TRUST_POLICY STORE ROLE COMMIT [SET ...]
+probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY [SET ...]
 </code></pre>
 <table>
 <thead>
@@ -1344,6 +1344,10 @@ probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY
 <td><code>RECEIPT</code></td>
 <td>A receipt in its store, under the name that it was given.</td>
 </tr>
+<tr>
+<td><code>SET</code></td>
+<td>The sealed set of a <a href="../gates/#files-of-a-planted-challenge">planted challenge</a>, whose files are no evidence.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="one-decision-one-receipt">One decision, one receipt</h2>
@@ -1354,6 +1358,7 @@ probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY
 <li>the digest computed from each file, beside the one that is cited;</li>
 <li>each grant and disposition that was read, with whether it was in effect;</li>
 <li>the refusal that a repair answers;</li>
+<li>the sealed sets of planted challenges that the submission was held against, by digest;</li>
 <li>the edition of the rules, <code>evidence-admission-contract.v1.0</code>.</li>
 </ul>
 <p>The time, the role and the commit are no part of it. The same submission in the same circumstances therefore has one receipt, however often and by however many programs it is delivered. A later delivery decides again as of the time in the receipt, compares, and returns the first one with the status <code>found</code>. When something in the context has changed, such as a withdrawal that has come into effect, the decision is another one and gets a receipt of its own. The first stays.</p>
@@ -1390,7 +1395,7 @@ probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY
 </table>
 <p>The last four follow from the receipt and its submission. A delivery that was interrupted before all of them were written is completed by the next one. A file that is there and says something else is reported, and nothing is ever replaced.</p>
 <h2 id="what-a-receipt-says">What a receipt says</h2>
-<p>A stored receipt is <code>admitted</code> with its <a href="../ceiling/">ceiling</a>, or <code>refused</code> with the ground of the first gate that refuses and the digests of what that ground is about. <code>verified_digests</code> lists what was computed here from a file and is the cited digest: artefacts in every <a href="../gates/#the-roles-of-the-artefacts">role</a>, the judged record, grants, dispositions, and the records of a repair. <code>attested_digests</code> lists what somebody vouches for, with the role and whether the statement is signed; no signature is checked. <code>outward_verifiable</code> is true when the study has an independent anchor outside. It does not say that the order of events was resolved; an unresolved order lowers the ceiling.</p>
+<p>A stored receipt is <code>admitted</code> with its <a href="../ceiling/">ceiling</a>, or <code>refused</code> with the ground of the first gate that refuses and the digests of what that ground is about. <code>verified_digests</code> lists what was computed here from a file and is the cited digest: artefacts in every <a href="../gates/#the-roles-of-the-artefacts">role</a>, the judged record, grants, dispositions, the records of a repair, and the sealed sets of planted challenges by their canonical form. <code>receipt verify</code> needs the same sets; without them the files give another decision. <code>attested_digests</code> lists what somebody vouches for, with the role and whether the statement is signed; no signature is checked. <code>outward_verifiable</code> is true when the study has an independent anchor outside. It does not say that the order of events was resolved; an unresolved order lowers the ceiling.</p>
 <p>So every digest that the submission cites stands in one of the two lists, with one exception: an artefact whose bytes have another digest stands in neither. The receipt names it when the sixth gate is the first that refuses. A scorer that only the judged evaluation names, and that the submission does not list, stands in neither list too. The receipt does not say which signed statements nobody checked; <code>submission decide</code> names them for the same files.</p>
 <p>Give the refusal and its edge to the next submission as <a href="../gates/#deciding-on-files"><code>repairs</code></a>, and the new receipt is joined to the earlier one.</p>
 <h2 id="reports-and-exit-codes">Reports and exit codes</h2>
@@ -1441,8 +1446,9 @@ probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY
 <code>admission_receipt</code> (:mod:<code>probantia_admission.record</code>), under the digest of its decision
 context. The context is everything on which the decision rests: the submission, the trust policy,
 the judged record, the digests that were computed from the files, the grants and dispositions with
-whether they were in effect, the repaired refusal and the edition of the rules. The time is no part
-of it. A withdrawal that takes effect gives another context; an hour that passes does not.</p>
+whether they were in effect, the repaired refusal, the sealed sets of planted challenges that it
+was held against, and the edition of the rules. The time is no part of it. A withdrawal that takes
+effect gives another context; an hour that passes does not.</p>
 <p>The same submission in the same context, delivered again or by several programs at once, therefore
 finds the receipt that is there. It is read back, the decision is made again as of the time that
 the receipt states, and the original is returned when both agree. Nothing is ever replaced.</p>
@@ -1450,8 +1456,8 @@ the receipt states, and the original is returned when both agree. Nothing is eve
 reads, the edge to the judged record, for a repair the edge to the earlier refusal, and a page for
 people. A delivery that was interrupted before all of them were written is completed by the next.</p>
 <p>.. code-block:: text</p>
-<pre><code>probantia-admission receipt write SUBMISSION AT TRUST_POLICY STORE ROLE COMMIT
-probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY
+<pre><code>probantia-admission receipt write SUBMISSION AT TRUST_POLICY STORE ROLE COMMIT [SET ...]
+probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY [SET ...]
 </code></pre>
 
 
@@ -1607,7 +1613,7 @@ probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY
 
 
 <h2 id="probantia_admission.receipts.admit" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">admit</span><span class="p">(</span><span class="n">submission</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">at_utc</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">trust_policy</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">store</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">admitter</span><span class="p">:</span> <span class="n">ArtifactIdentity</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StoredReceipt</span></code>
+            <code class="highlight language-python"><span class="n">admit</span><span class="p">(</span><span class="n">submission</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">at_utc</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">trust_policy</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">store</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">admitter</span><span class="p">:</span> <span class="n">ArtifactIdentity</span><span class="p">,</span> <span class="n">planted</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="p">())</span> <span class="o">-&gt;</span> <span class="n">StoredReceipt</span></code>
 
 </h2>
 
@@ -1713,6 +1719,23 @@ probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY
                 <em>required</em>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>planted</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="pathlib.Path">Path</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The sealed sets of the planted challenges that the party that decides knows of. Their
+digests stand among the verified ones of the receipt.</p>
+              </div>
+            </td>
+            <td>
+                  <code>()</code>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -1793,8 +1816,9 @@ Whatever is raised, no stored file was changed.</p>
             <td>
               <div class="doc-md-description">
                 <p><code>write SUBMISSION AT TRUST_POLICY STORE ROLE COMMIT</code> or
-<code>verify RECEIPT SUBMISSION TRUST_POLICY</code>; the process arguments when omitted.
-<code>--help</code>, alone or after one of the two, prints usage.</p>
+<code>verify RECEIPT SUBMISSION TRUST_POLICY</code>, and after either the sealed sets of planted
+challenges; the process arguments when omitted. <code>--help</code>, alone or after one of the two,
+prints usage.</p>
               </div>
             </td>
             <td>
@@ -1864,7 +1888,7 @@ the receipt is stored then. Help exits zero.</p>
 
 
 <h2 id="probantia_admission.receipts.verify_receipt" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">verify_receipt</span><span class="p">(</span><span class="n">receipt</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">submission</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">trust_policy</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StoredReceipt</span></code>
+            <code class="highlight language-python"><span class="n">verify_receipt</span><span class="p">(</span><span class="n">receipt</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">submission</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">trust_policy</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">planted</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="p">())</span> <span class="o">-&gt;</span> <span class="n">StoredReceipt</span></code>
 
 </h2>
 
@@ -1931,6 +1955,22 @@ the receipt is stored then. Help exits zero.</p>
             </td>
             <td>
                 <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>planted</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="pathlib.Path">Path</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The sealed sets that the submission was held against.</p>
+              </div>
+            </td>
+            <td>
+                  <code>()</code>
             </td>
           </tr>
       </tbody>

@@ -448,10 +448,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#five-readings-of-the-contract" class="md-nav__link">
+  <a href="#files-of-a-planted-challenge" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Five readings of the contract
+        Files of a planted challenge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#six-readings-of-the-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Six readings of the contract
       
     </span>
   </a>
@@ -725,6 +736,17 @@
     <span class="md-ellipsis">
       
         decide
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_admission.gates.planted_artifacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        planted_artifacts
       
     </span>
   </a>
@@ -1670,10 +1692,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#five-readings-of-the-contract" class="md-nav__link">
+  <a href="#files-of-a-planted-challenge" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Five readings of the contract
+        Files of a planted challenge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#six-readings-of-the-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Six readings of the contract
       
     </span>
   </a>
@@ -1954,6 +1987,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#probantia_admission.gates.planted_artifacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        planted_artifacts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#probantia_admission.gates.refusals" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2218,7 +2262,7 @@ PROBANTIA-ADMISSION — gates reference
 </tr>
 <tr>
 <td><code>attempt_identity_mismatch</code></td>
-<td>An artefact of another attempt, a judged record of another attempt, and an artefact or a judged record that has been superseded.</td>
+<td>An artefact of another attempt, a judged record of another attempt, an artefact or a judged record that has been superseded, and a file of a <a href="#files-of-a-planted-challenge">planted challenge</a>.</td>
 <td>The artefact or the record.</td>
 </tr>
 <tr>
@@ -2306,20 +2350,29 @@ PROBANTIA-ADMISSION — gates reference
 <li>a withdrawal and a restoration of one artefact by one role that took effect in the same second have no order. When the state depends on it, nothing is decided and the command exits with 2;</li>
 <li>a disposition about something that the submission does not list is refused in the same way.</li>
 </ul>
-<h2 id="five-readings-of-the-contract">Five readings of the contract</h2>
-<p>The ten gates and their order come from the evidence-admission contract of the programme, which is not published. It leaves five cases open, and this package decides them so:</p>
+<h2 id="files-of-a-planted-challenge">Files of a planted challenge</h2>
+<p>A planted challenge hands files to a check to find out what it notices, and in some of them somebody has planted a defect. <code>probantia-experiments challenge seal</code> makes them. None of these files is a result, whether it has a defect or not, and one that strays into a study must not become evidence.</p>
+<p>The party that decides gives the sealed sets of the challenges that it knows of. A set names every file by its digest and does not say which ones have a defect. An artefact whose cited digest, or whose bytes, are those of such a file is refused by the seventh gate, in whatever role it stands: it belongs to the challenge, and to no attempt. The report lists each set in <code>planted_sets</code>, with its digest and the number of its files, and every such artefact in <code>planted_sha256s</code>. Both lists are empty when no set was given, so a decision that was held against none says so.</p>
+<ul>
+<li>Only the members <code>schema_id</code> and <code>cases</code> of the form <code>probantia_experiments.planted_challenge_set.v1</code> are read. A set that names no file, or names it otherwise than by a SHA-256, is refused, and nothing is decided.</li>
+<li>The submission itself has no member for this. Whoever submits a planted file may not know that it is one.</li>
+<li>A planted file inside another file, or one that was changed by a byte, has another digest and is not found.</li>
+</ul>
+<h2 id="six-readings-of-the-contract">Six readings of the contract</h2>
+<p>The ten gates and their order come from the evidence-admission contract of the programme, which is not published. It leaves six cases open, and this package decides them so:</p>
 <ul>
 <li>a target that was observed and that the frozen protocol excludes from the scoring has a count of its own;</li>
 <li>without an envelope, an artefact for which only the author vouches is refused by the fourth gate;</li>
 <li>a superseded artefact is refused by the seventh gate. The eighth would be untrue, because a grant for exactly this artefact may exist;</li>
 <li>the authority behind a disposition is the role in its record, not a name that the submission states;</li>
+<li>a file of a planted challenge is refused by the seventh gate. The contract does not know such files; its seventh gate is the one that asks whether an artefact belongs to the attempt;</li>
 <li>an original with another scorer than the frozen one is refused by the tenth gate, like a replay. A reanalysis with another scorer is admitted, and its ceiling is <code>internal_development</code> at most.</li>
 </ul>
 <h2 id="deciding-on-files">Deciding on files</h2>
 <p>The <a href="../../tutorials/decide-on-a-submission/">submission tutorial</a> shows a decision from the first file to the ceiling.</p>
-<pre><code class="language-text">probantia-admission submission decide SUBMISSION AT
+<pre><code class="language-text">probantia-admission submission decide SUBMISSION AT [SET ...]
 </code></pre>
-<p><code>SUBMISSION</code> is a JSON document of the form <code>probantia_admission.submission.v1</code>. It lies in one folder with every file that it names. A name has at most 128 characters, all of them ASCII letters, digits, underscores, dots or hyphens, and begins with a letter, a digit or an underscore; a path or a space is refused. A name of nothing but capitals and underscores, such as <code>SUBMISSION</code>, is refused too, because a report calls the arguments of a command so. <code>AT</code> is the time of the decision, such as <code>2026-12-27T09:00:00Z</code>. The clock is never read, so the same files give the same report on every day.</p>
+<p><code>SUBMISSION</code> is a JSON document of the form <code>probantia_admission.submission.v1</code>. It lies in one folder with every file that it names. A name has at most 128 characters, all of them ASCII letters, digits, underscores, dots or hyphens, and begins with a letter, a digit or an underscore; a path or a space is refused. A name of nothing but capitals and underscores, such as <code>SUBMISSION</code>, is refused too, because a report calls the arguments of a command so. <code>AT</code> is the time of the decision, such as <code>2026-12-27T09:00:00Z</code>. The clock is never read, so the same files give the same report on every day. Each <code>SET</code> is the sealed set of a <a href="#files-of-a-planted-challenge">planted challenge</a>; a report calls the first of them <code>SET 1</code>.</p>
 <table>
 <thead>
 <tr>
@@ -3774,6 +3827,19 @@ the counts, a scorer or the replay.</p>
               </div>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.gates.Submission.planted_sha256s">planted_sha256s</span></code></td>
+            <td>
+                  <code><span title="frozenset">frozenset</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The files of planted challenges that the party that decides knows of. They were made to
+find out what a check notices, so they belong to no attempt, whatever the submission says.
+Empty when it knows of none; the submission itself never states them.</p>
+              </div>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -3942,6 +4008,24 @@ never what the study found.</p>
 <div class="doc doc-object doc-function">
 
 
+<h2 id="probantia_admission.gates.planted_artifacts" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">planted_artifacts</span><span class="p">(</span><span class="n">submission</span><span class="p">:</span> <span class="n">Submission</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Name the artefacts that are files of a planted challenge, by the cited or by the read bytes.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h2 id="probantia_admission.gates.refusals" class="doc doc-heading">
             <code class="highlight language-python"><span class="n">refusals</span><span class="p">(</span><span class="n">submission</span><span class="p">:</span> <span class="n">Submission</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Refusal</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code>
 
@@ -4069,10 +4153,13 @@ What the document leaves out stays unknown: a withdrawal that is not listed is n
 therefore names every grant and every disposition that was read.</p>
 <p>The command decides on a document and writes nothing but its report:</p>
 <p>.. code-block:: text</p>
-<pre><code>probantia-admission submission decide SUBMISSION AT
+<pre><code>probantia-admission submission decide SUBMISSION AT [SET ...]
 </code></pre>
 <p><code>AT</code> is the time of the decision, such as <code>2026-12-27T09:00:00Z</code>. It is an argument and never
-read from the clock, so the same files give the same report on every day.</p>
+read from the clock, so the same files give the same report on every day. Each <code>SET</code> is the sealed
+set of a planted challenge. Its files were made to find out what a check notices; none of them is a
+result, and a submission that rests on one is refused. The sets come from the party that decides,
+because a submission would not say that it holds such a file.</p>
 
 
 
@@ -4299,6 +4386,18 @@ ascending order of the digest.</p>
             <td>
               <div class="doc-md-description">
                 <p>The facts on which the gates decide.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_admission.submission.LoadedSubmission.planted_sets">planted_sets</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="probantia_admission._planted_set.PlantedSet">PlantedSet</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The sealed sets that the submission was held against, in ascending order of the digest,
+each with its <code>sha256</code> and the digests of its files, <code>cases</code>.</p>
               </div>
             </td>
           </tr>
@@ -4576,7 +4675,7 @@ order.</p>
 
 
 <h2 id="probantia_admission.submission.load_submission" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">load_submission</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">at_utc</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LoadedSubmission</span></code>
+            <code class="highlight language-python"><span class="n">load_submission</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">at_utc</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">planted</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="p">())</span> <span class="o">-&gt;</span> <span class="n">LoadedSubmission</span></code>
 
 </h2>
 
@@ -4630,6 +4729,22 @@ raises <code>RecordError</code> with <code>invalid_value</code>.</p>
                 <em>required</em>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>planted</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="pathlib.Path">Path</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The sealed sets of the planted challenges that the party that decides knows of.</p>
+              </div>
+            </td>
+            <td>
+                  <code>()</code>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -4665,8 +4780,8 @@ raises <code>RecordError</code> with <code>invalid_value</code>.</p>
 <details class="note" open>
   <summary>Notes</summary>
   <p>A document or a file it names that breaks a rule raises <code>RecordError</code>. The detail begins with
-the name of the file, and with <code>SUBMISSION</code> for the document itself. A file that cannot be
-opened or read raises <code>OSError</code>.</p>
+the name of the file, with <code>SUBMISSION</code> for the document itself, and with <code>SET 1</code> for the
+first of the sets. A file that cannot be opened or read raises <code>OSError</code>.</p>
 </details>
 
     </div>
@@ -4707,8 +4822,8 @@ opened or read raises <code>OSError</code>.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p><code>decide SUBMISSION AT</code>; the process arguments when omitted. <code>--help</code>, alone or after
-<code>decide</code>, prints usage.</p>
+                <p><code>decide SUBMISSION AT</code>, and after them the sealed sets of planted challenges; the process
+arguments when omitted. <code>--help</code>, alone or after <code>decide</code>, prints usage.</p>
               </div>
             </td>
             <td>
@@ -4777,7 +4892,7 @@ zero.</p>
 
 
 <h2 id="probantia_admission.submission.read_submission" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">read_submission</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">at_utc</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LoadedSubmission</span></code>
+            <code class="highlight language-python"><span class="n">read_submission</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">at_utc</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">planted</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="p">())</span> <span class="o">-&gt;</span> <span class="n">LoadedSubmission</span></code>
 
 </h2>
 
