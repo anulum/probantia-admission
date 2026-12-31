@@ -120,7 +120,7 @@ A submission is a JSON document in one folder with the files that it names: the 
 probantia-admission submission decide submission.json 2026-12-27T09:00:00Z
 ```
 
-The report states the ground of every gate that refuses with the artefacts it is about, or the ceiling of the admitted submission. The digests that were computed and agree stand apart from those that somebody only attests. The command exits with 0 when the submission is admitted and with 5 when a gate refuses.
+The report states the ground of every gate that refuses with the artefacts it is about, or the ceiling of the admitted submission. The digests that were computed and agree stand apart from those that somebody only attests. After the time the command takes the sealed sets of planted challenges, whose files were made to test a check; an artefact that is one of them is refused. The command exits with 0 when the submission is admitted and with 5 when a gate refuses.
 
 `probantia-admission outcome check` looks at what a loop reports back to a domain: the domain's verdict must be unchanged, only the owner of a model accepts or rejects an update of it, and a refusal states one of the ten grounds. See the [submission tutorial](docs/tutorials/decide-on-a-submission.md), the [gates reference](docs/api/gates.md) and [Validation](VALIDATION.md#admission-gates).
 

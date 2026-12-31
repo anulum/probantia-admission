@@ -368,6 +368,38 @@
         "submission",
         "decide",
         "submission.json",
+        "2026-12-27T09:00:00Z",
+        "set.json"
+      ],
+      "exit": 5,
+      "files": {
+        "approval.txt": "Approved for the forecast review.\n",
+        "counts.csv": "enrolled,observed,paired\n13,12,9\n",
+        "envelope.txt": "A signed envelope.\n",
+        "grant-scores.json": "{\"artifact_identity\":{\"author_role_id\":\"role-au1\",\"producer_commit_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.2.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"rights_grant\",\"payload\":{\"approving_reference\":\"ef747594b8f32a388932557cde968f033c4d72010f357a5a9266339d32459aba\",\"artifact_sha256\":\"663d0b34cd57d8c692f790523a381a8ad4c99c6db07f5a05261c425d1b50f8b0\",\"audience\":\"internal\",\"derivative_scope\":\"summary\",\"permitted_use\":\"evaluation\",\"purpose\":\"forecast review\"}}",
+        "grant-trace.json": "{\"artifact_identity\":{\"author_role_id\":\"role-au1\",\"producer_commit_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.2.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"rights_grant\",\"payload\":{\"approving_reference\":\"ef747594b8f32a388932557cde968f033c4d72010f357a5a9266339d32459aba\",\"artifact_sha256\":\"eafe895eb8119e6e5d06463590b2ef81b3651c157d5c8e18f1889186c7fd0ac0\",\"audience\":\"internal\",\"derivative_scope\":\"summary\",\"permitted_use\":\"evaluation\",\"purpose\":\"forecast review\"}}",
+        "judged.json": "{\"artifact_identity\":{\"author_role_id\":\"role-au1\",\"producer_commit_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.2.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"attempt_ref\",\"payload\":{\"ancestry\":[{\"parent_owner\":\"alpha-domain\",\"parent_sha256\":\"212147b97a29186d5a7987603cbeb55e83c8b895828fa512aae786c9a41c9d33\",\"role\":\"calibration\"},{\"parent_owner\":\"beta-domain\",\"parent_sha256\":\"0604209f3e77679a0cf41bf35ce6371ef4d1e56f487d30e974a694de0803e9bb\",\"role\":\"test\"}],\"attempt_id\":\"run-7\",\"independence_key\":\"6e6bcedb747bff33352970321e2c3258c0a4bb5eeb504c4948ea2f9f20a7cc06\",\"independence_state\":null,\"record\":{\"canonical_sha256\":\"921796331afca745313c02e336c64dea6d7fdf6cbc51c9754fa0c8560c7defae\",\"full_byte_sha256\":\"eafe895eb8119e6e5d06463590b2ef81b3651c157d5c8e18f1889186c7fd0ac0\",\"owner\":\"alpha-domain\",\"schema_id\":\"alpha.outcome-record.v2\"},\"terminal_state\":\"completed\"}}",
+        "scores.csv": "target,score\n1,0.5\n",
+        "submission.json": "{\"artifacts\":[{\"attempt_id\":\"run-7\",\"attestation\":null,\"carries_target_data\":false,\"file\":\"scores.csv\",\"name\":\"scores\",\"role\":\"evidence\",\"sha256\":\"663d0b34cd57d8c692f790523a381a8ad4c99c6db07f5a05261c425d1b50f8b0\",\"signed_statement\":\"none\"},{\"attempt_id\":\"run-7\",\"attestation\":{\"attested_by\":\"other_person\",\"attesting_role_id\":\"role-beta\",\"signed\":true},\"carries_target_data\":false,\"file\":null,\"name\":\"trace\",\"role\":\"evidence\",\"sha256\":\"eafe895eb8119e6e5d06463590b2ef81b3651c157d5c8e18f1889186c7fd0ac0\",\"signed_statement\":\"verified\"},{\"attempt_id\":null,\"attestation\":null,\"carries_target_data\":false,\"file\":\"approval.txt\",\"name\":\"approval\",\"role\":\"approval\",\"sha256\":\"ef747594b8f32a388932557cde968f033c4d72010f357a5a9266339d32459aba\",\"signed_statement\":\"none\"},{\"attempt_id\":null,\"attestation\":null,\"carries_target_data\":false,\"file\":\"envelope.txt\",\"name\":\"envelope\",\"role\":\"envelope\",\"sha256\":\"7d0f36bfa3bceec1c957471a2e0eef97e2b1361211abd22c9a2bd041221dbe80\",\"signed_statement\":\"none\"},{\"attempt_id\":\"run-7\",\"attestation\":null,\"carries_target_data\":false,\"file\":\"counts.csv\",\"name\":\"counts\",\"role\":\"counts\",\"sha256\":\"c8a3fe8e7a619c17211bfeb2fece49cdee1dc2cbc9a81c5b5afeedb71272c667\",\"signed_statement\":\"none\"},{\"attempt_id\":null,\"attestation\":{\"attested_by\":\"other_person\",\"attesting_role_id\":\"role-gamma\",\"signed\":true},\"carries_target_data\":false,\"file\":null,\"name\":\"scorer\",\"role\":\"scorer\",\"sha256\":\"c528cab03ad47ed5fceb01fd4f4557f12d8f2bcb2aa9f6e78087380aab8fde5f\",\"signed_statement\":\"none\"}],\"attempt_id\":\"run-7\",\"cohort\":{\"candidate_abstained\":2,\"enrolled\":13,\"excluded_by_protocol\":1,\"missing_acquisition\":1,\"observed\":12,\"paired\":9,\"record_sha256\":\"c8a3fe8e7a619c17211bfeb2fece49cdee1dc2cbc9a81c5b5afeedb71272c667\",\"scored_zero\":3,\"without_reason\":0},\"dispositions\":[],\"envelope\":{\"older_anchor\":null,\"sha256\":\"7d0f36bfa3bceec1c957471a2e0eef97e2b1361211abd22c9a2bd041221dbe80\",\"state\":\"verified\"},\"frozen_scorer_sha256\":\"c528cab03ad47ed5fceb01fd4f4557f12d8f2bcb2aa9f6e78087380aab8fde5f\",\"grants\":[\"grant-scores.json\",\"grant-trace.json\"],\"procedure\":{\"anchor_tier\":\"external_independent\",\"chronology_order\":\"resolved\",\"custodian\":\"distinct_vendor\",\"evaluator\":\"distinct_vendor\",\"openings\":{\"missing\":0,\"opened_before_registration\":0,\"sealed_until_after_registration\":9},\"reference\":\"physical\"},\"repairs\":null,\"replay\":null,\"requested_use\":{\"audience\":\"internal\",\"derivative_scope\":\"summary\",\"permitted_use\":\"evaluation\",\"purpose\":\"forecast review\"},\"schema_id\":\"probantia_admission.submission.v1\",\"scorer_sha256\":\"c528cab03ad47ed5fceb01fd4f4557f12d8f2bcb2aa9f6e78087380aab8fde5f\",\"subject\":\"judged.json\",\"submitted_as\":\"original\"}",
+        "set.json": "{\"cases\":[\"02fd2c228c490f95e047663b4fcb42e2eb81c1217972585e39c3271fcd41d955\",\"3061e221dd8e3faa9ca6761f627c60df1aa015c27329f30adf75a5933adf8a46\",\"5162040e64c962dbf5db8408a55b13a784e4967e7634b5b8737028d3d04f50d3\",\"632dd98b5c16df31e31cfc238be1fafd1dcf5b10de8d25d0123130c679dfba24\",\"663d0b34cd57d8c692f790523a381a8ad4c99c6db07f5a05261c425d1b50f8b0\",\"8abf612aff6420b4eb58d61e328a690e56d16b25f14be48d8752f0777e6e7256\",\"9793bf7c802c6b6020386e98456aadfcc12987a674ab3e32ea21609cc3ab5a98\",\"ac5d374b047f949b6b7c6fa5ca6b7019406bac7aa3d565f74df1ec5712f8bf83\",\"b0d8f6e91692cc5a0bc2944a476eb1725a062f29cf666e05ea8fd13f83f4d479\",\"cdd5cbc985326be87e84554797dfcdc0064bb7870a538487c620355982b186b2\"],\"commitment_sha256\":\"aa9c7ab86a52a25b6804902de385cc91ebd2584546aa33609c9c281889fe9b65\",\"name\":\"made-up-scores\",\"planter\":\"ada\",\"realiser\":\"ada\",\"rule\":{\"alpha\":\"0.05\",\"maximum_false_alarms\":\"0.5\",\"minimum_noticed\":{\"lost_score\":\"0.5\"}},\"schema_id\":\"probantia_experiments.planted_challenge_set.v1\",\"subject\":{\"name\":\"made-up-check\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}"
+      },
+      "name": "decide-planted",
+      "report": {
+        "admission_status": "refused",
+        "at_utc": "2026-12-27T09:00:00Z",
+        "eligibility": null,
+        "planted_sha256s": [
+          "663d0b34cd57d8c692f790523a381a8ad4c99c6db07f5a05261c425d1b50f8b0"
+        ],
+        "status": "decided"
+      }
+    },
+    {
+      "argv": [
+        "probantia-admission",
+        "submission",
+        "decide",
+        "submission.json",
         "2026-12-27T09:00:00Z"
       ],
       "exit": 5,

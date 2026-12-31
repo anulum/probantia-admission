@@ -469,6 +469,10 @@ class Submission:
         a changed scorer and scores that only the author attests must agree with the other fields.
         Scores count as attested by the author alone when nobody else vouches for some evidence,
         the counts, a scorer or the replay.
+    planted_sha256s : frozenset[str]
+        The files of planted challenges that the party that decides knows of. They were made to
+        find out what a check notices, so they belong to no attempt, whatever the submission says.
+        Empty when it knows of none; the submission itself never states them.
 
     Raises
     ------
@@ -491,6 +495,7 @@ class Submission:
     frozen_scorer_sha256: str
     replay: Replay | None
     procedure: Procedure
+    planted_sha256s: frozenset[str] = frozenset()
 
     def __post_init__(self) -> None:
         """Refuse a submission that names nothing, names a thing twice or contradicts itself."""
@@ -502,6 +507,8 @@ class Submission:
         _known(self.submitted_as, SUBMISSION_FORMS, "submission.submitted_as")
         _digest(self.scorer_sha256, "submission.scorer_sha256")
         _digest(self.frozen_scorer_sha256, "submission.frozen_scorer_sha256")
+        for sha256 in self.planted_sha256s:
+            _digest(sha256, "submission.planted_sha256s")
         _agrees(self.replay is not None or self.submitted_as != "replay", "submission.replay")
         self._agree_with_the_procedure()
         self._list_every_cited_record()
@@ -622,14 +629,24 @@ def _other_bytes(submission: Submission) -> tuple[str, ...]:
     return _cited(submission, lambda one: one.computed_sha256 not in (None, one.cited_sha256))
 
 
+def planted_artifacts(submission: Submission) -> tuple[str, ...]:
+    """Name the artefacts that are files of a planted challenge, by the cited or by the read bytes."""
+    planted = submission.planted_sha256s
+    return _cited(submission, lambda one: bool({one.cited_sha256, one.computed_sha256} & planted))
+
+
 def _other_attempt(submission: Submission) -> tuple[str, ...]:
-    """Name the artefacts and the judged record that are of another attempt or were replaced."""
+    """Name what is of another attempt or was replaced, and every file of a planted challenge."""
     own = (None, submission.attempt_id)
 
     def other(one: CitedArtifact | JudgedRecord) -> bool:
         return one.attempt_id not in own or one.disposition == "superseded"
 
-    return (*_cited(submission, other), *_judged(submission, other))
+    return (
+        *_cited(submission, other),
+        *_judged(submission, other),
+        *planted_artifacts(submission),
+    )
 
 
 def _uncovered_use(submission: Submission) -> tuple[str, ...]:

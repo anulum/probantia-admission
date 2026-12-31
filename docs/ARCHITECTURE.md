@@ -40,6 +40,8 @@ Foundation qualification is in progress.
 
 **Facts are read where they can be.** The document names files, and the program computes their digests and reads grants and dispositions from records. A digest is cited and computed again. Every cited digest is that of a listed artefact, also for the envelope, the counts, the scorers and a replay, so nothing is cited that has neither a file nor somebody who vouches for it. Whether an envelope was issued, whether only the author vouches for what scores rest on and whether a reanalysis changed the scorer follow from other members, so the document has no member for them.
 
+**What a check was tested with is no evidence.** The program that decides can be given the sealed sets of planted challenges. It reads the digests of their files and nothing else of them, needs no package that makes such challenges, and refuses every artefact that is one of the files.
+
 **The order is fixed.** Each of the ten gates looks at one kind of fault. The first one that refuses gives the ground of the decision.
 
 **The same files give the same report.** The time of the decision is an argument. The report names every grant and disposition that was read, so that a reader who knows the archive finds what was left out.
@@ -56,7 +58,7 @@ Foundation qualification is in progress.
 
 ## Receipts
 
-**One decision, one receipt.** A receipt lies in its store under the digest of the decision context: the submission, the trust policy, the judged record, the digests computed from the files, the grants and dispositions with whether they were in effect, a repaired refusal and the edition of the rules. The time is stated in the receipt and is no part of the context.
+**One decision, one receipt.** A receipt lies in its store under the digest of the decision context: the submission, the trust policy, the judged record, the digests computed from the files, the grants and dispositions with whether they were in effect, a repaired refusal, the sealed sets of planted challenges and the edition of the rules. The time is stated in the receipt and is no part of the context.
 
 **A second delivery finds the first.** Creating a file under a name that exists fails, so of many programs one stores its receipt. The others read it, decide again as of its time and return it when both agree. No lock and no order of events is needed.
 

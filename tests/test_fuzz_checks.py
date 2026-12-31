@@ -30,12 +30,14 @@ from fuzz_checks import (
     require_exact_form,
     require_same_manifest,
     require_same_record,
+    require_same_set,
     require_same_submission,
     write_seeds,
 )
 from manifest_documents import SOUND_CLAIMS, claim, manifest
 from probantia_admission._canonical_form import canonical_form
 from probantia_admission._manifest_form import manifest_document
+from probantia_admission._planted_set import planted_set
 from probantia_admission._submission_form import submission_document
 from probantia_admission.payload import RecordError
 from probantia_admission.record import project_record
@@ -146,7 +148,7 @@ def seeds(tmp_path_factory: pytest.TempPathFactory) -> dict[str, bytes]:
 
 
 def test_the_engine_starts_from_sound_documents(seeds: dict[str, bytes]) -> None:
-    """Find records, submissions and a manifest that reach their comparison, and one that is refused."""
+    """Find a document of each known form that reaches its comparison, and one that is refused."""
     records = [
         _reached(check_document, one, require_same_record.__code__) for one in seeds.values()
     ]
@@ -157,9 +159,11 @@ def test_the_engine_starts_from_sound_documents(seeds: dict[str, bytes]) -> None
     manifests = [
         _reached(check_document, one, require_same_manifest.__code__) for one in seeds.values()
     ]
+    sets = [_reached(check_document, one, require_same_set.__code__) for one in seeds.values()]
     assert sum(submissions) >= 2
     assert sum(manifests) >= 1
-    known = [sum(forms) for forms in zip(records, submissions, manifests, strict=True)]
+    assert sum(sets) >= 1
+    known = [sum(forms) for forms in zip(records, submissions, manifests, sets, strict=True)]
     assert set(known) == {0, 1}
     assert all(name.endswith(".json") for name in seeds)
 
@@ -179,6 +183,7 @@ def test_a_document_of_no_known_form_ends_the_check(data: bytes) -> None:
     assert not _reached(check_document, data, require_same_record.__code__)
     assert not _reached(check_document, data, require_same_submission.__code__)
     assert not _reached(check_document, data, require_same_manifest.__code__)
+    assert not _reached(check_document, data, require_same_set.__code__)
 
 
 def test_every_kind_of_claim_reads_back_as_itself() -> None:
@@ -194,6 +199,16 @@ def test_another_manifest_is_a_finding() -> None:
     require_same_manifest(stated, manifest())
     with pytest.raises(AssertionError, match="another manifest"):
         require_same_manifest(stated, manifest(claim("executed")))
+
+
+def test_another_set_is_a_finding() -> None:
+    """Come to the comparison for a sealed set in any layout, and report the form of another one."""
+    sealed = json.loads((ROOT / "tests/planted_challenge_set.json").read_bytes())
+    data = json.dumps(sealed, indent=1).encode()
+    assert _reached(check_document, data, require_same_set.__code__)
+    require_same_set(planted_set(sealed), sealed)
+    with pytest.raises(AssertionError, match="another set"):
+        require_same_set(planted_set(sealed), {**sealed, "name": "another-one"})
 
 
 def test_a_document_with_a_fraction_has_one_exact_form() -> None:

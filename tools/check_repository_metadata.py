@@ -94,7 +94,11 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
         "capability_id": "admission-gates",
         "evidence": {
             "coverage_scope": "src/probantia_admission",
-            "test_modules": ["tests/test_conformance_cases.py", "tests/test_gates.py"],
+            "test_modules": [
+                "tests/test_conformance_cases.py",
+                "tests/test_gates.py",
+                "tests/test_planted_set.py",
+            ],
             "validation_anchor": "admission-gates",
         },
         "maturity": "computational_prototype",

@@ -11,8 +11,9 @@ A store is a folder. Each decision has one receipt in it, a record of the kind
 ``admission_receipt`` (:mod:`probantia_admission.record`), under the digest of its decision
 context. The context is everything on which the decision rests: the submission, the trust policy,
 the judged record, the digests that were computed from the files, the grants and dispositions with
-whether they were in effect, the repaired refusal and the edition of the rules. The time is no part
-of it. A withdrawal that takes effect gives another context; an hour that passes does not.
+whether they were in effect, the repaired refusal, the sealed sets of planted challenges that it
+was held against, and the edition of the rules. The time is no part of it. A withdrawal that takes
+effect gives another context; an hour that passes does not.
 
 The same submission in the same context, delivered again or by several programs at once, therefore
 finds the receipt that is there. It is read back, the decision is made again as of the time that
@@ -24,8 +25,8 @@ people. A delivery that was interrupted before all of them were written is compl
 
 .. code-block:: text
 
-    probantia-admission receipt write SUBMISSION AT TRUST_POLICY STORE ROLE COMMIT
-    probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY
+    probantia-admission receipt write SUBMISSION AT TRUST_POLICY STORE ROLE COMMIT [SET ...]
+    probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY [SET ...]
 """
 
 from __future__ import annotations
@@ -111,8 +112,11 @@ def _context(loaded: LoadedSubmission, trust_policy_sha256: str) -> str:
     computed = sorted(
         (one.cited_sha256, one.computed_sha256) for one in loaded.submission.artifacts
     )
+    planted: list[JsonValue] = [one.sha256 for one in loaded.planted_sets]
     return canonical_sha256(
         {
+            # A decision that was held against no set has the context that it had before there were any.
+            **({"planted_sets": planted} if planted else {}),
             "rules": RULES,
             "submission_sha256": loaded.submission_sha256,
             "trust_policy_sha256": trust_policy_sha256,
@@ -130,6 +134,7 @@ def _computed_digests(loaded: LoadedSubmission) -> tuple[str, ...]:
     cited = [one for one in loaded.submission.artifacts if one.computed_sha256 == one.cited_sha256]
     found = {one.cited_sha256 for one in cited}
     found |= {one.sha256 for one in (*loaded.grants, *loaded.dispositions)}
+    found |= {one.sha256 for one in loaded.planted_sets}
     found |= {loaded.subject_sha256}
     if loaded.repairs is not None:
         found |= {loaded.repairs.refusal_sha256, loaded.repairs.refused_sha256}
@@ -142,9 +147,11 @@ def _attested(loaded: LoadedSubmission, verified: tuple[str, ...]) -> tuple[Atte
     return tuple(sorted(others, key=lambda one: canonical_bytes(document(one))))
 
 
-def _decide(submission: Path, at_utc: str, trust_policy_sha256: str) -> _Decision:
+def _decide(
+    submission: Path, at_utc: str, trust_policy_sha256: str, planted: Sequence[Path]
+) -> _Decision:
     """Read the submission and decide on it; the first gate that refuses gives the ground."""
-    loaded = read_submission(submission, at_utc)
+    loaded = read_submission(submission, at_utc, planted)
     first = next(iter(refusals(loaded.submission)), None)
     eligibility = claim_ceiling(loaded.submission.procedure)
     verified = _computed_digests(loaded)
@@ -258,21 +265,26 @@ def _stored(record: Node, decision: _Decision, *, created: bool) -> StoredReceip
 
 
 def _admit(
-    submission: Path, at_utc: str, trust_policy: Path, store: Path, admitter: ArtifactIdentity
+    submission: Path,
+    at_utc: str,
+    trust_policy: Path,
+    store: Path,
+    admitter: ArtifactIdentity,
+    planted: Sequence[Path],
 ) -> StoredReceipt:
     """Decide, or find the decision; a :class:`FileFault` names the file that stops it."""
     with named_file("TRUST_POLICY"):
         policy = file_sha256(trust_policy)
     with named_file("STORE"):
         os.close(os.open(store, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC))
-    decision = _decide(submission, at_utc, policy)
+    decision = _decide(submission, at_utc, policy, planted)
     record = Node(admitter, decision.receipt)
     name = f"{decision.context_sha256}{_ENDING}"
     with named_file(name):
         created = _created(store / name, record_bytes(record))
     if not created:
         record, original = node_at(name, store / name, AdmissionReceipt)
-        decision = _decide(submission, original.decided_utc, policy)
+        decision = _decide(submission, original.decided_utc, policy, planted)
         with named_file(name):
             _hold(record, name, decision)
     for companion, data in _companions(record, decision).items():
@@ -283,7 +295,12 @@ def _admit(
 
 
 def admit(
-    submission: Path, at_utc: str, trust_policy: Path, store: Path, admitter: ArtifactIdentity
+    submission: Path,
+    at_utc: str,
+    trust_policy: Path,
+    store: Path,
+    admitter: ArtifactIdentity,
+    planted: Sequence[Path] = (),
 ) -> StoredReceipt:
     """Decide on a submission and store the receipt, or return the one that is there.
 
@@ -299,6 +316,9 @@ def admit(
         An existing folder on a file system that can hold a file without a name.
     admitter : ArtifactIdentity
         The program and the role that decide. A receipt that is there already keeps its own.
+    planted : Sequence[Path]
+        The sealed sets of the planted challenges that the party that decides knows of. Their
+        digests stand among the verified ones of the receipt.
 
     Returns
     -------
@@ -314,17 +334,19 @@ def admit(
     Whatever is raised, no stored file was changed.
     """
     try:
-        return _admit(submission, at_utc, trust_policy, store, checked_identity(admitter))
+        return _admit(submission, at_utc, trust_policy, store, checked_identity(admitter), planted)
     except FileFault as stopped:
         stopped.reraise()
 
 
-def _verify(receipt: Path, submission: Path, trust_policy: Path) -> StoredReceipt:
+def _verify(
+    receipt: Path, submission: Path, trust_policy: Path, planted: Sequence[Path]
+) -> StoredReceipt:
     """Hold a stored receipt and its companions against the files they were made from."""
     with named_file("TRUST_POLICY"):
         policy = file_sha256(trust_policy)
     record, stated = node_at("RECEIPT", receipt, AdmissionReceipt)
-    decision = _decide(submission, stated.decided_utc, policy)
+    decision = _decide(submission, stated.decided_utc, policy, planted)
     with named_file("RECEIPT"):
         _hold(record, receipt.name, decision)
     for companion, data in _companions(record, decision).items():
@@ -333,7 +355,9 @@ def _verify(receipt: Path, submission: Path, trust_policy: Path) -> StoredReceip
     return _stored(record, decision, created=False)
 
 
-def verify_receipt(receipt: Path, submission: Path, trust_policy: Path) -> StoredReceipt:
+def verify_receipt(
+    receipt: Path, submission: Path, trust_policy: Path, planted: Sequence[Path] = ()
+) -> StoredReceipt:
     """Decide again as of the time of a stored receipt and compare everything.
 
     Parameters
@@ -344,6 +368,8 @@ def verify_receipt(receipt: Path, submission: Path, trust_policy: Path) -> Store
         The submission document with its files beside it.
     trust_policy : Path
         The trust policy that applied.
+    planted : Sequence[Path]
+        The sealed sets that the submission was held against.
 
     Returns
     -------
@@ -356,27 +382,30 @@ def verify_receipt(receipt: Path, submission: Path, trust_policy: Path) -> Store
     Nothing is written.
     """
     try:
-        return _verify(receipt, submission, trust_policy)
+        return _verify(receipt, submission, trust_policy, planted)
     except FileFault as stopped:
         stopped.reraise()
 
 
 _USAGE = (
-    "usage: probantia-admission receipt write SUBMISSION AT TRUST_POLICY STORE ROLE COMMIT\n"
-    "       probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY\n"
+    "usage: probantia-admission receipt write SUBMISSION AT TRUST_POLICY STORE ROLE COMMIT [SET ...]\n"
+    "       probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY [SET ...]\n"
     "AT is the time of the decision, such as 2026-12-27T09:00:00Z. ROLE is the role that decides,\n"
-    "such as role-ad1, and COMMIT the commit of this program.\n"
+    "such as role-ad1, and COMMIT the commit of this program. SET is the sealed set of a planted\n"
+    "challenge, whose files are no evidence.\n"
     "Exit 0 admitted or verified, 5 refused by a gate and stored, 2 no valid submission or another\n"
     "receipt than the files give, 3 unavailable file, 4 invalid invocation.\n"
 )
+#: How many arguments each command needs; the sets come after them.
 _ARGUMENTS = {"write": 6, "verify": 3}
 
 
 def _write(arguments: Sequence[str]) -> tuple[dict[str, JsonValue], int]:
     """Run ``receipt write``; its time, role and commit have been checked."""
-    submission, at, policy, store, role, commit = arguments
+    submission, at, policy, store, role, commit, *sets = arguments
     admitter = ArtifactIdentity("probantia-admission", __version__, commit, role)
-    stored = _admit(Path(submission), at, Path(policy), Path(store), admitter)
+    planted = [*map(Path, sets)]
+    stored = _admit(Path(submission), at, Path(policy), Path(store), admitter, planted)
     said = _described(stored, "stored" if stored.created else "found")
     return said, 0 if stored.receipt.admission_status == "admitted" else 5
 
@@ -400,8 +429,9 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
     ----------
     argv : Sequence[str] | None
         ``write SUBMISSION AT TRUST_POLICY STORE ROLE COMMIT`` or
-        ``verify RECEIPT SUBMISSION TRUST_POLICY``; the process arguments when omitted.
-        ``--help``, alone or after one of the two, prints usage.
+        ``verify RECEIPT SUBMISSION TRUST_POLICY``, and after either the sealed sets of planted
+        challenges; the process arguments when omitted. ``--help``, alone or after one of the two,
+        prints usage.
     output : TextIO | None
         Report destination, defaulting to standard output.
 
@@ -427,7 +457,7 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
         len(arguments) == 2 and arguments[0] in _ARGUMENTS and arguments[1] in ("--help", "-h")
     ):
         return emit(stream, _USAGE, 0)
-    if not arguments or len(arguments) - 1 != _ARGUMENTS.get(arguments[0]):
+    if not arguments or len(arguments) - 1 < _ARGUMENTS.get(arguments[0], len(arguments)):
         return invalid_invocation(stream)
     command, *rest = arguments
     if command == "write":
@@ -440,7 +470,8 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
         if command == "write":
             content, code = _write(rest)
         else:
-            content, code = _described(_verify(*map(Path, rest)), "verified"), 0
+            receipt, submission, policy, *sets = map(Path, rest)
+            content, code = _described(_verify(receipt, submission, policy, sets), "verified"), 0
     except FileFault as error:
         return fault(stream, error.cause, file=error.file)
     return report(stream, content, code)

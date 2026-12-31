@@ -42,7 +42,8 @@
         "coverage_scope": "src/probantia_admission",
         "test_modules": [
           "tests/test_conformance_cases.py",
-          "tests/test_gates.py"
+          "tests/test_gates.py",
+          "tests/test_planted_set.py"
         ],
         "validation_anchor": "admission-gates"
       },
@@ -223,6 +224,6 @@
   "repository_name": "PROBANTIA-ADMISSION",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "aed7e778e859b08445b1fb666bc088ce48d9cd29bbf9d9d8b8c764306c8b3d74"
+    "sha256": "84cbee25e47991aa4d8bf941670547776bbf178660315f83a25edf61830549ca"
   }
 }

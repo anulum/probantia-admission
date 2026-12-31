@@ -74,6 +74,13 @@ The third implemented capability is the decision of the ten gates, `probantia_ad
 - every digest that a submission cites is listed in its role, a listed record that nothing cites is refused, and each role is held to its bytes, its owner and its attempt;
 - a submission that contradicts itself is refused before any gate looks at it.
 
+`tests/test_planted_set.py` holds submissions against the sealed sets of planted challenges:
+
+- an artefact that is a file of a sealed challenge is refused in each role, by the cited digest and by the bytes that were read, and the report names it and every set;
+- a set that names no files, or that is given twice, ends the command with nothing decided;
+- a decision without a set keeps the receipt that it had before there were sets, and a receipt that rests on sets is verified only with the same ones;
+- a set that Probantia Experiments sealed is read with the digest that it printed.
+
 **Limits.** The facts of a submission are taken as stated where nothing here can check them; the page of the gates in the documentation lists them. The contract names no ground for a superseded artefact; the seventh is our reading, and the package states it as one.
 
 ## Submission

@@ -193,7 +193,7 @@ PACKAGE_OPTIONS_locked := --constraints requirements-dev.txt
 PACKAGE_OPTIONS_lowest := --resolution lowest-direct --constraints requirements-dev.txt
 # typeguard 4.8.0 imports a name that CPython 3.16 reports as deprecated, which the tests treat as an error.
 PACKAGE_OPTIONS_newest := --resolution highest --refresh 'typeguard!=4.8.0; python_version >= "3.16"'
-PACKAGE_TESTS := adapter_documents.py line_counts.py manifest_documents.py number_samples.py outcome_documents.py record_cases.py record_documents.py submission_documents.py test_adapter.py test_canonical_form.py test_canonical_vectors.py test_ceiling.py test_command.py test_describe.py test_gates.py test_manifest.py test_outcome.py test_outcome_command.py test_properties.py proved_cases.json test_proved_functions.py test_receipts.py test_record.py test_record_edges.py test_record_files.py test_record_properties.py test_report_snapshots.py test_strict_json.py test_submission.py
+PACKAGE_TESTS := adapter_documents.py line_counts.py manifest_documents.py number_samples.py outcome_documents.py planted_challenge_set.json record_cases.py record_documents.py submission_documents.py test_adapter.py test_canonical_form.py test_canonical_vectors.py test_ceiling.py test_command.py test_describe.py test_gates.py test_manifest.py test_outcome.py test_outcome_command.py test_planted_set.py test_properties.py proved_cases.json test_proved_functions.py test_receipts.py test_record.py test_record_edges.py test_record_files.py test_record_properties.py test_report_snapshots.py test_strict_json.py test_submission.py
 PACKAGE_ROOT := .tool-cache/package-tests
 
 package-lane:

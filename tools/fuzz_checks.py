@@ -20,6 +20,7 @@ from pathlib import Path
 
 from probantia_admission._canonical_form import canonical_form
 from probantia_admission._manifest_form import Manifest, manifest_document
+from probantia_admission._planted_set import PlantedSet, planted_set
 from probantia_admission._record_files import parse_document
 from probantia_admission._strict_json import (
     JsonValue,
@@ -180,10 +181,30 @@ def require_same_manifest(stated: Manifest, again: JsonValue) -> None:
         raise AssertionError("the canonical form of a manifest is another manifest")
 
 
+def require_same_set(planted: PlantedSet, again: JsonValue) -> None:
+    """Require a sealed set to name the same files when it is read from its canonical form.
+
+    Parameters
+    ----------
+    planted : PlantedSet
+        What the reader made of a document.
+    again : JsonValue
+        The document as parsed from its canonical form.
+
+    Raises
+    ------
+    AssertionError
+        When the reader finds another set.
+    """
+    if planted_set(again) != planted:
+        raise AssertionError("the canonical form of a set is another set")
+
+
 def check_document(data: bytes) -> None:
     """Require a document to be refused by name in each known form, or to read back as itself.
 
-    The known forms are a record, a submission and an evidence manifest.
+    The known forms are a record, a submission, an evidence manifest and the sealed set of a planted
+    challenge.
 
     Any other exception passes through, so the engine reports it as a finding. That includes a
     refusal of the form that the package itself wrote.
@@ -216,8 +237,15 @@ def check_document(data: bytes) -> None:
     try:
         manifest = manifest_document(value)
     except RecordError:
+        pass
+    else:
+        require_same_manifest(manifest, again)
         return
-    require_same_manifest(manifest, again)
+    try:
+        planted = planted_set(value)
+    except RecordError:
+        return
+    require_same_set(planted, again)
 
 
 def write_seeds(cases: Path, archive: Path) -> int:

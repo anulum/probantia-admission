@@ -24,7 +24,7 @@ A refusal is no verdict on a result and an admission is none either. A failed st
 | `custody_unavailable_at_admission` | An envelope that could not be checked. When no envelope was ever issued: an artefact for which only the author vouches. | The envelope or the artefact. |
 | `withdrawn_active` | An artefact that its owner has withdrawn, and a judged record that was withdrawn. | The artefact or the record. |
 | `custody_digest_mismatch` | An artefact whose bytes have another digest than the cited one. | The artefact, by the cited digest. |
-| `attempt_identity_mismatch` | An artefact of another attempt, a judged record of another attempt, and an artefact or a judged record that has been superseded. | The artefact or the record. |
+| `attempt_identity_mismatch` | An artefact of another attempt, a judged record of another attempt, an artefact or a judged record that has been superseded, and a file of a [planted challenge](#files-of-a-planted-challenge). | The artefact or the record. |
 | `use_not_covered_by_rights` | Evidence for which no approved grant permits exactly the requested use, and an approval that no grant in force refers to. | The evidence or the approval. |
 | `cohort_accounting_mismatch` | Counts that do not add up, a missing, abstained or excluded target without a reason, or another number of openings than of scored targets; in a study that scored none, than of enrolled ones. | The record of the counts. |
 | `replay_not_reproduced` | A replay that did not give the recorded result, and an original or a replay with another scorer than the frozen one, whether the submission states it or the judged evaluation names it. | The replay or the scorer. |
@@ -75,14 +75,25 @@ A disposition is a record of its own, and its authority is the role that wrote i
 - a withdrawal and a restoration of one artefact by one role that took effect in the same second have no order. When the state depends on it, nothing is decided and the command exits with 2;
 - a disposition about something that the submission does not list is refused in the same way.
 
-## Five readings of the contract
+## Files of a planted challenge
 
-The ten gates and their order come from the evidence-admission contract of the programme, which is not published. It leaves five cases open, and this package decides them so:
+A planted challenge hands files to a check to find out what it notices, and in some of them somebody has planted a defect. `probantia-experiments challenge seal` makes them. None of these files is a result, whether it has a defect or not, and one that strays into a study must not become evidence.
+
+The party that decides gives the sealed sets of the challenges that it knows of. A set names every file by its digest and does not say which ones have a defect. An artefact whose cited digest, or whose bytes, are those of such a file is refused by the seventh gate, in whatever role it stands: it belongs to the challenge, and to no attempt. The report lists each set in `planted_sets`, with its digest and the number of its files, and every such artefact in `planted_sha256s`. Both lists are empty when no set was given, so a decision that was held against none says so.
+
+- Only the members `schema_id` and `cases` of the form `probantia_experiments.planted_challenge_set.v1` are read. A set that names no file, or names it otherwise than by a SHA-256, is refused, and nothing is decided.
+- The submission itself has no member for this. Whoever submits a planted file may not know that it is one.
+- A planted file inside another file, or one that was changed by a byte, has another digest and is not found.
+
+## Six readings of the contract
+
+The ten gates and their order come from the evidence-admission contract of the programme, which is not published. It leaves six cases open, and this package decides them so:
 
 - a target that was observed and that the frozen protocol excludes from the scoring has a count of its own;
 - without an envelope, an artefact for which only the author vouches is refused by the fourth gate;
 - a superseded artefact is refused by the seventh gate. The eighth would be untrue, because a grant for exactly this artefact may exist;
 - the authority behind a disposition is the role in its record, not a name that the submission states;
+- a file of a planted challenge is refused by the seventh gate. The contract does not know such files; its seventh gate is the one that asks whether an artefact belongs to the attempt;
 - an original with another scorer than the frozen one is refused by the tenth gate, like a replay. A reanalysis with another scorer is admitted, and its ceiling is `internal_development` at most.
 
 ## Deciding on files
@@ -90,10 +101,10 @@ The ten gates and their order come from the evidence-admission contract of the p
 The [submission tutorial](../tutorials/decide-on-a-submission.md) shows a decision from the first file to the ceiling.
 
 ```text
-probantia-admission submission decide SUBMISSION AT
+probantia-admission submission decide SUBMISSION AT [SET ...]
 ```
 
-`SUBMISSION` is a JSON document of the form `probantia_admission.submission.v1`. It lies in one folder with every file that it names. A name has at most 128 characters, all of them ASCII letters, digits, underscores, dots or hyphens, and begins with a letter, a digit or an underscore; a path or a space is refused. A name of nothing but capitals and underscores, such as `SUBMISSION`, is refused too, because a report calls the arguments of a command so. `AT` is the time of the decision, such as `2026-12-27T09:00:00Z`. The clock is never read, so the same files give the same report on every day.
+`SUBMISSION` is a JSON document of the form `probantia_admission.submission.v1`. It lies in one folder with every file that it names. A name has at most 128 characters, all of them ASCII letters, digits, underscores, dots or hyphens, and begins with a letter, a digit or an underscore; a path or a space is refused. A name of nothing but capitals and underscores, such as `SUBMISSION`, is refused too, because a report calls the arguments of a command so. `AT` is the time of the decision, such as `2026-12-27T09:00:00Z`. The clock is never read, so the same files give the same report on every day. Each `SET` is the sealed set of a [planted challenge](#files-of-a-planted-challenge); a report calls the first of them `SET 1`.
 
 | Member | Holds |
 | --- | --- |

@@ -117,6 +117,8 @@ def test_a_sound_submission_is_admitted_with_its_ceiling(tmp_path: Path) -> None
         ],
         "without_attempt_sha256s": sorted([of_bytes(APPROVAL), of_bytes(ENVELOPE), SCORER]),
         "unchecked_statement_sha256s": [],
+        "planted_sets": [],
+        "planted_sha256s": [],
         "refusals": [],
         "eligibility": {
             "ceiling": {"strength": "prospective_confirmed", "reference": "physical"},
@@ -1191,8 +1193,9 @@ def test_the_loader_gives_the_submission_or_names_the_file(tmp_path: Path) -> No
     assert missing.value.filename == str(tmp_path / "grant-trace.json")
 
 
-USAGE = """usage: probantia-admission submission decide SUBMISSION AT
-AT is the time of the decision, such as 2026-12-27T09:00:00Z.
+USAGE = """usage: probantia-admission submission decide SUBMISSION AT [SET ...]
+AT is the time of the decision, such as 2026-12-27T09:00:00Z. SET is the sealed set of a
+planted challenge, whose files are no evidence.
 Exit 0 admitted, 5 refused by a gate, 2 no valid submission, 3 unavailable file,
 4 invalid invocation.
 """

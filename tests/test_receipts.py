@@ -725,12 +725,11 @@ def test_a_store_that_takes_no_file_is_named_with_the_file(tmp_path: Path) -> No
         ["write"],
         ["admit", "a"],
         ["verify", "a", "b"],
-        ["verify", "a", "b", "c", "d"],
         ["write", "a", "2026-12-27", "b", "c", ROLE, COMMIT],
         ["write", "a", "2026-02-30T09:00:00Z", "b", "c", ROLE, COMMIT],
         ["write", "a", AT, "b", "c", "Anna", COMMIT],
         ["write", "a", AT, "b", "c", ROLE, "main"],
-        ["write", "a", AT, "b", "c", ROLE, COMMIT, "d"],
+        ["write", "a", AT, "b", "c", "Anna", COMMIT, "d"],
         ["write", "--help", "a"],
     ],
 )

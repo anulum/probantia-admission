@@ -104,8 +104,9 @@
 # name: test_the_report_is_the_recorded_one[submission --help]
   '''
   exit 0
-  usage: probantia-admission submission decide SUBMISSION AT
-  AT is the time of the decision, such as 2026-12-27T09:00:00Z.
+  usage: probantia-admission submission decide SUBMISSION AT [SET ...]
+  AT is the time of the decision, such as 2026-12-27T09:00:00Z. SET is the sealed set of a
+  planted challenge, whose files are no evidence.
   Exit 0 admitted, 5 refused by a gate, 2 no valid submission, 3 unavailable file,
   4 invalid invocation.
   

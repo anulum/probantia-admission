@@ -42,7 +42,8 @@
         "coverage_scope": "src/probantia_admission",
         "test_modules": [
           "tests/test_conformance_cases.py",
-          "tests/test_gates.py"
+          "tests/test_gates.py",
+          "tests/test_planted_set.py"
         ],
         "validation_anchor": "admission-gates"
       },

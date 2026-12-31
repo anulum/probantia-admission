@@ -403,7 +403,8 @@
       ],
       "path": "src/probantia_admission/gates.py",
       "tests": [
-        "tests/test_gates.py"
+        "tests/test_gates.py",
+        "tests/test_planted_set.py"
       ]
     },
     {
@@ -483,15 +484,21 @@
           "count": 2,
           "function": "main",
           "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_planted_sets",
+          "kind": "raise"
         }
       ],
       "path": "src/probantia_admission/submission.py",
       "tests": [
-        "tests/test_submission.py"
+        "tests/test_submission.py",
+        "tests/test_planted_set.py"
       ]
     },
     {
-      "decisions": 43,
+      "decisions": 44,
       "guards": [
         {
           "count": 2,
@@ -511,7 +518,8 @@
       ],
       "path": "src/probantia_admission/receipts.py",
       "tests": [
-        "tests/test_receipts.py"
+        "tests/test_receipts.py",
+        "tests/test_planted_set.py"
       ]
     },
     {
@@ -680,6 +688,20 @@
       "path": "src/probantia_admission/manifest.py",
       "tests": [
         "tests/test_manifest.py"
+      ]
+    },
+    {
+      "decisions": 0,
+      "guards": [
+        {
+          "count": 1,
+          "function": "planted_set",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia_admission/_planted_set.py",
+      "tests": [
+        "tests/test_planted_set.py"
       ]
     }
   ]

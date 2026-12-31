@@ -16,12 +16,12 @@ The package installs one command, named after the project. Its six subcommand gr
 probantia-admission describe
 probantia-admission manifest read MANIFEST [FILE...]
 probantia-admission outcome check OUTCOME VERDICT
-probantia-admission receipt write SUBMISSION AT TRUST_POLICY STORE ROLE COMMIT
-probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY
+probantia-admission receipt write SUBMISSION AT TRUST_POLICY STORE ROLE COMMIT [SET ...]
+probantia-admission receipt verify RECEIPT SUBMISSION TRUST_POLICY [SET ...]
 probantia-admission record verify RECORD
 probantia-admission record verify-edge EDGE FROM TO
 probantia-admission record project INPUT OUTPUT
-probantia-admission submission decide SUBMISSION AT
+probantia-admission submission decide SUBMISSION AT [SET ...]
 probantia-admission --help
 ```
 

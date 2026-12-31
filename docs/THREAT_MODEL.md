@@ -40,6 +40,8 @@ Foundation qualification is in progress.
 
 **What is left out stays unknown.** A withdrawal that the submission does not list is not seen. The report names every disposition and every grant that was read, and the comparison with the archive is the work of the registry.
 
+**A planted file is no result.** Files that a planted challenge hands to a check can stray into a study. Whoever decides gives the sealed sets that it knows, and an artefact with the digest of such a file is refused in any role. The report says against which sets a submission was held. A set that nobody gives, and a file that was changed or packed into another one, are not noticed.
+
 ## Received manifests
 
 **What is computed and what is stated.** The report says of every reference whether the bytes were handed over and computed, or whether the digest is only the word of the producer. A file that no reference means is refused, so an altered file never passes for the original.
@@ -77,6 +79,7 @@ Foundation qualification is in progress.
 | A verdict reused under a different attempt or rights tuple | The seventh gate compares the attempt of each artefact and of the judged record, and the eighth the requested use with the grants; an artefact that states no attempt is listed in the report |
 | A caller-supplied derived input (for example consistency or a ceiling) that no longer matches the records | Derived inputs are recomputed or bound by digest to the exact records they were decided over |
 | A replay that silently changed the scorer or analysis | A changed pin refuses as replay not reproduced; a reanalysis is a new record with its own cap |
+| A file with a planted defect that is submitted as a result | The seventh gate compares the digests of all artefacts with the sealed sets that the deciding party gives |
 | A missing source presented as available | A named file that is not there ends the command with 3, and nothing is decided. An artefact without a file must say who attests its digest, and the report lists it as attested, never as verified |
 
 ## Residuals named, not removed

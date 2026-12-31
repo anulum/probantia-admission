@@ -21,10 +21,13 @@ The command decides on a document and writes nothing but its report:
 
 .. code-block:: text
 
-    probantia-admission submission decide SUBMISSION AT
+    probantia-admission submission decide SUBMISSION AT [SET ...]
 
 ``AT`` is the time of the decision, such as ``2026-12-27T09:00:00Z``. It is an argument and never
-read from the clock, so the same files give the same report on every day.
+read from the clock, so the same files give the same report on every day. Each ``SET`` is the sealed
+set of a planted challenge. Its files were made to find out what a check notices; none of them is a
+result, and a submission that rests on one is refused. The sets come from the party that decides,
+because a submission would not say that it holds such a file.
 """
 
 from __future__ import annotations
@@ -46,6 +49,7 @@ from probantia_admission._command_report import (
     report,
 )
 from probantia_admission._named_files import any_node_at, edge_at, node_at
+from probantia_admission._planted_set import PlantedSet, planted_set
 from probantia_admission._record_files import file_sha256, parse_document, read_record_file
 from probantia_admission._record_form import document, once, utc_second
 from probantia_admission._strict_json import JsonValue
@@ -63,6 +67,7 @@ from probantia_admission.gates import (
     JudgedRecord,
     Refusal,
     Submission,
+    planted_artifacts,
     refusals,
 )
 from probantia_admission.payload import (
@@ -129,6 +134,9 @@ class LoadedSubmission:
         The name of each artefact by its cited digest.
     submission : Submission
         The facts on which the gates decide.
+    planted_sets : tuple[PlantedSet, ...]
+        The sealed sets that the submission was held against, in ascending order of the digest,
+        each with its ``sha256`` and the digests of its files, ``cases``.
     """
 
     submission_sha256: str
@@ -140,6 +148,7 @@ class LoadedSubmission:
     attestations: tuple[Attestation, ...]
     names: dict[str, str]
     submission: Submission
+    planted_sets: tuple[PlantedSet, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -310,10 +319,22 @@ def _dispositions(
     return dict(zip(identities, read, strict=True))
 
 
-def read_submission(path: Path, at_utc: str) -> LoadedSubmission:
+def _planted_sets(paths: Sequence[Path]) -> tuple[PlantedSet, ...]:
+    """Read the sealed sets of planted challenges, each of them once."""
+    found: dict[str, PlantedSet] = {}
+    for place, path in enumerate(paths, 1):
+        with named_file(f"SET {place}"):
+            planted = planted_set(parse_document(read_record_file(path)))
+            if found.setdefault(planted.sha256, planted) is not planted:
+                raise RecordError("duplicate_occurrence", "the set is given twice")
+    return tuple(found[sha256] for sha256 in sorted(found))
+
+
+def read_submission(path: Path, at_utc: str, planted: Sequence[Path] = ()) -> LoadedSubmission:
     """Read a submission and its files; a :class:`FileFault` names the file that stops it."""
     at = utc_second(at_utc, "at_utc")
     folder = path.parent
+    sets = _planted_sets(planted)
     # A fault of one named file keeps its name; everything else is about the document.
     with named_file("SUBMISSION"):
         data = read_record_file(path)
@@ -348,6 +369,7 @@ def read_submission(path: Path, at_utc: str) -> LoadedSubmission:
             frozen_scorer_sha256=stated.frozen_scorer_sha256,
             replay=stated.replay,
             procedure=_procedure(stated, judged),
+            planted_sha256s=frozenset(case for one in sets for case in one.cases),
         )
         _require_evidence(stated, received)
         repairs = None if stated.repair is None else _repaired(folder, stated.repair, at)
@@ -368,10 +390,11 @@ def read_submission(path: Path, at_utc: str) -> LoadedSubmission:
         ),
         names={one.sha256: one.name for one in stated.artifacts},
         submission=submission,
+        planted_sets=sets,
     )
 
 
-def load_submission(path: Path, at_utc: str) -> LoadedSubmission:
+def load_submission(path: Path, at_utc: str, planted: Sequence[Path] = ()) -> LoadedSubmission:
     """Read a submission document with every file it names.
 
     Parameters
@@ -381,6 +404,8 @@ def load_submission(path: Path, at_utc: str) -> LoadedSubmission:
     at_utc : str
         The time of the decision, by which the dispositions are read. A time of another form
         raises ``RecordError`` with ``invalid_value``.
+    planted : Sequence[Path]
+        The sealed sets of the planted challenges that the party that decides knows of.
 
     Returns
     -------
@@ -390,11 +415,11 @@ def load_submission(path: Path, at_utc: str) -> LoadedSubmission:
     Notes
     -----
     A document or a file it names that breaks a rule raises ``RecordError``. The detail begins with
-    the name of the file, and with ``SUBMISSION`` for the document itself. A file that cannot be
-    opened or read raises ``OSError``.
+    the name of the file, with ``SUBMISSION`` for the document itself, and with ``SET 1`` for the
+    first of the sets. A file that cannot be opened or read raises ``OSError``.
     """
     try:
-        return read_submission(path, at_utc)
+        return read_submission(path, at_utc, planted)
     except FileFault as stopped:
         stopped.reraise()
 
@@ -430,6 +455,10 @@ def _decision(loaded: LoadedSubmission, at_utc: str) -> tuple[dict[str, JsonValu
         "unchecked_statement_sha256s": [
             one.cited_sha256 for one in cited if one.signed_statement == "unchecked"
         ],
+        "planted_sets": [
+            {"sha256": one.sha256, "cases": len(one.cases)} for one in loaded.planted_sets
+        ],
+        "planted_sha256s": [*sorted(planted_artifacts(submission))],
         "refusals": [_refusal(one, loaded.names) for one in refused],
         "eligibility": None,
     }
@@ -441,8 +470,9 @@ def _decision(loaded: LoadedSubmission, at_utc: str) -> tuple[dict[str, JsonValu
 
 
 _USAGE = (
-    "usage: probantia-admission submission decide SUBMISSION AT\n"
-    "AT is the time of the decision, such as 2026-12-27T09:00:00Z.\n"
+    "usage: probantia-admission submission decide SUBMISSION AT [SET ...]\n"
+    "AT is the time of the decision, such as 2026-12-27T09:00:00Z. SET is the sealed set of a\n"
+    "planted challenge, whose files are no evidence.\n"
     "Exit 0 admitted, 5 refused by a gate, 2 no valid submission, 3 unavailable file,\n"
     "4 invalid invocation.\n"
 )
@@ -454,8 +484,8 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
     Parameters
     ----------
     argv : Sequence[str] | None
-        ``decide SUBMISSION AT``; the process arguments when omitted. ``--help``, alone or after
-        ``decide``, prints usage.
+        ``decide SUBMISSION AT``, and after them the sealed sets of planted challenges; the process
+        arguments when omitted. ``--help``, alone or after ``decide``, prints usage.
     output : TextIO | None
         Report destination, defaulting to standard output.
 
@@ -478,14 +508,16 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
     arguments = list(sys.argv[1:] if argv is None else argv)
     if arguments in (["--help"], ["-h"], ["decide", "--help"], ["decide", "-h"]):
         return emit(stream, _USAGE, 0)
-    if len(arguments) != 3 or arguments[0] != "decide":
+    if len(arguments) < 3 or arguments[0] != "decide":
         return invalid_invocation(stream)
+    _, submission, time, *sets = arguments
     try:
-        at = utc_second(arguments[2], "AT")
+        at = utc_second(time, "AT")
     except RecordError:
         return invalid_invocation(stream)
     try:
-        content, code = _decision(read_submission(Path(arguments[1]), at), at)
+        loaded = read_submission(Path(submission), at, [*map(Path, sets)])
+        content, code = _decision(loaded, at)
     except FileFault as error:
         return fault(stream, error.cause, file=error.file)
     return report(stream, content, code)

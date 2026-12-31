@@ -136,7 +136,7 @@ layers = [
     "submission",
     "_submission_form | adapter",
     "_adapter_form | _named_files | gates",
-    "_manifest_form | ceiling | record",
+    "_manifest_form | _planted_set | ceiling | record",
     "_canonical_form | _command_report | _edge_rules | _record_files | _record_form",
     "payload",
     "_strict_json",
