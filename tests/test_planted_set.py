@@ -117,6 +117,15 @@ def test_other_bytes_do_not_hide_a_planted_file(tmp_path: Path) -> None:
     ]
 
 
+def test_every_set_counts(tmp_path: Path) -> None:
+    """Name the planted files of all sets, because each of them is refused by one set alone."""
+    cited = sorted(one["sha256"] for one in SOUND["artifacts"])
+    sets = [planted(tmp_path / f"{number}.json", one) for number, one in enumerate(cited)]
+    code, report = decided(write(tmp_path, SOUND), *sets)
+    assert len(report["planted_sets"]) == len(cited) > 2
+    assert (code, report["planted_sha256s"]) == (5, cited)
+
+
 def test_a_file_that_somebody_vouches_for_can_be_planted(tmp_path: Path) -> None:
     """Need no bytes: the digest that the submission cites is enough."""
     [trace] = [one["sha256"] for one in SOUND["artifacts"] if one["name"] == "trace"]
