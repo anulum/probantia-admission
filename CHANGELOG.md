@@ -1,8 +1,8 @@
 <!--
 SPDX-License-Identifier: AGPL-3.0-or-later
 Commercial license available
-© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-© Code 2020–2026 Miroslav Šotek. All rights reserved.
+© Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+© Code 2020–2027 Miroslav Šotek. All rights reserved.
 ORCID: 0009-0009-3560-0851
 Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA-ADMISSION — repository foundation
@@ -13,6 +13,38 @@ PROBANTIA-ADMISSION — repository foundation
 ## [Unreleased]
 
 <!-- towncrier release notes start -->
+
+## [0.1.1] - 2027-01-01
+
+### Added
+
+- A file of a planted challenge is no evidence. `submission decide`, `receipt write` and `receipt verify` take the sealed
+  sets of such challenges after their other arguments, in the form `probantia_experiments.planted_challenge_set.v1`, and
+  the functions `load_submission`, `admit` and `verify_receipt` take them as `planted`. An artefact with the digest or the
+  bytes of such a file is refused by the seventh gate in whatever role it stands. The report names the sets and the files
+  in `planted_sets` and `planted_sha256s`. A decision without a set, and its receipt, stay as they were in 0.1.0.
+- `probantia-admission manifest read` reads an evidence manifest of the schema `evidence_manifest_toolkit.manifest.v1`,
+  computes the digests of the files that it refers to, and says of each claim whether it is evidence and whether it can be
+  about a simulator or about something physical. A file that no reference means is refused. Nothing is decided: a manifest
+  is no submission. The module `probantia_admission.manifest` offers the same to a program.
+- The descriptor names in `consumed_schema_ids` the schemas of other projects whose documents the package reads. Whoever
+  changes one of these two forms finds here who reads it.
+- Nine statements that the documentation makes about the package are proved with Lean 4.37.1, for every input: about the
+  canonical form of JSON, the range of integers, exit codes and the packaged descriptor. The proved functions answer 274
+  cases, and a test compares the package with these answers on every supported CPython. A page names each statement and
+  what stays outside; `make proofs` builds the proofs and computes the cases again.
+
+### Changed
+
+- A report never holds `NaN` or an infinite number, which JSON does not have: writing one is an error now. None could get
+  there before either, because every reader of the package refuses it.
+- The pages name the package on PyPI: the README and two tutorials say how to install it from there, with the badge of its
+  newest version.
+- When one of the repository's own checks refuses, the preflight report names what it refuses, as `path: code`, at most
+  twenty entries. Until now it gave only the digest of the check's report.
+- The development lock moves to attrs 26.2.0, typos 1.54.0, vulture 2.17 and wcwidth 0.9.7, the check of the fuzzing
+  recipe to hadolint 2.20.0, the explanation of a difference between two builds to diffoscope 344, and the images that
+  build and run the fuzz targets to those of 1 January 2027. The package itself needs no other package.
 
 ## [0.1.0] - 2026-12-30
 

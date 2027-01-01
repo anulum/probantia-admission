@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA-ADMISSION — selected documentation configuration
@@ -20,8 +20,8 @@ MAX_BYTES = 2_097_152
 SELECTED_INPUTS = {
     "mkdocs.yml": "f7d496fadd6f67b07b95acab872896326918caab6984170864150934c99168c2",
     "tools/documentation_hooks.py": "780a39fc5bde3601ff430e49745fecda5a03062de9feecf68fbdd6ba5a70d070",
-    "CITATION.cff": "f0cf238958d9a5739190bf8456e98a847ec69c4a980c960bac23a8f1d29519b1",
-    ".zenodo.json": "1f8805f921f0941588d01b7ebdbb4f717e953b95a637150d30b4125f6b530fe9",
+    "CITATION.cff": "e043cc1f0bf083cba05b236a24e1c9ea9b819babe075ec1ae89ecae53af2749a",
+    ".zenodo.json": "9b0189fc527ef66c235e8058e02d0adf0997596d14bf7fedc6affaa80918791b",
 }
 ROOT_DOCUMENTS = frozenset(
     {

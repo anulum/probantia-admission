@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA-ADMISSION — tests of the refusal of planted files
@@ -23,7 +23,7 @@ from typing import Any
 
 import pytest
 
-from probantia_admission import receipts, submission
+from probantia_admission import __version__, receipts, submission
 from probantia_admission.gates import Refusal, decide
 from probantia_admission.payload import AdmissionReceipt, RecordError
 from probantia_admission.receipts import admit, verify_receipt
@@ -37,7 +37,7 @@ OUTSIDE = Path(__file__).resolve().with_name("planted_challenge_set.json")
 SEALED: dict[str, Any] = json.loads(OUTSIDE.read_bytes())
 #: What the package that sealed the set printed as its digest.
 SEALED_SHA256 = "7dfc57b4c8bd9698675362b6954504a00f1107d72425dc4a37eb26ce65a42e9e"
-ADMITTER = ArtifactIdentity("probantia-admission", "0.1.0", "a" * 40, "role-ad1")
+ADMITTER = ArtifactIdentity("probantia-admission", __version__, "a" * 40, "role-ad1")
 
 
 def planted(path: Path, *cases: str) -> Path:

@@ -1,15 +1,15 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA-ADMISSION — repository foundation
 cff-version: 1.2.0
 message: Cite this release when you use the package or its architectural material.
 title: Probantia Admission
-version: 0.1.0
-date-released: '2026-12-30'
+version: 0.1.1
+date-released: '2027-01-01'
 doi: 10.5281/zenodo.24905848
 authors:
   - family-names: Šotek
