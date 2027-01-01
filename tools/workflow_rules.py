@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA-ADMISSION — workflow job and action rules
@@ -14,7 +14,7 @@ from pathlib import Path
 
 from check_repository_metadata import LIFECYCLE, SCOPE
 
-PROVENANCE_SHA256 = "80765cbed5bebe794334c59eb5376949ee19d630f0d8107fa423ac6bb81e87db"
+PROVENANCE_SHA256 = "22ffa5d7e7657aff23ac28bfc00c9be2da5ffe0bee3a2432aaeb530413a05375"
 ROLES = {
     "ci.yml": "correctness",
     "pre-commit.yml": "hook-parity",
