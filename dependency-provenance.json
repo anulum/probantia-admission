@@ -3660,8 +3660,8 @@
         }
       ],
       "active_extras": [],
-      "installed_metadata_path": "pydoclint-0.12.1.dist-info/METADATA",
-      "installed_metadata_sha256": "3f096a580971518f9928912f85a5faa55ef27d1517ac278aaac57c4cf56fb903",
+      "installed_metadata_path": "pydoclint-0.13.0.dist-info/METADATA",
+      "installed_metadata_sha256": "ed39d3de7257622cfd641f3d3b25aae7c0ce2b2c8fbdc0009b4b8fdab10db792",
       "licence_classifiers": [
         "License :: OSI Approved :: MIT License"
       ],
@@ -3678,14 +3678,14 @@
       "requires_python": ">=3.10",
       "role": "direct",
       "source_artifact": {
-        "bytes": 102967,
-        "filename": "pydoclint-0.12.1-py3-none-any.whl",
+        "bytes": 105969,
+        "filename": "pydoclint-0.13.0-py3-none-any.whl",
         "kind": "bdist_wheel",
-        "sha256": "b4db1244f981ca5ea4658d7969861dd8090a5ea0fd7a72bcff0bd9c15095fdcf",
-        "url": "https://files.pythonhosted.org/packages/20/dc/fd89109eb052b7fcffe9f2bdea4d8158aa612806566fd6864606bd1e1548/pydoclint-0.12.1-py3-none-any.whl"
+        "sha256": "65357ac2dbde0a3544c1b27669ffb6c2639215d3200b4c30b40492ce07214b7b",
+        "url": "https://files.pythonhosted.org/packages/54/45/7a84f089e39951d9576bea9512e39578610c42327d1d8a8666e212e1343b/pydoclint-0.13.0-py3-none-any.whl"
       },
-      "source_metadata_observation_sha256": "aed49c9c7916ed2ad70571504511965bea3c26f2d99ac8c75dcd628d92490669",
-      "version": "0.12.1"
+      "source_metadata_observation_sha256": "db7f4c476a4da990d251312c9ee9c5c72d11c407a5fb7b4a4ddb545e219f5292",
+      "version": "0.13.0"
     },
     {
       "active_dependencies": [],
@@ -5847,9 +5847,9 @@
       ".pre-commit-config.yaml": "488906076928cc7872a1c39fbe1c06e09086ef8f4eeb7e081ef84f111ddba0ab",
       "Makefile": "ae5bee0cf33cd0cab18492bdbb659700c0951317cf89f49d096d544abb9e07ac",
       "native-tool-provenance.json": "d6310408114793a3c94ebfe7774300dbf08738f1f716c86694af625eb57ff6db",
-      "pyproject.toml": "22ef08d56b762c345743a63be64c6df3aeac17704b8be19b60d3151c6a41f6bc",
-      "requirements-dev.in": "6b26c007a6684a852c356716f48944281400315e42d96f3e298dffca5c1fc5d4",
-      "requirements-dev.txt": "ffd7b39a20b213b3ba2bbcaf10813b4e2dc4931a8b01f212b3daf277be41cc80",
+      "pyproject.toml": "e3bc0c52f333632c83ddb86be5593c1003f8811c106bbda9da1ae6d3d1759daa",
+      "requirements-dev.in": "31540c31f1c18f9bb37b0160d1cd9c8a34d1d73a86ca3643e324bc80735e002a",
+      "requirements-dev.txt": "291254a68505dedcd3df1f997af74125370ff7f1b770b45668f45c9524ecaf7f",
       "requirements-diffoscope.in": "47d1d08f4ffed10957f61c28d38443a2b14ae64e98484cc65534cd0267208fbe",
       "requirements-diffoscope.txt": "e4109a5d3a38bdf2ccf4a72163bd9d5c5dc841d7c6179d8981ba37f652ea149f",
       "requirements-fuzz.in": "ad5d7f7e44332444966b8fbf1810d9c13f5631ddb96a718b6321299635a31f29",
@@ -6001,7 +6001,7 @@
       "pycparser-3.12.dist-info/METADATA": "ad8db5fe2b0e0a3b0e8419fe5041b80be92470a40b06bd9c1462a0a8bb637c92",
       "pydantic-2.14.4.dist-info/METADATA": "8f5e54d1880bfcdd9a002ae23f584484f73347b8e67b9c0697fd2a450dc2baae",
       "pydantic_core-2.50.5.dist-info/METADATA": "e2974df53f117ed0aa9af6b0ca3de6ee75ec50e774cf8a7499c8f80eaca07b75",
-      "pydoclint-0.12.1.dist-info/METADATA": "3f096a580971518f9928912f85a5faa55ef27d1517ac278aaac57c4cf56fb903",
+      "pydoclint-0.13.0.dist-info/METADATA": "ed39d3de7257622cfd641f3d3b25aae7c0ce2b2c8fbdc0009b4b8fdab10db792",
       "pytest_randomly-5.1.0.dist-info/METADATA": "6f0ad52577fce1e7f8b9e42f92c3026cf44cccd63b0e5a34f258d37455c51c41",
       "readme_renderer-46.0.dist-info/METADATA": "608ed2989e73adfc5c2d65c3eacab027c4b13ab13830e42b8f9bcfd69315a689",
       "requests_toolbelt-1.0.0.dist-info/METADATA": "fa52f26237cc8d148d25c5746fdca499a56d0e765e69095cc3564a07cce23967",
