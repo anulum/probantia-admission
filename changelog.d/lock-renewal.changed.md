@@ -8,4 +8,5 @@ Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA-ADMISSION — changelog entry
 -->
 
-The development lock moves to pydoclint 0.13.0.
+The development lock moves to pycparser 3.13 and pydoclint 0.13.0, and the two images that run the fuzz targets move to
+those of 1 January 2027.
